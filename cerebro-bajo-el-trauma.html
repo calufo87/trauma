@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>El cerebro bajo el trauma — Neurobiología orgánica según Bessel van der Kolk</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Derived tints & anatomical surface tokens */
+      --tint-petrol: color-mix(in srgb, var(--data-1) 11%, var(--surface-container-low));
+      --tint-gold: color-mix(in srgb, var(--data-2) 15%, var(--surface-container-low));
+      --tint-pine: color-mix(in srgb, var(--data-3) 12%, var(--surface-container-low));
+      --tint-brick: color-mix(in srgb, var(--data-4) 11%, var(--surface-container-low));
+      --tint-error: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+      --tint-chip-warm: #f5e6c4;
+      --cortex-fill: #ece9df;
+      --cortex-inner: #e2ded2;
+      --brain-stroke: #56585c;
+      --focus-ring: 0 0 0 3px color-mix(in srgb, var(--focus) 32%, transparent);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.72rem, 0.7rem + 0.12vw, 0.78rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bars & typography */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 64ch;
+    }
+    .prose-col {
+      max-width: 66ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-sub {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Quick navigation anchors */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .nav-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-anchor:hover {
+      background: var(--surface-container);
+      border-color: var(--outline-subtle);
+    }
+    .nav-anchor .num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Cards & figure-card */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .figure-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .figure-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Aside / methodology box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Section 1: Organic Circuit Comparison (Basal vs Flashback) */
+    .circuit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .scan-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .scan-toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .btn-seg {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-seg:hover {
+      background: var(--surface-container);
+    }
+    .btn-seg[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .meter-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .meter-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .meter-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .meter-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .meter-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: var(--badge-radius);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-caption {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Section 2: Interactive Brain Game & Explorer */
+    .lab-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .lab-top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+    .activity-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .activity-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .activity-btn:hover {
+      color: var(--on-surface);
+    }
+    .activity-btn[aria-selected="true"] {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--on-surface) 10%, transparent);
+    }
+
+    .progress-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .stat-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+    .btn-ghost {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: 1px solid var(--outline-subtle);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* 4 Lens Mode Selector */
+    .lens-bar-wrap {
+      margin-bottom: var(--space-lg);
+    }
+    .control-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .lens-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .lens-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .lens-btn-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .lens-btn-sub {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+    }
+    .lens-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .lens-dot[data-lens="anatomico"] { background: var(--data-1); }
+    .lens-dot[data-lens="quimico"] { background: var(--data-2); }
+    .lens-dot[data-lens="farmacologico"] { background: var(--data-4); }
+    .lens-dot[data-lens="terapeutico"] { background: var(--data-3); }
+
+    .lens-btn[aria-pressed="true"][data-lens="anatomico"] {
+      background: var(--tint-petrol);
+      border-color: var(--data-1);
+      box-shadow: inset 0 3px 0 var(--data-1);
+    }
+    .lens-btn[aria-pressed="true"][data-lens="quimico"] {
+      background: var(--tint-gold);
+      border-color: var(--data-2);
+      box-shadow: inset 0 3px 0 var(--data-2);
+    }
+    .lens-btn[aria-pressed="true"][data-lens="farmacologico"] {
+      background: var(--tint-brick);
+      border-color: var(--data-4);
+      box-shadow: inset 0 3px 0 var(--data-4);
+    }
+    .lens-btn[aria-pressed="true"][data-lens="terapeutico"] {
+      background: var(--tint-pine);
+      border-color: var(--data-3);
+      box-shadow: inset 0 3px 0 var(--data-3);
+    }
+
+    /* Main Brain Interactive Workspace */
+    .brain-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .brain-canvas-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .brain-svg-wrap {
+      width: 100%;
+      position: relative;
+    }
+    .brain-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    /* SVG Region Styling using CSS tokens only */
+    .brain-silhouette {
+      fill: var(--cortex-fill);
+      stroke: var(--brain-stroke);
+      stroke-width: 2;
+    }
+    .brain-inner-arch {
+      fill: var(--cortex-inner);
+      stroke: var(--outline-subtle);
+      stroke-width: 1.4;
+    }
+    .brain-gyri {
+      fill: none;
+      stroke: var(--data-context);
+      stroke-width: 1.2;
+      stroke-linecap: round;
+    }
+    .brain-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .brain-node .region-shape {
+      fill: var(--surface-container-low);
+      stroke: var(--brain-stroke);
+      stroke-width: 1.8;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .brain-node:hover .region-shape,
+    .brain-node:focus-visible .region-shape {
+      stroke: var(--on-surface);
+      stroke-width: 2.6;
+    }
+    .brain-node.explored .region-shape {
+      fill: var(--surface-container);
+    }
+
+    /* Mode-specific active colors on selected region */
+    .brain-svg[data-active-lens="anatomico"] .brain-node.active .region-shape {
+      fill: var(--data-1);
+      stroke: var(--on-surface);
+      stroke-width: 2.8;
+    }
+    .brain-svg[data-active-lens="quimico"] .brain-node.active .region-shape {
+      fill: var(--data-2);
+      stroke: var(--on-surface);
+      stroke-width: 2.8;
+    }
+    .brain-svg[data-active-lens="farmacologico"] .brain-node.active .region-shape {
+      fill: var(--data-4);
+      stroke: var(--on-surface);
+      stroke-width: 2.8;
+    }
+    .brain-svg[data-active-lens="terapeutico"] .brain-node.active .region-shape {
+      fill: var(--data-3);
+      stroke: var(--on-surface);
+      stroke-width: 2.8;
+    }
+
+    /* Correct / Wrong feedback states in challenge mode */
+    .brain-node.quiz-correct .region-shape {
+      fill: var(--positive) !important;
+      stroke: var(--on-surface) !important;
+      stroke-width: 3 !important;
+    }
+    .brain-node.quiz-wrong .region-shape {
+      fill: var(--error) !important;
+      stroke: var(--on-surface) !important;
+      stroke-width: 3 !important;
+    }
+
+    .region-badge-bg {
+      fill: var(--on-surface);
+    }
+    .region-badge-txt {
+      fill: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 10px;
+      font-weight: 600;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .brain-node.active .region-badge-bg {
+      fill: var(--primary-container);
+    }
+    .brain-node.active .region-badge-txt {
+      fill: var(--on-primary-container);
+    }
+    .svg-label-text {
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-sub-text {
+      font-family: var(--font-label);
+      font-size: 9px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-leader {
+      stroke: var(--brain-stroke);
+      stroke-width: 1;
+      stroke-dasharray: 2 2;
+      fill: none;
+    }
+
+    /* Quick Region Pills under SVG */
+    .region-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .region-pill {
+      min-height: 36px;
+      padding: 0.25rem 0.6rem;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .region-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .region-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .region-pill-num {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      opacity: 0.78;
+    }
+    .region-pill.explored:not(.active)::after {
+      content: "✓";
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--positive);
+    }
+
+    /* Inspector / Challenge Panel */
+    .inspector-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .inspector-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .inspector-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.55rem;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .inspector-nick {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-top: 4px;
+    }
+    .lens-spotlight {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--data-1);
+      background: var(--tint-petrol);
+    }
+    .lens-spotlight[data-lens="anatomico"] {
+      border-left-color: var(--data-1);
+      background: var(--tint-petrol);
+    }
+    .lens-spotlight[data-lens="quimico"] {
+      border-left-color: var(--data-2);
+      background: var(--tint-gold);
+    }
+    .lens-spotlight[data-lens="farmacologico"] {
+      border-left-color: var(--data-4);
+      background: var(--tint-brick);
+    }
+    .lens-spotlight[data-lens="terapeutico"] {
+      border-left-color: var(--data-3);
+      background: var(--tint-pine);
+    }
+    .lens-spotlight-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .lens-spotlight p {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .lens-spotlight p:last-child { margin-bottom: 0; }
+
+    .substance-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: var(--space-sm);
+    }
+    .substance-tag {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 500;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-subtle);
+      color: var(--on-surface);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .trauma-impact-box {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .trauma-impact-box h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .trauma-impact-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Challenge Game Panel */
+    .challenge-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .challenge-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .challenge-mode-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .challenge-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.3rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .challenge-prompt-hint {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .challenge-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--outline);
+      background: var(--surface-container);
+    }
+    .challenge-feedback.is-correct {
+      border-left-color: var(--positive);
+      background: var(--tint-pine);
+    }
+    .challenge-feedback.is-wrong {
+      border-left-color: var(--error);
+      background: var(--tint-error);
+    }
+    .challenge-feedback-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 0 0 4px 0;
+      color: var(--on-surface);
+    }
+    .challenge-feedback p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .challenge-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    /* Section 3: Comparative Matrix & Structure Pairing */
+    .pairing-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .pairing-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .select-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 240px;
+    }
+    .styled-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-subtle);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .pairing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .pairing-col {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .pairing-col.pharma {
+      background: var(--tint-brick);
+      border-top: 3px solid var(--data-4);
+    }
+    .pairing-col.nonpharma {
+      background: var(--tint-pine);
+      border-top: 3px solid var(--data-3);
+    }
+    .pairing-col-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .pairing-item {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .pairing-item:last-child { margin-bottom: 0; }
+    .pairing-item-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--on-surface);
+      margin-bottom: 2px;
+    }
+    .pairing-item-desc {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Filterable Full Comparative Table */
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 780px;
+    }
+    .comp-table thead th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      vertical-align: bottom;
+    }
+    .comp-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .comp-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .comp-table tbody tr:hover {
+      background: var(--background);
+    }
+    .badge-type {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      margin-bottom: 4px;
+    }
+    .badge-type.pharma {
+      background: var(--tint-brick);
+      color: var(--data-4);
+      border: 1px solid color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+    .badge-type.nonpharma {
+      background: var(--tint-pine);
+      color: var(--data-3);
+      border: 1px solid color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+    .interv-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .interv-via {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+    .target-link-btn {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      color: var(--secondary);
+      padding: 0.2rem 0.45rem;
+      border-radius: var(--badge-radius);
+      cursor: pointer;
+      margin: 2px 3px 2px 0;
+      display: inline-block;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .target-link-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--secondary);
+    }
+    .limit-note {
+      display: block;
+      margin-top: var(--space-xs);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      padding-left: var(--space-sm);
+      border-left: 2px solid var(--outline-subtle);
+    }
+
+    /* Container queries for component adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .pairing-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 960px) {
+      .circuit-grid,
+      .brain-workspace,
+      .pairing-grid {
+        grid-template-columns: 1fr;
+      }
+      .lens-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .lens-grid {
+        grid-template-columns: 1fr;
+      }
+      .lab-shell,
+      .figure-card,
+      .scan-panel,
+      .pairing-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Neurobiología del Trauma</span>
+          <span class="dossier-meta">Guía para 1.er año de Psicología · Bessel van der Kolk</span>
+        </div>
+        <span class="dossier-meta">Dimensión Orgánica Cerebral</span>
+      </div>
+
+      <h1 class="hero-title">El cerebro bajo el trauma: anatomía orgánica, química y vías de recuperación</h1>
+      <p class="standfirst">Cómo las experiencias abrumadoras alteran los circuitos de alarma, tiempo y lenguaje en el cerebro —y por qué los fármacos frente a las terapias somáticas y relacionales modifican esas estructuras de formas opuestas.</p>
+
+      <div class="prose-col">
+        <p>En <em>El cuerpo lleva la cuenta</em> y sus seminarios clínicos, Bessel van der Kolk demuestra que el trauma no es solo un recuerdo doloroso en la mente: es una reorganización orgánica del cerebro y del sistema nervioso. Cuando un suceso supera la capacidad de respuesta del organismo (“shock ineludible”), las áreas encargadas del habla, el contexto temporal y la interocepción se apagan, mientras que los centros primitivos de supervivencia quedan encendidos en un presente perpetuo.</p>
+      </div>
+
+      <nav class="quick-nav" aria-label="Navegación rápida de secciones">
+        <button type="button" class="nav-anchor" onclick="scrollToSection('sec-arquitectura')">
+          <span class="num">01</span> Arquitectura orgánica del trauma
+        </button>
+        <button type="button" class="nav-anchor" onclick="scrollToSection('sec-laboratorio')">
+          <span class="num">02</span> Juego interactivo: Explorador cerebral
+        </button>
+        <button type="button" class="nav-anchor" onclick="scrollToSection('sec-comparativo')">
+          <span class="num">03</span> Cuadro comparativo: Fármacos vs. Enfoques no farmacológicos
+        </button>
+        <button type="button" class="nav-anchor" onclick="scrollToSection('sec-sintesis')">
+          <span class="num">04</span> Las tres vías de neuroplasticidad
+        </button>
+      </nav>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="figure-card-label">01 · Hallazgo de neuroimagen</span>
+          <h2 class="figure-card-title">Terror sin palabras</h2>
+          <p>En los escáneres de RMf durante un <em>flashback</em>, el hemisferio derecho límbico se enciende mientras el área de Broca (centro del habla) y la corteza prefrontal dorsolateral se desconectan.</p>
+        </article>
+        <article class="figure-card">
+          <span class="figure-card-label">02 · Límite farmacológico</span>
+          <h2 class="figure-card-title">Mitigar no es integrar</h2>
+          <p>Los psicofármacos atenúan la reactividad química de la amígdala o el sistema autónomo mientras se toman, pero no reescriben la memoria traumática ni enseñan autorregulación duradera.</p>
+        </article>
+        <article class="figure-card">
+          <span class="figure-card-label">03 · Puente de acceso</span>
+          <h2 class="figure-card-title">La línea media del yo</h2>
+          <p>La parte racional lateral no tiene conexiones directas con el cerebro emocional; solo a través de la corteza prefrontal medial, la ínsula y el nervio vago se puede calmar la alarma interna.</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 01: ORGANIC BRAIN ARCHITECTURE -->
+    <section id="sec-arquitectura" aria-labelledby="h-arquitectura">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">Anatomía funcional · Tres niveles cerebrales</span>
+        </div>
+        <span class="dossier-meta">Basado en escáneres de RMf y neurociencia clínica</span>
+      </div>
+
+      <h2 id="h-arquitectura" class="section-heading">Qué ocurre orgánicamente cuando se dispara la alarma traumática</h2>
+      <p class="section-sub">Para comprender la clínica de van der Kolk, distingue dos estados cerebrales: el procesamiento integrado (estado basal seguro) frente al secuestro subcortical durante un <em>flashback</em>.</p>
+
+      <div class="circuit-grid">
+        <div class="scan-panel">
+          <div class="scan-toggle-row" role="group" aria-label="Estado cerebral mostrado en el monitor">
+            <button type="button" class="btn-seg" id="btn-state-basal" aria-pressed="true" onclick="setBrainState('basal')">
+              Estado Basal (Seguro / Presente)
+            </button>
+            <button type="button" class="btn-seg" id="btn-state-flashback" aria-pressed="false" onclick="setBrainState('flashback')">
+              Estado de Flashback (Trauma activo)
+            </button>
+          </div>
+
+          <div class="meter-list" id="brain-meters">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <aside class="aside-box">
+          <h3 class="aside-title">Claves anatómicas para 1.er año</h3>
+          <p><strong>1. Tres pisos evolutivos:</strong> El cerebro racional (neocórtex) ocupa apenas el 30 % del cráneo. Debajo operan el <em>sistema límbico</em> (mapa emocional de seguridad y amenaza) y el <em>tronco encefálico</em> (administración básica del cuerpo: respiración, ritmo cardíaco, sueño, apetito y digestión).</p>
+          <p><strong>2. Línea lateral vs. Línea media:</strong> Las estructuras laterales (como la CPFDL) nos conectan con el mundo exterior y el tiempo. Las estructuras de la línea media —la “cresta de la autoconcienciación” o <em>mohawk</em> (CPFM, cíngulo e ínsula)— registran cómo se siente estar vivo dentro del cuerpo y son la única vía cortical hacia el cerebro emocional.</p>
+          <p style="margin-bottom:0;"><strong>3. Ruta rápida vs. ruta lenta:</strong> Toda sensación converge en el <em>tálamo</em> (“el cocinero”) y pasa casi al instante a la <em>amígdala</em> (“detector de humo”) antes de que la <em>corteza prefrontal</em> (“torre de vigilancia”) pueda evaluar si el peligro es real o pertenece al pasado.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 02: INTERACTIVE GAME / BRAIN EXPLORER -->
+    <section id="sec-laboratorio" aria-labelledby="h-laboratorio">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">Ejercicio interactivo · 9 estructuras · 4 lentes</span>
+        </div>
+        <span class="dossier-meta">Exploración libre y juego de diagnóstico</span>
+      </div>
+
+      <h2 id="h-laboratorio" class="section-heading">Laboratorio interactivo del cerebro traumatizado</h2>
+      <p class="section-sub">Selecciona una parte del cerebro directamente en el mapa anatómico y alterna entre los cuatro modos (Anatómico, Químico, Farmacológico o Terapéutico) para descubrir qué procesos o intervenciones actúan sobre ella. Luego cambia al <strong>Modo Desafío</strong> para poner a prueba tus conocimientos.</p>
+
+      <div class="lab-shell">
+        <div class="lab-top-controls">
+          <div class="activity-switch" role="tablist" aria-label="Modo de actividad del laboratorio">
+            <button type="button" class="activity-btn" id="tab-explore" role="tab" aria-selected="true" onclick="setActivityMode('explore')">
+              <i data-lucide="microscope" aria-hidden="true"></i>
+              Exploración por Lentes
+            </button>
+            <button type="button" class="activity-btn" id="tab-challenge" role="tab" aria-selected="false" onclick="setActivityMode('challenge')">
+              <i data-lucide="gamepad-2" aria-hidden="true"></i>
+              Modo Desafío (Juego)
+            </button>
+          </div>
+
+          <div class="progress-readout">
+            <span class="stat-chip" id="stat-explored">Exploradas: 1 / 9</span>
+            <span class="stat-chip" id="stat-score">Desafío: 0 / 10</span>
+            <button type="button" class="btn-ghost" id="btn-reset-progress" onclick="resetProgress(this)">Reiniciar progreso</button>
+          </div>
+        </div>
+
+        <!-- 4 LENS MODES -->
+        <div class="lens-bar-wrap" id="lens-bar-wrap">
+          <span class="control-label">Modo de lente seleccionado (cambia la lectura de cada estructura):</span>
+          <div class="lens-grid" role="group" aria-label="Modos de análisis cerebral">
+            <button type="button" class="lens-btn" data-lens="anatomico" aria-pressed="true" onclick="setLensMode('anatomico')">
+              <span class="lens-btn-title"><span class="lens-dot" data-lens="anatomico"></span>Modo Anatómico</span>
+              <span class="lens-btn-sub">Función y desconexión orgánica</span>
+            </button>
+            <button type="button" class="lens-btn" data-lens="quimico" aria-pressed="false" onclick="setLensMode('quimico')">
+              <span class="lens-btn-title"><span class="lens-dot" data-lens="quimico"></span>Modo Químico</span>
+              <span class="lens-btn-sub">Neurotransmisores, hormonas y señales</span>
+            </button>
+            <button type="button" class="lens-btn" data-lens="farmacologico" aria-pressed="false" onclick="setLensMode('farmacologico')">
+              <span class="lens-btn-title"><span class="lens-dot" data-lens="farmacologico"></span>Modo Farmacológico</span>
+              <span class="lens-btn-sub">Fármacos que atenúan o interfieren</span>
+            </button>
+            <button type="button" class="lens-btn" data-lens="terapeutico" aria-pressed="false" onclick="setLensMode('terapeutico')">
+              <span class="lens-btn-title"><span class="lens-dot" data-lens="terapeutico"></span>Modo Terapéutico</span>
+              <span class="lens-btn-sub">Intervenciones que recablean</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="brain-workspace">
+          <!-- LEFT: INTERACTIVE ANATOMICAL SVG -->
+          <div class="brain-canvas-card">
+            <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+              <span class="dossier-meta">Corte sagital + proyección lateral izquierda</span>
+              <span class="dossier-meta" id="svg-mode-indicator">Lente: Anatómico</span>
+            </div>
+
+            <div class="brain-svg-wrap">
+              <svg id="brain-svg" class="brain-svg" data-active-lens="anatomico" viewBox="0 0 640 470" role="img" aria-label="Mapa anatómico interactivo del cerebro humano según Bessel van der Kolk">
+                <title>Mapa anatómico interactivo del cerebro bajo el trauma</title>
+
+                <!-- Outer brain & brainstem silhouette -->
+                <path class="brain-silhouette" d="M 105 235 C 95 160, 145 78, 250 56 C 350 35, 475 55, 535 130 C 578 184, 575 268, 520 302 C 470 330, 415 318, 378 308 C 362 325, 355 362, 362 435 L 288 435 C 292 380, 295 335, 286 306 C 248 310, 185 305, 138 278 C 115 264, 108 250, 105 235 Z" />
+
+                <!-- Cerebellum (contextual anatomy) -->
+                <path class="brain-inner-arch" d="M 384 304 C 435 302, 505 318, 515 362 C 522 396, 465 418, 404 405 C 378 398, 366 370, 366 335 Z" />
+                <path class="brain-gyri" d="M 390 335 Q 445 332 492 350 M 386 355 Q 442 354 495 370 M 388 376 Q 438 378 480 390" />
+
+                <!-- Subtle cortical sulci lines -->
+                <path class="brain-gyri" d="M 210 72 Q 225 102 252 98 M 305 56 Q 320 92 345 86 M 415 70 Q 410 105 438 112 M 488 125 Q 465 150 482 180" />
+
+                <!-- Corpus callosum backdrop -->
+                <path class="brain-inner-arch" d="M 225 192 C 235 148, 305 128, 395 144 C 432 152, 445 182, 434 202 C 418 184, 378 172, 315 172 C 266 172, 244 190, 225 192 Z" />
+
+                <!-- 1. Corteza Prefrontal Dorsolateral (CPFDL - lateral upper frontal) -->
+                <g class="brain-node" role="button" tabindex="0" data-region="cpfdl" aria-label="1. Corteza Prefrontal Dorsolateral" onclick="selectRegion('cpfdl')" onkeydown="handleRegionKey(event, 'cpfdl')">
+                  <path class="region-shape" stroke-dasharray="4 3" d="M 148 114 C 175 82, 225 70, 260 80 L 252 135 C 218 128, 175 135, 146 154 Z" />
+                  <circle class="region-badge-bg" cx="204" cy="108" r="11" />
+                  <text class="region-badge-txt" x="204" y="108">01</text>
+                  <line class="svg-leader" x1="165" y1="90" x2="96" y2="56" />
+                  <text class="svg-label-text" x="14" y="42">CPFDL (Lateral)</text>
+                  <text class="svg-sub-text" x="14" y="55">Cronometrador / Contexto</text>
+                </g>
+
+                <!-- 2. Corteza Prefrontal Medial (CPFM - front midline) -->
+                <g class="brain-node active" role="button" tabindex="0" data-region="cpfm" aria-label="2. Corteza Prefrontal Medial" onclick="selectRegion('cpfm')" onkeydown="handleRegionKey(event, 'cpfm')">
+                  <path class="region-shape" d="M 110 218 C 108 176, 128 148, 152 146 L 195 176 C 184 202, 182 232, 188 258 L 130 256 C 115 246, 111 232, 110 218 Z" />
+                  <circle class="region-badge-bg" cx="148" cy="202" r="11" />
+                  <text class="region-badge-txt" x="148" y="202">02</text>
+                  <line class="svg-leader" x1="115" y1="184" x2="88" y2="148" />
+                  <text class="svg-label-text" x="10" y="132">CPFM (Línea media)</text>
+                  <text class="svg-sub-text" x="10" y="145">Torre de vigilancia</text>
+                </g>
+
+                <!-- 3. Área de Broca (Hemisferio izquierdo lateral) -->
+                <g class="brain-node" role="button" tabindex="0" data-region="broca" aria-label="3. Área de Broca" onclick="selectRegion('broca')" onkeydown="handleRegionKey(event, 'broca')">
+                  <path class="region-shape" stroke-dasharray="4 3" d="M 196 172 C 216 154, 244 154, 255 174 C 262 195, 250 218, 224 222 C 202 224, 188 198, 196 172 Z" />
+                  <circle class="region-badge-bg" cx="225" cy="188" r="11" />
+                  <text class="region-badge-txt" x="225" y="188">03</text>
+                  <line class="svg-leader" x1="194" y1="215" x2="96" y2="294" />
+                  <text class="svg-label-text" x="10" y="308">Área de Broca (Izq.)</text>
+                  <text class="svg-sub-text" x="10" y="321">Centro del habla</text>
+                </g>
+
+                <!-- 4. Cíngulo Anterior (Midline arch above corpus callosum) -->
+                <g class="brain-node" role="button" tabindex="0" data-region="cingulo" aria-label="4. Cíngulo Anterior" onclick="selectRegion('cingulo')" onkeydown="handleRegionKey(event, 'cingulo')">
+                  <path class="region-shape" d="M 212 162 C 234 114, 305 100, 382 114 L 374 138 C 306 126, 248 138, 226 176 Z" />
+                  <circle class="region-badge-bg" cx="300" cy="122" r="11" />
+                  <text class="region-badge-txt" x="300" y="122">04</text>
+                  <line class="svg-leader" x1="306" y1="110" x2="345" y2="40" />
+                  <text class="svg-label-text" x="352" y="32">Cíngulo Anterior</text>
+                  <text class="svg-sub-text" x="352" y="45">Filtro de estímulos</text>
+                </g>
+
+                <!-- 5. Ínsula (Deep interoceptive hub) -->
+                <g class="brain-node" role="button" tabindex="0" data-region="insula" aria-label="5. Ínsula" onclick="selectRegion('insula')" onkeydown="handleRegionKey(event, 'insula')">
+                  <path class="region-shape" d="M 358 178 C 386 168, 418 182, 424 210 C 428 232, 405 248, 376 242 C 355 236, 344 196, 358 178 Z" />
+                  <circle class="region-badge-bg" cx="388" cy="208" r="11" />
+                  <text class="region-badge-txt" x="388" y="208">05</text>
+                  <line class="svg-leader" x1="422" y1="196" x2="508" y2="128" />
+                  <text class="svg-label-text" x="506" y="112">Ínsula</text>
+                  <text class="svg-sub-text" x="506" y="125">Interocepción</text>
+                </g>
+
+                <!-- 6. Tálamo (Central sensory relay) -->
+                <g class="brain-node" role="button" tabindex="0" data-region="talamo" aria-label="6. Tálamo" onclick="selectRegion('talamo')" onkeydown="handleRegionKey(event, 'talamo')">
+                  <ellipse class="region-shape" cx="315" cy="222" rx="38" ry="25" />
+                  <circle class="region-badge-bg" cx="315" cy="222" r="11" />
+                  <text class="region-badge-txt" x="315" y="222">06</text>
+                  <line class="svg-leader" x1="350" y1="226" x2="514" y2="215" />
+                  <text class="svg-label-text" x="518" y="210">Tálamo</text>
+                  <text class="svg-sub-text" x="518" y="223">“El cocinero”</text>
+                </g>
+
+                <!-- 7. Hipocampo (Curved temporal memory arch) -->
+                <g class="brain-node" role="button" tabindex="0" data-region="hipocampo" aria-label="7. Hipocampo" onclick="selectRegion('hipocampo')" onkeydown="handleRegionKey(event, 'hipocampo')">
+                  <path class="region-shape" d="M 272 282 C 304 294, 344 282, 366 254 C 374 242, 386 248, 378 265 C 356 302, 304 316, 266 298 Z" />
+                  <circle class="region-badge-bg" cx="335" cy="285" r="11" />
+                  <text class="region-badge-txt" x="335" y="285">07</text>
+                  <line class="svg-leader" x1="364" y1="286" x2="508" y2="288" />
+                  <text class="svg-label-text" x="512" y="284">Hipocampo</text>
+                  <text class="svg-sub-text" x="512" y="297">Archivo temporal</text>
+                </g>
+
+                <!-- 8. Amígdala (Almond-shaped smoke detector) -->
+                <g class="brain-node" role="button" tabindex="0" data-region="amigdala" aria-label="8. Amígdala" onclick="selectRegion('amigdala')" onkeydown="handleRegionKey(event, 'amigdala')">
+                  <ellipse class="region-shape" cx="250" cy="272" rx="22" ry="16" />
+                  <circle class="region-badge-bg" cx="250" cy="272" r="11" />
+                  <text class="region-badge-txt" x="250" y="272">08</text>
+                  <line class="svg-leader" x1="230" y1="282" x2="128" y2="368" />
+                  <text class="svg-label-text" x="10" y="382">Amígdala</text>
+                  <text class="svg-sub-text" x="10" y="395">Detector de humo</text>
+                </g>
+
+                <!-- 9. Tronco Encefálico & SGPA -->
+                <g class="brain-node" role="button" tabindex="0" data-region="tronco" aria-label="9. Tronco Encefálico y SGPA" onclick="selectRegion('tronco')" onkeydown="handleRegionKey(event, 'tronco')">
+                  <path class="region-shape" d="M 304 294 C 312 315, 304 360, 294 428 L 352 428 C 346 376, 348 332, 360 304 C 342 296, 322 294, 304 294 Z" />
+                  <circle class="region-badge-bg" cx="326" cy="364" r="11" />
+                  <text class="region-badge-txt" x="326" y="364">09</text>
+                  <line class="svg-leader" x1="348" y1="390" x2="466" y2="438" />
+                  <text class="svg-label-text" x="470" y="432">Tronco Encefálico</text>
+                  <text class="svg-sub-text" x="470" y="445">y SGPA · Nervio Vago</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="region-pills" id="region-pills" aria-label="Acceso rápido a estructuras cerebrales">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- RIGHT: INSPECTOR OR CHALLENGE GAME PANEL -->
+          <div class="inspector-card" id="inspector-panel">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: COMPARATIVE CHART (PHARMA VS NON-PHARMA) -->
+    <section id="sec-comparativo" aria-labelledby="h-comparativo">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">Cuadro comparativo integral · 8 fármacos vs. 5 terapias</span>
+        </div>
+        <span class="dossier-meta">Acción sobre las mismas estructuras cerebrales</span>
+      </div>
+
+      <h2 id="h-comparativo" class="section-heading">Cómo modifican el cerebro las opciones farmacológicas frente a los enfoques no farmacológicos</h2>
+      <p class="section-sub">Contrasta cómo actúan los medicamentos propuestos o evaluados en la clínica psiquiátrica frente a las vías no farmacológicas que promueve Bessel van der Kolk para transformar las mismas estructuras cerebrales.</p>
+
+      <!-- STRUCTURE-BY-STRUCTURE DIRECT PAIRING COMPARATOR -->
+      <div class="pairing-panel card-wrapper">
+        <div class="pairing-controls">
+          <div class="select-group">
+            <label for="pairing-structure-select" class="control-label">Comparador directo por estructura cerebral:</label>
+            <select id="pairing-structure-select" class="styled-select" onchange="renderStructurePairing()">
+              <option value="amigdala">Amígdala (“Detector de humo”)</option>
+              <option value="cpfm">Corteza Prefrontal Medial (“Torre de vigilancia”)</option>
+              <option value="cpfdl_hipo">CPFDL e Hipocampo (Tiempo y archivo mnésico)</option>
+              <option value="insula">Ínsula y Cíngulo Anterior (Interocepción y filtro)</option>
+              <option value="tronco">Tronco Encefálico, SGPA y Nervio Vago (SNA)</option>
+              <option value="broca_talamo">Área de Broca y Tálamo (Lenguaje e integración)</option>
+            </select>
+          </div>
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant); max-width:52ch;">
+            Observa cara a cara qué hace la farmacología sobre este circuito frente a cómo lo reorganizan las prácticas somáticas, de reprocesamiento y relacionales.
+          </p>
+        </div>
+
+        <div class="pairing-grid" id="pairing-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- FULL FILTERABLE COMPARATIVE TABLE -->
+      <div class="table-controls">
+        <div>
+          <span class="control-label">Filtrar cuadro comparativo completo:</span>
+          <div class="filter-pills" role="group" aria-label="Filtrar por categoría de intervención">
+            <button type="button" class="btn-seg" data-cat="all" aria-pressed="true" onclick="setTableCategory('all')">Todas (13)</button>
+            <button type="button" class="btn-seg" data-cat="pharma" aria-pressed="false" onclick="setTableCategory('pharma')">Farmacológicas (8)</button>
+            <button type="button" class="btn-seg" data-cat="nonpharma" aria-pressed="false" onclick="setTableCategory('nonpharma')">No Farmacológicas (5)</button>
+          </div>
+        </div>
+
+        <div class="select-group">
+          <label for="table-structure-filter" class="control-label">Filtrar por estructura cerebral diana:</label>
+          <select id="table-structure-filter" class="styled-select" onchange="renderComparativeTable()">
+            <option value="all">Todas las estructuras</option>
+            <option value="amigdala">Amígdala</option>
+            <option value="cpfm">Corteza Prefrontal Medial (CPFM)</option>
+            <option value="cpfdl">Corteza Prefrontal Dorsolateral (CPFDL)</option>
+            <option value="hipocampo">Hipocampo</option>
+            <option value="insula">Ínsula</option>
+            <option value="cingulo">Cíngulo Anterior</option>
+            <option value="broca">Área de Broca</option>
+            <option value="talamo">Tálamo</option>
+            <option value="tronco">Tronco Encefálico / SNA</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th style="width: 21%;">Opción / Enfoque</th>
+              <th style="width: 25%;">Mecanismo neurobiológico y químico</th>
+              <th style="width: 22%;">Estructuras cerebrales que modifica</th>
+              <th style="width: 32%;">Efecto clínico y límite según van der Kolk</th>
+            </tr>
+          </thead>
+          <tbody id="comp-table-body">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 04: THREE PATHWAYS SYNTHESIS -->
+    <section id="sec-sintesis" aria-labelledby="h-sintesis">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">Síntesis clínica · Neuroplasticidad</span>
+        </div>
+        <span class="dossier-meta">Resumen para examen</span>
+      </div>
+
+      <h2 id="h-sintesis" class="section-heading">Las tres vías para recablear el cerebro traumatizado</h2>
+      <p class="section-sub">Como señala van der Kolk, la mayoría de las personas traumatizadas necesita una combinación empírica de tres vías que aprovechan la neuroplasticidad natural del cerebro:</p>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="figure-card-label">Vía 1 · De arriba abajo (Top-Down)</span>
+          <h3 class="figure-card-title">Hablar, comprender y observar</h3>
+          <p>Fortalece la <strong>corteza prefrontal medial</strong> (“torre de vigilancia”) mediante meditación consciente, terapia relacional, autoliderazgo (IFS) y reconexión social segura. No basta solo el análisis lógico (CPFDL) si antes no se abre el acceso al mundo interno.</p>
+        </article>
+        <article class="figure-card">
+          <span class="figure-card-label">Vía 2 · Química y Tecnología</span>
+          <h3 class="figure-card-title">Silenciar alarma o reorganizar redes</h3>
+          <p>Incluye <strong>fármacos</strong> (ISRS, bloqueadores adrenérgicos, estabilizadores) para bajar el volumen de la alarma y ampliar temporalmente la ventana de tolerancia, así como <strong>neurofeedback</strong> y <strong>EMDR</strong> para cambiar el modo en que el cerebro procesa las ondas y los recuerdos.</p>
+        </article>
+        <article class="figure-card">
+          <span class="figure-card-label">Vía 3 · De abajo arriba (Bottom-Up)</span>
+          <h3 class="figure-card-title">Recalibrar el cuerpo y el SNA</h3>
+          <p>Permite que el cuerpo viva experiencias físicas que contradigan la impotencia y el colapso mediante <strong>respiración</strong>, <strong>yoga</strong>, movimiento rítmico, <em>tapping</em>, teatro y contacto seguro. Actúa vía <strong>nervio vago</strong> sobre el tronco encefálico y la <strong>ínsula</strong>.</p>
+        </article>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <h3 class="aside-title">Fuentes del estudio</h3>
+        <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Contenido sintetizado a partir de <em>El cuerpo lleva la cuenta: Cerebro, mente y cuerpo en la superación del trauma</em> (Bessel van der Kolk) y las transcripciones de sus seminarios clínicos sobre neurociencia del trauma, psicofarmacología, EMDR, yoga, sistemas familiares internos (IFS) y neurofeedback.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA: 9 BRAIN STRUCTURES (Backtick literals throughout for safety)
+    // =========================================================================
+    const BRAIN_REGIONS = {
+      cpfdl: {
+        id: `cpfdl`,
+        num: `01`,
+        name: `Corteza Prefrontal Dorsolateral (CPFDL)`,
+        nick: `“El cronometrador” · Contexto y sentido del tiempo`,
+        location: `Cara lateral del lóbulo frontal (línea externa)`,
+        traumaImpact: `Durante el trauma o un flashback, la CPFDL se desconecta (aparece como “dos agujeros blancos” en los escáneres de RMf). Sin ella, el cerebro pierde la noción del tiempo (“esto también pasará”) y no logra distinguir el pasado del presente. Además, carece de conexiones directas con el cerebro emocional.`,
+        anatomico: {
+          summary: `Situada en el lateral frontal, procesa nuestra relación con el mundo exterior, organiza secuencias de acción y sitúa los recuerdos en una línea temporal (“esto ocurrió hace 13 años y ya terminó”).`,
+          details: `En personas traumatizadas, su desconexión impide que el razonamiento lógico detenga el pánico: por eso la terapia puramente cognitiva suele fracasar cuando el paciente está activado.`
+        },
+        quimico: {
+          summary: `Altos picos de adrenalina y cortisol durante el “shock ineludible” sacan de línea a la CPFDL, entregando el mando al sistema límbico y al tronco encefálico.`,
+          items: [`Adrenalina (exceso desconecta)`, `Cortisol (estrés agudo)`]
+        },
+        farmacologico: {
+          summary: `Los bloqueadores adrenérgicos impiden que la descarga física de adrenalina apague el pensamiento racional; los fármacos dopaminérgicos o sedantes pueden empeorar la iniciativa ejecutiva.`,
+          items: [`Propranolol (mantiene línea racional)`, `Clonidina (baja reactividad)`, `ISRS / Prozac (aporta perspectiva)`, `Benzodiacepinas (interfieren)`]
+        },
+        terapeutico: {
+          summary: `Requiere anclar al sujeto en el presente mientras accede al recuerdo y entrenar la percepción temporal del cuerpo.`,
+          items: [`EMDR (“nota esto, ¿qué pasa después?”)`, `Yoga (conteo de 5 respiraciones)`, `Neurofeedback (mejora función ejecutiva)`]
+        }
+      },
+      cpfm: {
+        id: `cpfm`,
+        num: `02`,
+        name: `Corteza Prefrontal Medial (CPFM / Ventromedial)`,
+        nick: `“La torre de vigilancia” · Inicio de la cresta del yo`,
+        location: `Línea media frontal del cerebro (parte frontal del “mohawk”)`,
+        traumaImpact: `En el trauma crónico muestra actividad reducida y menor volumen cortical. Su apagamiento explica por qué muchos pacientes pierden el sentido de propósito, la brújula interior y la capacidad de observar sus emociones sin actuar impulsivamente.`,
+        anatomico: {
+          summary: `A diferencia de la CPFDL lateral, la CPFM sí posee conexiones directas con el cerebro emocional (amígdala). Actúa como contrapeso del “detector de humo”, permitiendo notar sensaciones internas sin quedar secuestrado.`,
+          details: `Junto con la corteza orbital y el cíngulo, constituye el núcleo ejecutivo de la autoconciencia y el autoliderazgo.`
+        },
+        quimico: {
+          summary: `La disponibilidad de serotonina favorece la capacidad de reflexionar sobre las emociones; la oxitocina y las vías de calma vagal facilitan acceder al mundo interior con seguridad.`,
+          items: [`Serotonina (capacidad reflexiva)`, `Oxitocina (seguridad interna)`]
+        },
+        farmacologico: {
+          summary: `Los ISRS permiten que algunos pacientes den un paso atrás para observarse y comenzar terapia; el MDMA potencia la autoconciencia compasiva; las benzodiacepinas desinhiben el control prefrontal de impulsos.`,
+          items: [`ISRS / Prozac (facilita reflexión)`, `MDMA (amplía ventana de tolerancia)`, `Benzodiacepinas (desinhiben impulsos)`]
+        },
+        terapeutico: {
+          summary: `Funciona como un músculo: crece y aumenta su activación mediante el entrenamiento sistemático de la autoobservación tranquila.`,
+          items: [`Yoga terapéutico (20 semanas activan CPFM)`, `Meditación / Mindfulness (MBSR)`, `IFS (Yo consciente como director)`]
+        }
+      },
+      broca: {
+        id: `broca`,
+        num: `03`,
+        name: `Área de Broca (Hemisferio Izquierdo)`,
+        nick: `Centro del lenguaje · El “terror sin palabras”`,
+        location: `Giro frontal inferior del hemisferio izquierdo (área 47)`,
+        traumaImpact: `Durante un flashback, la RMf revela que el área de Broca se apaga por completo mientras el hemisferio derecho emocional se enciende. Por ello, las víctimas sufren un “terror mudo”: reviven imágenes y sensaciones físicas pero no pueden articular un relato coherente.`,
+        anatomico: {
+          summary: `Es la región cortical encargada de traducir pensamientos y experiencias en lenguaje articulado y narración lógica con principio, desarrollo y final.`,
+          details: `Van der Kolk advierte: mientras un paciente habla fluidamente de una “historia de portada”, probablemente no está conectado con su núcleo traumático; al entrar en él, las palabras desaparecen.`
+        },
+        quimico: {
+          summary: `Se inhibe ante descargas intensas de hormonas del estrés (adrenalina y cortisol) que transfieren el dominio al hemisferio derecho límbico.`,
+          items: [`Cortisol / Adrenalina (inhiben el habla)`, `Oxitocina (facilita vínculo vocal)`]
+        },
+        farmacologico: {
+          summary: `Ningún fármaco crea por sí mismo una narrativa integrada. Los ISRS o la psicoterapia asistida con MDMA reducen el pánico lo suficiente para poder hablar; los antipsicóticos bloqueadores de dopamina aplanan la expresión.`,
+          items: [`ISRS (reduce terror para hablar)`, `MDMA + terapia (facilita relato)`, `Antipsicóticos (atenúan empuje)`]
+        },
+        terapeutico: {
+          summary: `Se recupera integrando las sensaciones antes de exigir palabras, o usando la expresión encarnada y el vínculo seguro.`,
+          items: [`EMDR (convierte fragmentos en historia)`, `Teatro / Trauma Drama (recuperar voz)`, `Psicoterapia relacional`, `Escritura expresiva (Pennebaker)`]
+        }
+      },
+      cingulo: {
+        id: `cingulo`,
+        num: `04`,
+        name: `Cíngulo Anterior (y Cíngulo Posterior)`,
+        nick: `El filtro atencional · Parte de la cresta del yo`,
+        location: `Línea media cerebral, rodeando el cuerpo calloso`,
+        traumaImpact: `Aparece defectuoso o desconectado en casi todo escáner de personas con trauma crónico. Al fallar el filtro, el cerebro queda “demasiado abierto”: sonidos, luces u olores ordinarios bombardean la conciencia, causando hipervigilancia y graves fallos de atención.`,
+        anatomico: {
+          summary: `Forma parte de la “cresta de la autoconcienciación”. El cíngulo anterior filtra los estímulos irrelevantes para que podamos concentrarnos en lo importante y evaluar la relevancia personal de la información.`,
+          details: `En niños con trauma del desarrollo, su disfunción se confunde frecuentemente con déficit de atención (TDAH).`
+        },
+        quimico: {
+          summary: `Su capacidad de filtrado se altera bajo exceso de excitabilidad autonómica adrenérgica y desregulación de los circuitos atencionales fronto-límbicos.`,
+          items: [`Noradrenalina / Adrenalina (saturan filtro)`, `Dopamina (atención y motivación)`]
+        },
+        farmacologico: {
+          summary: `Los antipsicóticos atípicos y estabilizadores pueden calmar la agitación externa, pero bloquean el sistema dopaminérgico (motivación) sin reparar el filtro atencional del cíngulo.`,
+          items: [`Antipsicóticos (bloquean dopamina)`, `Estabilizadores (reducen irritabilidad)`]
+        },
+        terapeutico: {
+          summary: `El entrenamiento directo de las ondas cerebrales y la atención plena ayudan a restablecer la selectividad atencional y la claridad mental.`,
+          items: [`Neurofeedback (calma ruido y mejora foco)`, `Meditación consciente (MBSR)`]
+        }
+      },
+      insula: {
+        id: `insula`,
+        num: `05`,
+        name: `Ínsula`,
+        nick: `Brújula interoceptiva · Registro del cuerpo vivo`,
+        location: `Profundidad de la corteza lateral/medial (cresta del yo)`,
+        traumaImpact: `Muestra una activación claramente reducida en el trauma crónico. Para evitar sentir el terror y el dolor visceral constantes, las personas apagan su ínsula y desarrollan alexitimia: dejan de percibir hambre, frío, saciedad o señales internas de peligro.`,
+        anatomico: {
+          summary: `Registra momento a momento los estados internos del cuerpo (latidos, opresión en el pecho, temperatura, dolor o placer), siendo la base biológica de los “sentimientos primordiales” descritos por Damasio.`,
+          details: `Sin una ínsula activa no sabemos qué sentimos ni podemos tomar decisiones protectoras para cuidar nuestro cuerpo.`
+        },
+        quimico: {
+          summary: `Recibe señales viscerales constantes a través de las fibras aferentes del nervio vago (80 % viajan del cuerpo al cerebro) y traduce cambios hormonales y autonómicos en conciencia corporal.`,
+          items: [`Señales vagales aferentes`, `Cortisol y tono autonómico`]
+        },
+        farmacologico: {
+          summary: `Los fármacos (ISRS, tranquilizantes, antipsicóticos) adormecen o mitigan las sensaciones corporales angustiantes, pero no enseñan a habitar el cuerpo ni convierten las señales internas en aliadas.`,
+          items: [`ISRS / Antipsicóticos (mitigan, no reconectan)`, `Benzodiacepinas (adormecen conciencia)`]
+        },
+        terapeutico: {
+          summary: `Despertar la interocepción de forma gradual y segura es indispensable para ser dueño de uno mismo.`,
+          items: [`Yoga terapéutico (20 semanas activan ínsula)`, `Meditación consciente`, `Seguimiento somático y tapping`]
+        }
+      },
+      talamo: {
+        id: `talamo`,
+        num: `06`,
+        name: `Tálamo`,
+        nick: `“El cocinero” · Integrador de datos sensoriales`,
+        location: `Centro del cerebro (diencéfalo), sobre el tronco encefálico`,
+        traumaImpact: `Cuando la activación emocional es extrema, el tálamo se desconecta. En vez de “cocinar” una percepción unificada, deja los datos sensoriales en bruto: olores, sonidos o destellos quedan aislados y disparan reacciones traumáticas instantáneas.`,
+        anatomico: {
+          summary: `Es la estación donde convergen todas las entradas sensoriales (vista, oído, tacto, cenestesia) para ser procesadas y enviadas tanto hacia la amígdala (vía rápida) como hacia la corteza prefrontal (vía lenta).`,
+          details: `Esta falla de integración explica por qué los recuerdos traumáticos no se guardan como historias sino como fragmentos sensoriales inconexos.`
+        },
+        quimico: {
+          summary: `La sobrecarga de adrenalina y cortisol durante el terror interrumpe el filtrado e integración normal en los circuitos tálamo-corticales.`,
+          items: [`Adrenalina (sobrecarga sensorial)`, `Cortisol (desconexión integradora)`]
+        },
+        farmacologico: {
+          summary: `Ningún medicamento reensambla por sí solo las piezas sensoriales fragmentadas en el tálamo; los fármacos solo reducen la intensidad reactiva posterior.`,
+          items: [`Propranolol / Clonidina (bajan respuesta)`, `Antipsicóticos (atenúan hiperreactividad)`]
+        },
+        terapeutico: {
+          summary: `Las terapias que sincronizan movimiento, atención bilateral e integración sensorial permiten que el tálamo vuelva a operar en línea.`,
+          items: [`EMDR (integra fragmentos sensoriales)`, `Integración sensorial / Juego y teatro`, `Yoga`]
+        }
+      },
+      hipocampo: {
+        id: `hipocampo`,
+        num: `07`,
+        name: `Hipocampo`,
+        nick: `Archivo contextual de la memoria · Pasado vs. presente`,
+        location: `Lóbulo temporal medial, detrás de la amígdala`,
+        traumaImpact: `La hiperactivación traumática desconecta al hipocampo. Al no poder asignar contexto de tiempo y lugar, los recuerdos quedan bloqueados como huellas emocionales atemporales: la persona siente que la tragedia ocurre ahora mismo, aunque hayan pasado décadas.`,
+        anatomico: {
+          summary: `Colabora con la CPFDL para consolidar la memoria narrativa explícita, situando cada acontecimiento en un tiempo, espacio y significado coherentes.`,
+          details: `Diferencia el “recuerdo narrativo” (una historia contada del pasado) del “recuerdo traumático” (fragmentos que se reviven en el presente).`
+        },
+        quimico: {
+          summary: `Es altamente sensible al exceso prolongado de cortisol y adrenalina, hormonas que deterioran su capacidad de archivar e integrar recuerdos durante el shock.`,
+          items: [`Cortisol crónico (bloquea consolidación)`, `Adrenalina (en exceso satura sistema)`]
+        },
+        farmacologico: {
+          summary: `En el estudio Prozac vs. EMDR, los ISRS mitigaron los síntomas solo mientras se tomaban (recaída al suspenderlos) porque el recuerdo no se integró; las benzodiacepinas incluso interfieren con el procesamiento mnésico.`,
+          items: [`ISRS / Prozac (no integra el recuerdo)`, `Benzodiacepinas (interfieren procesamiento)`, `MDMA + terapia (permite revisitar)`]
+        },
+        terapeutico: {
+          summary: `Al mantener el cerebro anclado en el presente mientras se evoca el trauma, el hipocampo logra archivarlo por fin como algo terminado.`,
+          items: [`EMDR (60 % curación a 8 meses, tipo sueño REM)`, `Psicoterapia relacional segura`, `PBSP / Estructuras`]
+        }
+      },
+      amigdala: {
+        id: `amigdala`,
+        num: `08`,
+        name: `Amígdala`,
+        nick: `“El detector de humo” · Alarma de peligro`,
+        location: `Sistema límbico, extremo anterior del hipocampo`,
+        traumaImpact: `En prácticamente todos los estudios de trauma la amígdala es hiperreactiva. Interpreta sonidos, tonos de voz, miradas o sensaciones corporales benignas como amenazas mortales inminentes, manteniendo al cuerpo en lucha o huida constante.`,
+        anatomico: {
+          summary: `Conjunto nuclear del sistema límbico que decide en milisegundos si un estímulo representa peligro o seguridad, antes de que intervenga el pensamiento consciente.`,
+          details: `No distingue entre una amenaza real actual y un recordatorio sutil del pasado (como el acento holandés del terapeuta que detonó pánico en una paciente).`
+        },
+        quimico: {
+          summary: `Su sensibilidad aumenta drásticamente cuando hay niveles bajos de serotonina; al dispararse, ordena liberar potentes hormonas del estrés (adrenalina y cortisol) hacia todo el organismo.`,
+          items: [`Serotonina (baja = hiperreactividad)`, `Adrenalina y Cortisol (respuesta alarma)`, `Oxitocina (calma señal de miedo)`]
+        },
+        farmacologico: {
+          summary: `Los ISRS elevan la serotonina para amortiguar su disparo; el MDMA reduce drásticamente el miedo y la defensividad; los estabilizadores atenúan pánico e irritabilidad; propranolol/clonidina bloquean su salida adrenérgica.`,
+          items: [`ISRS / Prozac, Zoloft, Paxil`, `MDMA (baja miedo en terapia)`, `Estabilizadores (valproato, litio, topiramato)`, `Propranolol / Clonidina (bloqueo periférico)`]
+        },
+        terapeutico: {
+          summary: `Hasta hoy, van der Kolk destaca que la meditación intensiva a largo plazo y el neurofeedback cuentan con evidencia directa de modificar la amígdala, junto con el trabajo de autoliderazgo.`,
+          items: [`Neurofeedback (calma lóbulo temporal der.)`, `Meditación a largo plazo`, `IFS (calma mediante CPFM)`, `PBSP (reconfigura mapa implícito)`]
+        }
+      },
+      tronco: {
+        id: `tronco`,
+        num: `09`,
+        name: `Tronco Encefálico y Sustancia Gris Periacueductal (SGPA)`,
+        nick: `“El cerebro de cucaracha” y mantenimiento básico (housekeeping)`,
+        location: `Base del encéfalo, conectado al sistema nervioso autónomo y nervio vago`,
+        traumaImpact: `El trauma golpea con mayor fuerza en este nivel primitivo: altera la respiración, el sueño, el apetito, la digestión y la excreción. Ante rostros neutros, la SGPA se enciende como en el miedo más elemental; si no hay escape, induce colapso o paralización.`,
+        anatomico: {
+          summary: `Es la parte evolutivamente más antigua que compartimos con bebés y animales. Coordina el sistema nervioso autónomo (simpático: lucha/huida; parasimpático/vagal ventral: conexión social; vagal dorsal: inmovilización).`,
+          details: `80 % de las fibras del nervio vago suben desde las vísceras al cerebro, lo que convierte la postura, la respiración y el corazón en vías directas hacia el encéfalo.`
+        },
+        quimico: {
+          summary: `Regulado por adrenalina, cortisol, tono vagal y opioides endógenos (sustancias tipo morfina liberadas bajo estrés extremo que bloquean el dolor, explicando la calma paradójica tras autolesiones o reexposición).`,
+          items: [`Adrenalina (taquicardia / vigilancia)`, `Opioides endógenos (analgesia al estrés)`, `Nervio Vago Ventral (seguridad social)`]
+        },
+        farmacologico: {
+          summary: `Propranolol y clonidina actúan en el SNA bloqueando adrenalina (pesadillas/insomnio); naltrexona bloquea opioides endógenos para frenar autolesiones; antipsicóticos sedan agitación extrema bloqueando dopamina.`,
+          items: [`Propranolol / Clonidina (SNA)`, `Naltrexona (antagonista opioide)`, `Antipsicóticos (sedación, bloquean dopamina)`]
+        },
+        terapeutico: {
+          summary: `La vía más eficaz aquí es “de abajo arriba”: darle al cuerpo sensaciones rítmicas y seguras que recalibren directamente el sistema nervioso autónomo.`,
+          items: [`Respiración consciente (único acceso voluntario al SNA)`, `Yoga (tono vagal y ritmo cardíaco)`, `Tapping / Acupresión`, `Ritmos comunitarios, teatro y abrazo seguro`]
+        }
+      }
+    };
+
+    const REGION_ORDER = [`cpfdl`, `cpfm`, `broca`, `cingulo`, `insula`, `talamo`, `hipocampo`, `amigdala`, `tronco`];
+
+    // =========================================================================
+    // DATA: BASAL VS FLASHBACK METERS
+    // =========================================================================
+    const SCAN_STATES = {
+      basal: [
+        { name: `CPFDL & Hipocampo (Sentido del tiempo y contexto)`, pct: 86, status: `En línea · 86 %`, color: `var(--data-3)`, caption: `El cerebro sitúa los recuerdos en el pasado: sabe que el peligro terminó.` },
+        { name: `Área de Broca (Centro del habla, hemisferio izq.)`, pct: 88, status: `En línea · 88 %`, color: `var(--data-1)`, caption: `Es posible traducir sensaciones internas en un relato lógico con palabras.` },
+        { name: `Línea media: CPFM, Cíngulo e Ínsula`, pct: 82, status: `Activa · 82 %`, color: `var(--data-1)`, caption: `La torre de vigilancia y la interocepción observan el cuerpo con calma.` },
+        { name: `Amígdala y Hemisferio Derecho Límbico`, pct: 24, status: `Regulada · 24 %`, color: `var(--data-context)`, caption: `El detector de humo permanece en reposo vigilante, sin falsa alarma.` },
+        { name: `Tronco Encefálico / SNA (Lucha, huida o colapso)`, pct: 20, status: `Tono Vagal Ventral · 20 %`, color: `var(--data-3)`, caption: `Ritmo cardíaco y respiración estables; apertura a la sintonización social.` }
+      ],
+      flashback: [
+        { name: `CPFDL & Hipocampo (Sentido del tiempo y contexto)`, pct: 12, status: `Desconectada · 12 %`, color: `var(--error)`, caption: `“Dos agujeros blancos” en el escáner: el paso del tiempo desaparece; el pasado se vive como hoy.` },
+        { name: `Área de Broca (Centro del habla, hemisferio izq.)`, pct: 10, status: `Apagada · 10 %`, color: `var(--error)`, caption: `“Terror sin palabras” (speechless terror): la persona queda muda o solo emite fragmentos.` },
+        { name: `Línea media: CPFM, Cíngulo e Ínsula`, pct: 18, status: `Hipoactiva · 18 %`, color: `var(--data-4)`, caption: `Falla el filtro de estímulos y se desconecta la torre de vigilancia; domina el impulso o la disociación.` },
+        { name: `Amígdala y Hemisferio Derecho Límbico`, pct: 95, status: `Hiperactivada · 95 %`, color: `var(--data-4)`, caption: `El detector de humo secuestra la mente con terror puro, imágenes y sensaciones aisladas.` },
+        { name: `Tronco Encefálico / SNA (Lucha, huida o colapso)`, pct: 92, status: `Alarma simpática / SGPA · 92 %`, color: `var(--data-2)`, caption: `Adrenalina y cortisol disparan pulso, presión y respiración o provocan paralización.` }
+      ]
+    };
+
+    // =========================================================================
+    // DATA: 10 CLINICAL CHALLENGES FOR GAME MODE
+    // =========================================================================
+    const CHALLENGES = [
+      {
+        mode: `Anatómico`,
+        question: `Un paciente revive un accidente de hace 13 años y, en pleno flashback, es incapaz de pronunciar palabras para explicar lo que siente. ¿Qué estructura del hemisferio izquierdo se apagó?`,
+        hint: `Pista: van der Kolk cita a Shakespeare y lo llama “terror mudo” (speechless terror).`,
+        answer: `broca`,
+        explanation: `Correcto: el Área de Broca (área 47 en el hemisferio izquierdo) se desconecta durante los flashbacks, dejando la experiencia atrapada en sensaciones sin relato.`
+      },
+      {
+        mode: `Químico`,
+        question: `Los niveles bajos de serotonina vuelven hipersensible al “detector de humo” cerebral, haciendo que interprete estímulos neutros como amenazas mortales. ¿A qué estructura corresponde?`,
+        hint: `Pista: se ubica en el sistema límbico, justo delante del hipocampo.`,
+        answer: `amigdala`,
+        explanation: `Exacto: la Amígdala es bañada por serotonina; cuando esta escasea, el detector de humo sobre-reacciona y libera adrenalina y cortisol.`
+      },
+      {
+        mode: `Farmacológico`,
+        question: `¿Sobre qué sistema/estructura actúa directamente el propranolol y la clonidina al bloquear los efectos físicos de la adrenalina (pesadillas, insomnio y taquicardia)?`,
+        hint: `Pista: regula la activación autonómica básica y las respuestas viscerales de alarma.`,
+        answer: `tronco`,
+        explanation: `Bien diagnosticado: propranolol y clonidina actúan en el Sistema Nervioso Autónomo / Tronco Encefálico bloqueando la adrenalina para frenar la hiperactivación.`
+      },
+      {
+        mode: `Terapéutico`,
+        question: `Tras 20 semanas de yoga terapéutico, los escáneres de mujeres con trauma crónico mostraron mayor activación en la CPFM y en esta estructura profunda clave para vencer la alexitimia y sentir el cuerpo. ¿Cuál es?`,
+        hint: `Pista: su nombre designa el registro interoceptivo de latidos, hambre y opresión.`,
+        answer: `insula`,
+        explanation: `Correcto: la Ínsula es el centro de la interocepción. El yoga despierta su actividad para volver a habitar el cuerpo con seguridad.`
+      },
+      {
+        mode: `Anatómico`,
+        question: `En la RMf de un flashback aparecen “dos agujeros blancos” frontolaterales: el paciente pierde la noción de que “esto también pasará” y siente que el peligro nunca terminará. ¿Qué estructura es?`,
+        hint: `Pista: es lateral (no de la línea media) y actúa como el “cronometrador” temporal.`,
+        answer: `cpfdl`,
+        explanation: `Exacto: la Corteza Prefrontal Dorsolateral (CPFDL) aporta contexto temporal. Cuando cae desconectada, el trauma se siente interminable.`
+      },
+      {
+        mode: `Terapéutico`,
+        question: `En el modelo IFS (Sistemas Familiares Internos), el terapeuta ayuda a cultivar un “Yo consciente” que actúe como director de orquesta para calmar la amígdala. ¿Qué estructura de la línea media encarna este rol?`,
+        hint: `Pista: van der Kolk la llama “la torre de vigilancia”, inicio del “mohawk”.`,
+        answer: `cpfm`,
+        explanation: `Correcto: la Corteza Prefrontal Medial (CPFM) es la única región cortical conectada directamente con la amígdala para ejercer autoliderazgo.`
+      },
+      {
+        mode: `Anatómico`,
+        question: `En el trauma crónico, esta estructura funciona como un filtro defectuoso: deja el cerebro “demasiado abierto” y bombardeado por cualquier ruido, luz u olor cotidiano. ¿Cuál es?`,
+        hint: `Pista: forma un arco sobre el cuerpo calloso en la línea media.`,
+        answer: `cingulo`,
+        explanation: `Muy bien: el Cíngulo Anterior es el filtro atencional del cerebro; el neurofeedback ayuda a recalibrar su actividad.`
+      },
+      {
+        mode: `Farmacológico`,
+        question: `En un estudio piloto de van der Kolk, la naltrexona ayudó a reducir conductas autolesivas bloqueando unas sustancias tipo morfina que fabrica el propio cuerpo ante el estrés extremo. ¿Dónde se origina esa analgesia de supervivencia?`,
+        hint: `Pista: incluye la sustancia gris periacueductal (SGPA) en la base del cerebro.`,
+        answer: `tronco`,
+        explanation: `Exacto: el Tronco Encefálico / SGPA coordina la respuesta analgésica mediada por opioides endógenos frente al estrés ineludible.`
+      },
+      {
+        mode: `Terapéutico`,
+        question: `En el estudio Prozac vs. EMDR, la técnica EMDR logró que el recuerdo dejara de ser un presente aterrador y se archivara como una historia terminada (“se acabó”). ¿Qué estructura mnésica logra por fin integrar ese recuerdo?`,
+        hint: `Pista: tiene forma arqueada en el lóbulo temporal, detrás de la amígdala.`,
+        answer: `hipocampo`,
+        explanation: `Correcto: el Hipocampo archiva la memoria narrativa en el tiempo; el EMDR facilita su integración asociativa de modo similar al sueño REM.`
+      },
+      {
+        mode: `Anatómico`,
+        question: `Llamado “el cocinero” por van der Kolk, mezcla todas las entradas sensoriales (vista, oído, tacto) en una percepción coherente; cuando falla bajo shock, quedan fragmentos aislados que disparan pánico. ¿Qué estructura es?`,
+        hint: `Pista: está en el centro profundo del cerebro, encima del tronco y debajo del cíngulo.`,
+        answer: `talamo`,
+        explanation: `Excelente: el Tálamo integra las sensaciones entrantes antes de enviarlas a la amígdala y la corteza.`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 13 INTERVENTIONS FOR COMPARATIVE MATRIX (8 Pharma + 5 Non-Pharma)
+    // =========================================================================
+    const INTERVENTIONS = [
+      // 8 PHARMACOLOGICAL
+      {
+        id: `propranolol`,
+        name: `Propranolol`,
+        category: `pharma`,
+        via: `Fármaco bloqueador beta (SNA)`,
+        mechanism: `Bloquea los receptores periféricos de la adrenalina (“el combustible de la activación”), frenando la cascada física de taquicardia y alerta.`,
+        targets: [`tronco`, `amigdala`, `cpfdl`],
+        effect: `Reduce pesadillas, insomnio y reactividad ante detonantes; ayuda a mantener encendido el cerebro racional para decidir antes de actuar.`,
+        limit: `Solo atenúa síntomas autonómicos; no resuelve la raíz del recuerdo ni enseña autorregulación corporal (van der Kolk lo receta cada vez menos frente al yoga).`
+      },
+      {
+        id: `clonidina`,
+        name: `Clonidina`,
+        category: `pharma`,
+        via: `Fármaco modulador autonómico (SNA)`,
+        mechanism: `Actúa sobre el sistema nervioso autónomo reduciendo la descarga simpática de noradrenalina y la hiperreactividad fisiológica al estrés.`,
+        targets: [`tronco`, `amigdala`],
+        effect: `Disminuye la hiperactivación física, la agitación nocturna, los sobresaltos y el insomnio postraumático.`,
+        limit: `Mitiga las expresiones de una fisiología alterada sin reconfigurar la percepción de seguridad ni sanar el apego o la memoria.`
+      },
+      {
+        id: `isrs`,
+        name: `ISRS (Prozac / fluoxetina, Zoloft, Paxil, Celexa)`,
+        category: `pharma`,
+        via: `Fármaco serotoninérgico`,
+        mechanism: `Inhiben la recaptación de serotonina para elevar su nivel sináptico, amortiguando la hiperreactividad del “detector de humo”.`,
+        targets: [`amigdala`, `cpfm`, `cpfdl`, `broca`],
+        effect: `Dan una “sensación de perspectiva”, mejoran el control de impulsos y ayudan al paciente a reflexionar (“estar aquí y no allá”) para sostener terapia.`,
+        limit: `Aportan solo 5–15 % sobre el placebo; en el estudio Prozac vs. EMDR, todos los pacientes recaían al suspender el fármaco porque no integra el recuerdo. Menos eficaz en veteranos que en civiles.`
+      },
+      {
+        id: `naltrexona`,
+        name: `Naltrexona`,
+        category: `pharma`,
+        via: `Fármaco antagonista opioide`,
+        mechanism: `Bloquea los receptores de opioides endógenos (sustancias tipo morfina liberadas por el cerebro ante estrés intenso o reexposición).`,
+        targets: [`tronco`, `amigdala`],
+        effect: `Disminuye conductas autolesivas (impide el alivio analgésico tras cortarse) y reduce la hiperactivación en el ciclo TEPT–abstinencia de sustancias.`,
+        limit: `Solo resulta útil en un subgrupo específico de casos; no aborda la fragmentación mnésica ni el vínculo corporal.`
+      },
+      {
+        id: `antipsicoticos`,
+        name: `Antipsicóticos atípicos (Risperdal, Seroquel, Abilify, Zyprexa)`,
+        category: `pharma`,
+        via: `Fármaco bloqueador dopaminérgico`,
+        mechanism: `Bloquean el sistema de dopamina —el motor cerebral de la recompensa, el placer y la motivación— para sedar la excitación extrema.`,
+        targets: [`tronco`, `cingulo`, `insula`],
+        effect: `A bajas dosis pueden calmar temporalmente a pacientes completamente descontrolados o con insomnio grave cuando otras vías fallan.`,
+        limit: `Apagan el placer y el empuje vital (“pierden su agudeza”); su uso masivo en veteranos y clínicas reemplaza el entrenamiento en autorregulación.`
+      },
+      {
+        id: `benzodiacepinas`,
+        name: `Benzodiacepinas (Valium, Xanax, Klonopin, Ativan)`,
+        category: `pharma`,
+        via: `Fármaco tranquilizante (análogo al alcohol)`,
+        mechanism: `Deprimen la excitabilidad neuronal del SNC de forma similar al alcohol, reduciendo la ansiedad consciente pero debilitando el freno cortical.`,
+        targets: [`amigdala`, `cpfm`, `hipocampo`, `insula`],
+        effect: `Aportan calma inmediata y reducen la preocupación aguda en crisis puntuales (usadas con diario de detonantes).`,
+        limit: `Alto potencial adictivo; desinhiben impulsos dañinos hacia seres queridos; interfieren con el procesamiento del trauma y generan fuerte agitación en abstinencia.`
+      },
+      {
+        id: `estabilizadores`,
+        name: `Estabilizadores y anticonvulsivos (Litio, Valproato, Topiramato, Lamotrigina)`,
+        category: `pharma`,
+        via: `Fármaco modulador de excitabilidad`,
+        mechanism: `Estabilizan la transmisión eléctrica y la reactividad límbica excesiva ante estímulos menores.`,
+        targets: [`amigdala`, `cingulo`, `cpfm`],
+        effect: `Muestran efectos ligeramente positivos en la reducción de agresividad, irritabilidad, pánico e hiperactivación (ej. valproato en veteranos crónicos).`,
+        limit: `Controlan descargas sintomáticas sin restaurar la capacidad de sentir seguridad ni integrar el pasado.`
+      },
+      {
+        id: `mdma`,
+        name: `MDMA en psicoterapia asistida (Protocolo Mithoefer)`,
+        category: `pharma`,
+        via: `Agente empatógeno + psicoterapia de 8 h`,
+        mechanism: `Aumenta oxitocina, vasopresina, cortisol y prolactina; reduce el miedo de la amígdala y potencia la autocompasión y curiosidad.`,
+        targets: [`amigdala`, `cpfm`, `hipocampo`, `broca`],
+        effect: `Mantiene al paciente dentro de la ventana de tolerancia para visitar partes exiliadas sin pánico abrumador (83 % de curación vs. 25 % placebo en piloto, sostenida al año).`,
+        limit: `Requiere un encuadre terapéutico estricto (sesiones largas con dos terapeutas); mal administrado puede desbordar a pacientes muy frágiles.`
+      },
+      // 5 NON-PHARMACOLOGICAL
+      {
+        id: `meditacion`,
+        name: `Meditación y Mindfulness (MBSR / Concienciación)`,
+        category: `nonpharma`,
+        via: `Regulación de arriba abajo (Top-Down)`,
+        mechanism: `Entrena la atención sostenida y sin juicio sobre sensaciones y pensamientos, generando neuroplasticidad estructural en la línea media.`,
+        targets: [`cpfm`, `insula`, `amigdala`, `cingulo`],
+        effect: `Engrosa y activa la CPFM (“torre de vigilancia”) y la ínsula (estudios de Lazar y Hölzel); la práctica a largo plazo reduce directamente la activación de la amígdala.`,
+        limit: `En trauma severo, la quietud silenciosa puede detonar pánico al enfrentar sensaciones viscerales intolerables; suele ser mejor iniciar con movimiento (yoga).`
+      },
+      {
+        id: `yoga`,
+        name: `Yoga Terapéutico (Pranayama, Asanas y Atención)`,
+        category: `nonpharma`,
+        via: `Integración abajo arriba + arriba abajo`,
+        mechanism: `Actúa sobre las fibras aferentes del nervio vago mediante respiración voluntaria, postura y ritmo cardíaco; entrena la percepción temporal (“5 respiraciones”).`,
+        targets: [`insula`, `cpfm`, `cpfdl`, `tronco`, `talamo`],
+        effect: `Tras 20 semanas aumentó la activación de la ínsula y CPFM en mujeres con trauma crónico; superó a la medicación en eficacia sostenida al enseñar amistad con el cuerpo.`,
+        limit: `Exige instructores sensibles al trauma (evitar toques físicos inesperados que disparen el sistema de alarma).`
+      },
+      {
+        id: `neurofeedback`,
+        name: `Neurofeedback (EEG / qEEG y ondas alfa-theta)`,
+        category: `nonpharma`,
+        via: `Reprogramación directa de ondas cerebrales`,
+        mechanism: `Sensores EEG proyectan la actividad cerebral y recompensan ondas estabilizadoras (alfa/theta) mientras inhiben el exceso de ondas lentas frontales y el centro del miedo.`,
+        targets: [`amigdala`, `cingulo`, `cpfdl`, `cpfm`],
+        effect: `Calma el lóbulo temporal derecho/amígdala (única vía junto a la meditación con evidencia directa ahí), mejora el filtro del cíngulo y reduce ~30 % los síntomas de TEPT.`,
+        limit: `Ideal para estabilizar a pacientes muy desregulados antes de hablar, pero requiere sesiones repetidas y equipamiento especializado.`
+      },
+      {
+        id: `emdr`,
+        name: `EMDR (Desensibilización y Reprocesamiento por Movimientos Oculares)`,
+        category: `nonpharma`,
+        via: `Reprocesamiento e integración mnésica (REM)`,
+        mechanism: `La estimulación bilateral (movimientos sacádicos) abre redes asociativas manteniendo el cerebro anclado en el presente, imitando el procesamiento del sueño REM.`,
+        targets: [`talamo`, `hipocampo`, `cpfdl`, `broca`],
+        effect: `Superó ampliamente a Prozac: a los 8 meses el 60 % logró curación completa (sin recaída) y mayor alivio depresivo; el trauma se vuelve una historia pasada (“se acabó”).`,
+        limit: `En trauma complejo del desarrollo puede ser insuficiente como única técnica si el paciente se disocia o carece de ventana de tolerancia previa.`
+      },
+      {
+        id: `ifs_relacional`,
+        name: `Psicoterapia Relacional, IFS (Autoliderazgo), Teatro y PBSP`,
+        category: `nonpharma`,
+        via: `Sintonización interpersonal y diálogo interno`,
+        mechanism: `La seguridad relacional activa el Complejo Vagal Ventral (Porges); IFS separa al “Yo” (CPFM) de partes protectoras (“jefes”/“bomberos”) y exiliadas; el teatro y PBSP crean nuevos mapas corporales y vocales.`,
+        targets: [`tronco`, `cpfm`, `amigdala`, `broca`, `hipocampo`],
+        effect: `Restaura la seguridad visceral, la autocompasión (mejoras sostenidas en estudios de IFS) y permite recuperar la voz en escenarios seguros (Trauma Drama / Shakespeare).`,
+        limit: `Requiere que exista un mínimo de conciencia dual (“observarse sin huir”); si hay alexitimia extrema, conviene combinar primero con yoga o neurofeedback.`
+      }
+    ];
+
+    const STRUCTURE_PAIRINGS = {
+      amigdala: {
+        pharmaIds: [`isrs`, `mdma`, `estabilizadores`, `propranolol`],
+        nonPharmaIds: [`neurofeedback`, `meditacion`, `ifs_relacional`]
+      },
+      cpfm: {
+        pharmaIds: [`isrs`, `mdma`, `benzodiacepinas`],
+        nonPharmaIds: [`yoga`, `meditacion`, `ifs_relacional`]
+      },
+      cpfdl_hipo: {
+        pharmaIds: [`propranolol`, `isrs`, `benzodiacepinas`],
+        nonPharmaIds: [`emdr`, `yoga`, `neurofeedback`]
+      },
+      insula: {
+        pharmaIds: [`antipsicoticos`, `benzodiacepinas`, `isrs`],
+        nonPharmaIds: [`yoga`, `meditacion`]
+      },
+      tronco: {
+        pharmaIds: [`propranolol`, `clonidina`, `naltrexona`, `antipsicoticos`],
+        nonPharmaIds: [`yoga`, `ifs_relacional`]
+      },
+      broca_talamo: {
+        pharmaIds: [`isrs`, `mdma`, `antipsicoticos`],
+        nonPharmaIds: [`emdr`, `ifs_relacional`, `yoga`]
+      }
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let appState = {
+      activityMode: `explore`, // 'explore' | 'challenge'
+      lensMode: `anatomico`,   // 'anatomico' | 'quimico' | 'farmacologico' | 'terapeutico'
+      selectedRegion: `cpfm`,
+      exploredRegions: [`cpfm`],
+      challengeIndex: 0,
+      challengeCorrectIds: [],
+      lastFeedback: null,
+      tableCategory: `all`,
+      brainMonitorState: `basal`
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activityMode: appState.activityMode,
+            lensMode: appState.lensMode,
+            selectedRegion: appState.selectedRegion,
+            exploredRegions: appState.exploredRegions,
+            challengeIndex: appState.challengeIndex,
+            challengeCorrectIds: appState.challengeCorrectIds
+          });
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activityMode) appState.activityMode = saved.activityMode;
+            if (saved.lensMode) appState.lensMode = saved.lensMode;
+            if (saved.selectedRegion && BRAIN_REGIONS[saved.selectedRegion]) {
+              appState.selectedRegion = saved.selectedRegion;
+            }
+            if (Array.isArray(saved.exploredRegions)) {
+              appState.exploredRegions = saved.exploredRegions.filter(id => Boolean(BRAIN_REGIONS[id]));
+              if (appState.exploredRegions.length === 0) appState.exploredRegions = [`cpfm`];
+            }
+            if (typeof saved.challengeIndex === `number`) {
+              appState.challengeIndex = Math.max(0, Math.min(CHALLENGES.length - 1, saved.challengeIndex));
+            }
+            if (Array.isArray(saved.challengeCorrectIds)) {
+              appState.challengeCorrectIds = saved.challengeCorrectIds;
+            }
+          }
+        }
+      } catch (e) {
+        // Continue with defaults
+      }
+
+      renderBrainMonitor();
+      renderRegionPills();
+      syncLabUI();
+      renderStructurePairing();
+      renderComparativeTable();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & SCROLL HELPERS
+    // =========================================================================
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function jumpToRegionFromTable(regionId) {
+      if (!BRAIN_REGIONS[regionId]) return;
+      appState.activityMode = `explore`;
+      selectRegion(regionId);
+      scrollToSection(`sec-laboratorio`);
+    }
+
+    // =========================================================================
+    // SECTION 01: BRAIN MONITOR (BASAL VS FLASHBACK)
+    // =========================================================================
+    function setBrainState(mode) {
+      appState.brainMonitorState = mode;
+      const btnBasal = document.getElementById(`btn-state-basal`);
+      const btnFlash = document.getElementById(`btn-state-flashback`);
+      if (btnBasal) btnBasal.setAttribute(`aria-pressed`, mode === `basal` ? `true` : `false`);
+      if (btnFlash) btnFlash.setAttribute(`aria-pressed`, mode === `flashback` ? `true` : `false`);
+      renderBrainMonitor();
+    }
+
+    function renderBrainMonitor() {
+      const container = document.getElementById(`brain-meters`);
+      if (!container) return;
+      const items = SCAN_STATES[appState.brainMonitorState] || SCAN_STATES.basal;
+      container.innerHTML = items.map(item => `
+        <div>
+          <div class="meter-item-head">
+            <span class="meter-name">${item.name}</span>
+            <span class="meter-status" style="color: ${item.color};">${item.status}</span>
+          </div>
+          <div class="meter-track" role="progressbar" aria-valuenow="${item.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${item.name}">
+            <div class="meter-fill" style="width: ${item.pct}%; background-color: ${item.color};"></div>
+          </div>
+          <div class="meter-caption">${item.caption}</div>
+        </div>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // SECTION 02: INTERACTIVE BRAIN EXPLORER & GAME
+    // =========================================================================
+    function setActivityMode(mode) {
+      appState.activityMode = mode;
+      appState.lastFeedback = null;
+      clearQuizSvgHighlights();
+      syncLabUI();
+      persistState();
+    }
+
+    function setLensMode(lens) {
+      appState.lensMode = lens;
+      syncLabUI();
+      persistState();
+    }
+
+    function handleRegionKey(ev, regionId) {
+      if (ev.key === `Enter` || ev.key === ` `) {
+        ev.preventDefault();
+        selectRegion(regionId);
+      }
+    }
+
+    function selectRegion(regionId) {
+      if (!BRAIN_REGIONS[regionId]) return;
+
+      if (appState.activityMode === `challenge`) {
+        evaluateChallengeAnswer(regionId);
+        return;
+      }
+
+      appState.selectedRegion = regionId;
+      if (!appState.exploredRegions.includes(regionId)) {
+        appState.exploredRegions.push(regionId);
+      }
+      syncLabUI();
+      persistState();
+    }
+
+    function clearQuizSvgHighlights() {
+      const nodes = document.querySelectorAll(`.brain-node`);
+      nodes.forEach(node => {
+        node.classList.remove(`quiz-correct`, `quiz-wrong`);
+      });
+    }
+
+    function evaluateChallengeAnswer(regionId) {
+      const currentQ = CHALLENGES[appState.challengeIndex];
+      if (!currentQ) return;
+
+      clearQuizSvgHighlights();
+      const clickedNode = document.querySelector(`.brain-node[data-region="${regionId}"]`);
+      const isCorrect = regionId === currentQ.answer;
+
+      if (isCorrect) {
+        if (clickedNode) clickedNode.classList.add(`quiz-correct`);
+        if (!appState.challengeCorrectIds.includes(appState.challengeIndex)) {
+          appState.challengeCorrectIds.push(appState.challengeIndex);
+        }
+        appState.lastFeedback = {
+          correct: true,
+          chosenName: BRAIN_REGIONS[regionId].name,
+          text: currentQ.explanation
+        };
+      } else {
+        if (clickedNode) clickedNode.classList.add(`quiz-wrong`);
+        appState.lastFeedback = {
+          correct: false,
+          chosenName: BRAIN_REGIONS[regionId].name,
+          text: `Seleccionaste ${BRAIN_REGIONS[regionId].name}. Revisa la pista e intenta con otra región del mapa.`
+        };
+      }
+
+      syncLabUI();
+      persistState();
+    }
+
+    function nextChallenge() {
+      clearQuizSvgHighlights();
+      appState.lastFeedback = null;
+      appState.challengeIndex = (appState.challengeIndex + 1) % CHALLENGES.length;
+      syncLabUI();
+      persistState();
+    }
+
+    function prevChallenge() {
+      clearQuizSvgHighlights();
+      appState.lastFeedback = null;
+      appState.challengeIndex = (appState.challengeIndex - 1 + CHALLENGES.length) % CHALLENGES.length;
+      syncLabUI();
+      persistState();
+    }
+
+    function resetProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar progreso`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar progreso`;
+      }
+      appState.exploredRegions = [`cpfm`];
+      appState.selectedRegion = `cpfm`;
+      appState.challengeIndex = 0;
+      appState.challengeCorrectIds = [];
+      appState.lastFeedback = null;
+      clearQuizSvgHighlights();
+      syncLabUI();
+      persistState();
+    }
+
+    function renderRegionPills() {
+      const wrap = document.getElementById(`region-pills`);
+      if (!wrap) return;
+      wrap.innerHTML = REGION_ORDER.map(id => {
+        const reg = BRAIN_REGIONS[id];
+        return `
+          <button type="button" class="region-pill" data-region-pill="${id}" onclick="selectRegion('${id}')">
+            <span class="region-pill-num">${reg.num}</span>
+            <span>${reg.name.split(` (`)[0]}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function syncLabUI() {
+      // Activity tabs
+      const tabExplore = document.getElementById(`tab-explore`);
+      const tabChallenge = document.getElementById(`tab-challenge`);
+      const lensBar = document.getElementById(`lens-bar-wrap`);
+      if (tabExplore) tabExplore.setAttribute(`aria-selected`, appState.activityMode === `explore` ? `true` : `false`);
+      if (tabChallenge) tabChallenge.setAttribute(`aria-selected`, appState.activityMode === `challenge` ? `true` : `false`);
+
+      // Lens buttons
+      const lensNames = {
+        anatomico: `Anatómico`,
+        quimico: `Químico`,
+        farmacologico: `Farmacológico`,
+        terapeutico: `Terapéutico`
+      };
+      const lensBtns = document.querySelectorAll(`.lens-btn`);
+      lensBtns.forEach(btn => {
+        const l = btn.getAttribute(`data-lens`);
+        btn.setAttribute(`aria-pressed`, l === appState.lensMode ? `true` : `false`);
+      });
+
+      if (lensBar) {
+        lensBar.style.display = appState.activityMode === `explore` ? `block` : `none`;
+      }
+
+      // SVG lens & nodes state
+      const svg = document.getElementById(`brain-svg`);
+      const currentChallenge = CHALLENGES[appState.challengeIndex];
+      const challengeLensMap = {
+        'Anatómico': `anatomico`,
+        'Químico': `quimico`,
+        'Farmacológico': `farmacologico`,
+        'Terapéutico': `terapeutico`
+      };
+      const effectiveLens = appState.activityMode === `challenge` && currentChallenge
+        ? (challengeLensMap[currentChallenge.mode] || `anatomico`)
+        : appState.lensMode;
+
+      if (svg) svg.setAttribute(`data-active-lens`, effectiveLens);
+
+      const indicator = document.getElementById(`svg-mode-indicator`);
+      if (indicator) {
+        indicator.textContent = appState.activityMode === `challenge` && currentChallenge
+          ? `Desafío · Lente ${currentChallenge.mode}`
+          : `Lente: ${lensNames[appState.lensMode]}`;
+      }
+
+      document.querySelectorAll(`.brain-node`).forEach(node => {
+        const id = node.getAttribute(`data-region`);
+        const isActive = appState.activityMode === `explore` && id === appState.selectedRegion;
+        const isExplored = appState.exploredRegions.includes(id);
+        node.classList.toggle(`active`, isActive);
+        node.classList.toggle(`explored`, isExplored);
+      });
+
+      document.querySelectorAll(`.region-pill`).forEach(pill => {
+        const id = pill.getAttribute(`data-region-pill`);
+        const isActive = appState.activityMode === `explore` && id === appState.selectedRegion;
+        const isExplored = appState.exploredRegions.includes(id);
+        pill.classList.toggle(`active`, isActive);
+        pill.classList.toggle(`explored`, isExplored);
+      });
+
+      // Stats
+      const statExplored = document.getElementById(`stat-explored`);
+      const statScore = document.getElementById(`stat-score`);
+      if (statExplored) statExplored.textContent = `Exploradas: ${appState.exploredRegions.length} / ${REGION_ORDER.length}`;
+      if (statScore) statScore.textContent = `Desafío: ${appState.challengeCorrectIds.length} / ${CHALLENGES.length}`;
+
+      // Inspector / Challenge content
+      if (appState.activityMode === `explore`) {
+        renderInspectorPanel();
+      } else {
+        renderChallengePanel();
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderInspectorPanel() {
+      const panel = document.getElementById(`inspector-panel`);
+      if (!panel) return;
+      const reg = BRAIN_REGIONS[appState.selectedRegion] || BRAIN_REGIONS.cpfm;
+      const lens = appState.lensMode;
+      const lensData = reg[lens];
+
+      const lensTitles = {
+        anatomico: `Modo Anatómico · Arquitectura y función orgánica`,
+        quimico: `Modo Químico · Neurotransmisores, hormonas y señales`,
+        farmacologico: `Modo Farmacológico · Acción y límites de los fármacos`,
+        terapeutico: `Modo Terapéutico · Intervenciones que recablean el circuito`
+      };
+
+      const itemsHtml = lensData.items && lensData.items.length
+        ? `<div class="substance-list">${lensData.items.map(it => `<span class="substance-tag">${it}</span>`).join(``)}</div>`
+        : ``;
+
+      const detailsHtml = lensData.details ? `<p>${lensData.details}</p>` : ``;
+
+      panel.innerHTML = `
+        <div class="inspector-header">
+          <div class="inspector-kicker">
+            <span>Estructura ${reg.num} / 09</span>
+            <span>${reg.location}</span>
+          </div>
+          <h3 class="inspector-title">${reg.name}</h3>
+          <div class="inspector-nick">${reg.nick}</div>
+        </div>
+
+        <div class="lens-spotlight" data-lens="${lens}">
+          <span class="lens-spotlight-label">${lensTitles[lens]}</span>
+          <p>${lensData.summary}</p>
+          ${detailsHtml}
+          ${itemsHtml}
+        </div>
+
+        <div class="trauma-impact-box">
+          <h4>Qué le sucede bajo el trauma</h4>
+          <p>${reg.traumaImpact}</p>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
+          <span style="font-family:var(--font-label); font-size:var(--label-size); color:var(--on-surface-variant);">Cambiar lente para esta misma estructura:</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="btn-ghost" onclick="setLensMode('anatomico')">Anatómico</button>
+            <button type="button" class="btn-ghost" onclick="setLensMode('quimico')">Químico</button>
+            <button type="button" class="btn-ghost" onclick="setLensMode('farmacologico')">Farmacológico</button>
+            <button type="button" class="btn-ghost" onclick="setLensMode('terapeutico')">Terapéutico</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChallengePanel() {
+      const panel = document.getElementById(`inspector-panel`);
+      if (!panel) return;
+      const q = CHALLENGES[appState.challengeIndex];
+      if (!q) return;
+
+      let feedbackHtml = ``;
+      if (appState.lastFeedback) {
+        feedbackHtml = `
+          <div class="challenge-feedback ${appState.lastFeedback.correct ? `is-correct` : `is-wrong`}" role="status" aria-live="polite">
+            <div class="challenge-feedback-title">${appState.lastFeedback.correct ? `Diagnóstico correcto` : `Intenta otra estructura`}</div>
+            <p>${appState.lastFeedback.text}</p>
+          </div>
+        `;
+      }
+
+      panel.innerHTML = `
+        <div class="challenge-box">
+          <div class="inspector-header">
+            <div class="challenge-meta-row">
+              <span class="challenge-mode-badge">Caso ${appState.challengeIndex + 1} de ${CHALLENGES.length} · Modo ${q.mode}</span>
+              <span class="dossier-meta">Aciertos: ${appState.challengeCorrectIds.length} / ${CHALLENGES.length}</span>
+            </div>
+            <h3 class="challenge-question" style="margin-top: var(--space-sm);">${q.question}</h3>
+          </div>
+
+          <p class="challenge-prompt-hint">${q.hint}</p>
+
+          <div class="trauma-impact-box">
+            <h4>Instrucción</h4>
+            <p>Haz clic directamente sobre la estructura cerebral correspondiente en el mapa anatómico de la izquierda (o en sus botones inferiores).</p>
+          </div>
+
+          ${feedbackHtml}
+
+          <div class="challenge-actions">
+            <button type="button" class="btn-seg" onclick="prevChallenge()">Anterior</button>
+            <button type="button" class="btn-primary" onclick="nextChallenge()">Siguiente caso</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 03: STRUCTURE PAIRING & COMPARATIVE TABLE
+    // =========================================================================
+    function renderStructurePairing() {
+      const select = document.getElementById(`pairing-structure-select`);
+      const grid = document.getElementById(`pairing-grid`);
+      if (!select || !grid) return;
+
+      const pair = STRUCTURE_PAIRINGS[select.value] || STRUCTURE_PAIRINGS.amigdala;
+      const pharmaItems = pair.pharmaIds.map(id => INTERVENTIONS.find(x => x.id === id)).filter(Boolean);
+      const nonPharmaItems = pair.nonPharmaIds.map(id => INTERVENTIONS.find(x => x.id === id)).filter(Boolean);
+
+      grid.innerHTML = `
+        <div class="pairing-col pharma">
+          <h3 class="pairing-col-head">Vía Farmacológica (atenúa / modula química)</h3>
+          ${pharmaItems.map(item => `
+            <div class="pairing-item">
+              <div class="pairing-item-title">${item.name}</div>
+              <p class="pairing-item-desc">${item.mechanism}</p>
+            </div>
+          `).join(``)}
+        </div>
+        <div class="pairing-col nonpharma">
+          <h3 class="pairing-col-head">Vía No Farmacológica (recablea / integra)</h3>
+          ${nonPharmaItems.map(item => `
+            <div class="pairing-item">
+              <div class="pairing-item-title">${item.name}</div>
+              <p class="pairing-item-desc">${item.mechanism}</p>
+            </div>
+          `).join(``)}
+        </div>
+      `;
+    }
+
+    function setTableCategory(cat) {
+      appState.tableCategory = cat;
+      document.querySelectorAll(`.filter-pills .btn-seg`).forEach(btn => {
+        btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-cat`) === cat ? `true` : `false`);
+      });
+      renderComparativeTable();
+    }
+
+    function renderComparativeTable() {
+      const tbody = document.getElementById(`comp-table-body`);
+      const structSelect = document.getElementById(`table-structure-filter`);
+      if (!tbody) return;
+
+      const structFilter = structSelect ? structSelect.value : `all`;
+      const filtered = INTERVENTIONS.filter(item => {
+        const matchCat = appState.tableCategory === `all` || item.category === appState.tableCategory;
+        const matchStruct = structFilter === `all` || item.targets.includes(structFilter);
+        return matchCat && matchStruct;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align:center; padding: var(--space-xl); color: var(--on-surface-variant);">
+              Ninguna intervención coincide con esa combinación de filtro y estructura. Cambia el filtro a “Todas” para ver las 13 opciones.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const badgeLabel = item.category === `pharma` ? `Farmacológico` : `No Farmacológico`;
+        const targetButtons = item.targets.map(tid => {
+          const r = BRAIN_REGIONS[tid];
+          if (!r) return ``;
+          return `<button type="button" class="target-link-btn" onclick="jumpToRegionFromTable('${tid}')" title="Ver ${r.name} en el mapa">${r.name.split(` (`)[0]}</button>`;
+        }).join(``);
+
+        return `
+          <tr>
+            <td>
+              <span class="badge-type ${item.category}">${badgeLabel}</span>
+              <span class="interv-name">${item.name}</span>
+              <span class="interv-via">${item.via}</span>
+            </td>
+            <td>${item.mechanism}</td>
+            <td>${targetButtons}</td>
+            <td>
+              <strong>Efecto:</strong> ${item.effect}
+              <span class="limit-note"><strong>Límite clínico:</strong> ${item.limit}</span>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    // Boot application when DOM is ready
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+<script src="glosario.js"></script>
+</body>
+</html>
