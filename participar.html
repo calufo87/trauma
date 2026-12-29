@@ -64,7 +64,7 @@
       <section id="informacion">
         <div class="info">
           <h2>Antes de empezar</h2>
-          <p><strong>Para qué es.</strong> Busca reunir datos para analizarlos después y conocer mejor la realidad costarricense. Está dirigida a personas mayores de 18 años que viven en Costa Rica.</p>
+          <p><strong>Para qué es.</strong> Es una investigación universitaria que busca reunir datos para analizarlos después y conocer mejor la realidad costarricense. Está dirigida a personas mayores de 18 años que viven en Costa Rica.</p>
           <ul>
             <li><strong>Es totalmente voluntaria.</strong> Puedes saltarte preguntas o cerrar la página en cualquier momento.</li>
             <li><strong>Es anónima.</strong> No se pide nombre, correo ni ubicación. Solo se guardan tus respuestas y la fecha, sin la hora.</li>
@@ -161,7 +161,8 @@
   </div>
 
   <script>
-    // ====== COMPLETA ESTOS TRES DATOS PARA ABRIR LA ENCUESTA ======
+    // ====== DATOS DE LA ENCUESTA ======
+    const ABIERTA = false;    // Cambia a true para empezar a recibir respuestas
     const URL_HOJA = "https://script.google.com/macros/s/AKfycbyptIA6zydjfOx34JyTZrlZU0-ljOpntg-W3lLcLrn_ae8qmUmTQESiBG0LbV8ch_qbXg/exec";      // La dirección que termina en /exec
     const RESPONSABLE = "Carlos Luis Chavarria Sibaja";   // Nombre de la persona responsable
     const CONTACTO = "calufo87@gmail.com";      // Correo para preguntas
@@ -169,7 +170,7 @@
 
     const $ = id => document.getElementById(id);
     const form = $("encuesta");
-    const abierta = URL_HOJA && RESPONSABLE && CONTACTO;
+    const abierta = ABIERTA && URL_HOJA && RESPONSABLE && CONTACTO;
 
     if (RESPONSABLE && CONTACTO) {
       $("responsable").textContent = `Responsable: ${RESPONSABLE}. Preguntas: ${CONTACTO}`;
