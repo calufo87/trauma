@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Trauma y recuperación — Guía interactiva de repaso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-soft: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #eaf1f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1.title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 68ch;
+    }
+    .prose {
+      max-width: 66ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    /* Navigation & Progress Strip */
+    .study-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      margin-top: var(--space-md);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--secondary);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline-variant);
+    }
+    .progress-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin-top: var(--space-md);
+    }
+    .progress-bar-track {
+      flex: 1 1 220px;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Figure Cards & Adaptive Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-layout-even {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .figure-card .stat-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Editorial Quotes */
+    blockquote.editorial-quote {
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      border-top: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    blockquote.editorial-quote p {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    blockquote.editorial-quote footer {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Tags & Chips */
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+    .tag-chip.slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    /* Buttons */
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-soft);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-accent:hover {
+      background: var(--tertiary-soft);
+    }
+    .btn[disabled] {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.875rem;
+    }
+
+    /* Interactive Tabs inside Section Modules (Non-page-level) */
+    .segment-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table.briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    table.briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.briefing-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* SVG Visual Containers */
+    .svg-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-xs);
+    }
+
+    /* SVG Semantic Palette Classes */
+    .svg-bg { fill: var(--background); }
+    .svg-card { fill: var(--surface-container-low); stroke: var(--outline-variant); stroke-width: 1.5; }
+    .svg-stone { fill: var(--surface-container); stroke: var(--outline-variant); stroke-width: 1.2; }
+    .svg-ink-fill { fill: var(--on-surface); }
+    .svg-muted-fill { fill: var(--on-surface-variant); }
+    .svg-slate-fill { fill: var(--secondary); }
+    .svg-slate-soft { fill: var(--secondary-soft); stroke: var(--secondary); stroke-width: 1.5; }
+    .svg-gold-fill { fill: var(--primary-container); stroke: var(--outline); stroke-width: 1.5; }
+    .svg-gold-soft { fill: var(--tertiary-soft); stroke: var(--tertiary); stroke-width: 1.5; }
+    .svg-pine-soft { fill: var(--positive-soft); stroke: var(--positive); stroke-width: 1.5; }
+    .svg-brick-soft { fill: var(--error-soft); stroke: var(--error); stroke-width: 1.5; }
+    .svg-stroke-ink { stroke: var(--outline); stroke-width: 1.5; fill: none; }
+    .svg-stroke-slate { stroke: var(--secondary); stroke-width: 2; fill: none; }
+    .svg-stroke-gold { stroke: var(--data-2); stroke-width: 2; fill: none; }
+    .svg-stroke-pine { stroke: var(--positive); stroke-width: 2; fill: none; }
+    .svg-stroke-brick { stroke: var(--error); stroke-width: 2; fill: none; }
+    .svg-stroke-dashed { stroke: var(--on-surface-variant); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+    .svg-text-head { font-family: var(--font-headline); font-weight: 600; fill: var(--on-surface); }
+    .svg-text-body { font-family: var(--font-body); font-weight: 500; fill: var(--on-surface); }
+    .svg-text-mono { font-family: var(--font-label); font-weight: 600; fill: var(--on-surface-variant); }
+    .svg-text-slate { font-family: var(--font-body); font-weight: 700; fill: var(--secondary); }
+    .svg-text-error { font-family: var(--font-body); font-weight: 700; fill: var(--error); }
+    .svg-text-pine { font-family: var(--font-body); font-weight: 700; fill: var(--positive); }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      min-height: 360px;
+      width: 100%;
+    }
+
+    /* Accordion / Collapsible Details */
+    details.dossier-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.dossier-details + details.dossier-details {
+      margin-top: var(--space-sm);
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 600;
+      color: var(--on-surface);
+      list-style: none;
+    }
+    details.dossier-details summary::-webkit-details-marker { display: none; }
+    details.dossier-details[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      color: var(--secondary);
+    }
+
+    /* Interactive Exercise Styles */
+    .exercise-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-option:hover {
+      background: var(--surface-container);
+    }
+    .quiz-option.selected-correct {
+      background: var(--positive-soft);
+      box-shadow: inset 0 0 0 2px var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.selected-wrong {
+      background: var(--error-soft);
+      box-shadow: inset 0 0 0 2px var(--error);
+      color: var(--on-surface);
+    }
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container);
+      font-size: 0.95rem;
+    }
+    .feedback-box.correct {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .feedback-box.wrong {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    /* Flashcards Grid */
+    .card-wrapper { container-type: inline-size; }
+    .flashcard {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    @container (max-width: 360px) {
+      .flashcard {
+        padding: var(--space-sm) var(--space-md);
+        gap: var(--space-sm);
+      }
+    }
+    .flashcard.mastered {
+      box-shadow: inset 0 3px 0 0 var(--positive);
+    }
+    .flashcard-answer {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 2.5px solid var(--secondary);
+      font-size: 0.95rem;
+    }
+    .hidden { display: none !important; }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    textarea.study-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .figure-card { padding: var(--space-md); }
+      .exercise-panel { padding: var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- PORTADA / MASTHEAD -->
+    <header id="inicio">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOSSIER DE ESTUDIO</span>
+          <span class="dossier-meta">TRAUMA Y RECUPERACIÓN · JUDITH L. HERMAN (1992 / 2015)</span>
+        </div>
+        <span class="dossier-meta" id="header-progress-text">PROGRESO: 0 / 19 HITOS</span>
+      </div>
+
+      <h1 class="title">Anatomía del terror y arquitectura de la sanación</h1>
+      <p class="standfirst">Guía interactiva de repaso sobre los 11 capítulos y el epílogo de <em>Trauma y recuperación</em>, articulada con los conceptos clave, datos históricos, evidencia empírica y ejercicios de interiorización de tus apuntes.</p>
+
+      <nav class="study-nav" aria-label="Navegación por secciones del libro">
+        <a class="nav-link" href="#historia">01 · Historia olvidada</a>
+        <a class="nav-link" href="#terror">02 · Terror y desconexión</a>
+        <a class="nav-link" href="#cautiverio">03 · Cautiverio</a>
+        <a class="nav-link" href="#tept-complejo">04 · Abuso y TEPT-C</a>
+        <a class="nav-link" href="#evidencia">05 · Datos y estudios</a>
+        <a class="nav-link" href="#recuperacion">06 · Recuperación</a>
+        <a class="nav-link" href="#taller">07 · Ejercicios didácticos</a>
+      </nav>
+
+      <div class="progress-banner">
+        <div>
+          <div class="dossier-meta">DOMINIO INTEGRAL DE LA GUÍA</div>
+          <strong id="progress-summary-label">Explora los módulos y completa los ejercicios para registrar tu repaso.</strong>
+        </div>
+        <div class="progress-bar-track" aria-label="Barra de progreso de estudio">
+          <div class="progress-bar-fill" id="master-progress-fill"></div>
+        </div>
+        <span class="index-num" id="master-progress-pct">0%</span>
+      </div>
+    </header>
+
+    <!-- CIFRAS CLAVE DE APERTURA -->
+    <section aria-labelledby="cifras-titulo" class="reveal">
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="index-num">DATO CLÍNICO 01</span>
+          <div class="value">70 %</div>
+          <p class="prose">De las personas atendidas en urgencias psiquiátricas presentaban antecedentes documentados de abuso físico o sexual.</p>
+          <div class="stat-source">Jacobson &amp; Richardson (1987), en Cap. 6</div>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">DATO CLÍNICO 02</span>
+          <div class="value">42 %</div>
+          <p class="prose">De una muestra de 100 mujeres maltratadas habían intentado suicidarse o manifestado intenciones suicidas persistentes.</p>
+          <div class="stat-source">Estudios sobre violencia conyugal, Cap. 4</div>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">DATO CLÍNICO 03</span>
+          <div class="value">36 %</div>
+          <p class="prose">De los veteranos de Vietnam expuestos a combates intensos aún cumplían criterios de TEPT 15 años después de la guerra (vs. 1 % civiles).</p>
+          <div class="stat-source">Estudio Nacional NVVRS, en Cap. 3</div>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">DATO JUDICIAL 04</span>
+          <div class="value">1 %</div>
+          <p class="prose">De las violaciones concluyen en detención y condena del agresor; menos de 1 de cada 10 se denuncia formalmente.</p>
+          <div class="stat-source">Estudios sobre justicia y agresión sexual, Cap. 3</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 01: CAPÍTULO 1 -->
+    <section id="historia" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">PARTE I · CAPÍTULO 1</span>
+          <span class="dossier-meta">UNA HISTORIA OLVIDADA</span>
+        </div>
+        <span class="dossier-meta">AMNESIA EPISÓDICA Y MOVIMIENTOS POLÍTICOS</span>
+      </div>
+
+      <h2 class="section-title">El estudio del trauma solo sobrevive cuando un movimiento político respalda a las víctimas</h2>
+      <p class="prose">Judith Herman demuestra que el conocimiento clínico sobre el trauma psicológico no ha crecido de forma lineal, sino por irrupciones seguidas de olvido colectivo. Investigar el trauma obliga a mirar la maldad humana y rompe la neutralidad cómoda: el silencio favorece al agresor, quien siempre recurre a la misma defensa: <em>nunca ocurrió; la víctima miente; exagera; se lo buscó; hay que pasar página</em>.</p>
+
+      <blockquote class="editorial-quote">
+        <p>«Cuando los sucesos traumáticos son obra del ser humano, quienes los presencian se ven atrapados en el conflicto entre víctima y perpetrador. Resulta moralmente imposible permanecer neutral en este conflicto. El observador se ve obligado a tomar partido.»</p>
+        <footer>Judith L. Herman — Trauma y recuperación, Cap. 1</footer>
+      </blockquote>
+
+      <div class="split-layout">
+        <div>
+          <h3 class="sub-title">Explorador histórico: las tres oleadas de conciencia</h3>
+          <p class="prose">Selecciona cada periodo para repasar sus hallazgos clínicos, el movimiento social que lo sostuvo y el mecanismo de su silenciamiento:</p>
+          <div class="segment-controls" role="group" aria-label="Periodos históricos del estudio del trauma" style="margin-top: var(--space-md);">
+            <button type="button" class="seg-btn" id="wave-btn-1" aria-pressed="true" onclick="selectWave(1)">1880s · Histeria</button>
+            <button type="button" class="seg-btn" id="wave-btn-2" aria-pressed="false" onclick="selectWave(2)">1914–1975 · Guerra</button>
+            <button type="button" class="seg-btn" id="wave-btn-3" aria-pressed="false" onclick="selectWave(3)">1970s+ · Feminismo</button>
+          </div>
+          <div class="figure-card" id="wave-detail-panel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="svg-frame">
+          <svg viewBox="0 0 460 330" role="img" aria-label="Esquema visual de la relación entre histeria, guerra y la vida de las mujeres">
+            <rect x="0" y="0" width="460" height="330" rx="6" class="svg-bg"></rect>
+            <text x="20" y="28" class="svg-text-mono" font-size="11">TESIS DE CONVERGENCIA (CAP. 1 · TUS APUNTES)</text>
+            <text x="20" y="50" class="svg-text-head" font-size="17">La relación de histeria, guerra y vida de las mujeres</text>
+
+            <!-- Top Sphere: Public War -->
+            <rect x="25" y="76" width="190" height="106" rx="6" class="svg-slate-soft"></rect>
+            <text x="40" y="100" class="svg-text-slate" font-size="13">ESFERA PÚBLICA (GUERRA)</text>
+            <text x="40" y="120" class="svg-text-body" font-size="12">Neurosis de combate / TEPT</text>
+            <text x="40" y="138" class="svg-text-muted svg-muted-fill" font-size="11">Combatientes varones expuestos</text>
+            <text x="40" y="153" class="svg-text-muted svg-muted-fill" font-size="11">a violencia legitimada y muerte.</text>
+            <text x="40" y="170" class="svg-text-mono" font-size="10">W.H.R. RIVERS · KARDINER (1941)</text>
+
+            <!-- Bottom Sphere: Private Domestic -->
+            <rect x="245" y="76" width="190" height="106" rx="6" class="svg-gold-soft"></rect>
+            <text x="260" y="100" class="svg-text-body" font-size="13" font-weight="700">ESFERA PRIVADA (HOGAR)</text>
+            <text x="260" y="120" class="svg-text-body" font-size="12">Histeria / Violencia doméstica</text>
+            <text x="260" y="138" class="svg-text-muted svg-muted-fill" font-size="11">Mujeres y niñas en cautiverio</text>
+            <text x="260" y="153" class="svg-text-muted svg-muted-fill" font-size="11">invisibilizado por silencio patriarcal.</text>
+            <text x="260" y="170" class="svg-text-mono" font-size="10">CHARCOT · JANET · HERMAN</text>
+
+            <!-- Bridge Arrows -->
+            <line x1="215" y1="129" x2="245" y2="129" class="svg-stroke-ink"></line>
+            <path d="M 120 182 L 120 220 L 230 220" class="svg-stroke-slate"></path>
+            <path d="M 340 182 L 340 220 L 230 220" class="svg-stroke-gold"></path>
+            <circle cx="230" cy="220" r="6" class="svg-ink-fill"></circle>
+
+            <!-- Synthesis Box -->
+            <rect x="45" y="236" width="370" height="74" rx="6" class="svg-card"></rect>
+            <text x="65" y="260" class="svg-text-head" font-size="14">Identidad estructural del trauma</text>
+            <text x="65" y="280" class="svg-text-body" font-size="12">«Las tiranías y servidumbres de un mundo son las del otro» (Virginia Woolf).</text>
+            <text x="65" y="297" class="svg-text-body" font-size="12">El trauma doméstico es más frecuente que el bélico, pero fue negado siglos.</text>
+          </svg>
+          <div class="svg-caption">Síntesis conceptual del Capítulo 1: puente entre psiquiatría militar, histeria decimonónica y movimiento feminista.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: CAPÍTULOS 2 Y 3 -->
+    <section id="terror" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CAPÍTULOS 2 Y 3</span>
+          <span class="dossier-meta">TERROR Y DESCONEXIÓN</span>
+        </div>
+        <span class="dossier-meta">FISIONEUROSIS, MEMORIA SOMATOSENSORIAL Y APEGO</span>
+      </div>
+
+      <h2 class="section-title">Cuando la acción resulta inútil, la memoria se congela y la confianza básica se desgarra</h2>
+      <p class="prose">El trauma ocurre cuando una fuerza abrumadora vuelve inútiles la lucha y la huida. El sistema de autodefensa se desorganiza: la memoria no se archiva como un relato verbal continuo, sino como huellas somatosensoriales mudas e intemporales (destellos visuales, olores, ruidos, contracturas). Así se instaura la tríada del <strong>síndrome de estrés postraumático: hiperactivación, intrusión y constricción</strong>.</p>
+
+      <div class="split-layout-even" style="margin-top: var(--space-lg);">
+        <div class="svg-frame">
+          <svg viewBox="0 0 480 340" role="img" aria-label="Diagrama de la tríada sintomática del TEPT y la dialéctica oscilante del trauma">
+            <rect x="0" y="0" width="480" height="340" rx="6" class="svg-bg"></rect>
+            <text x="20" y="26" class="svg-text-mono" font-size="11">CAPÍTULO 2 · ARQUITECTURA DEL COLAPSO INDIVIDUAL</text>
+            <text x="20" y="48" class="svg-text-head" font-size="17">La tríada y la dialéctica del trauma</text>
+
+            <!-- Top Node: Hiperactivación -->
+            <rect x="130" y="68" width="220" height="68" rx="6" class="svg-gold-soft"></rect>
+            <text x="240" y="92" text-anchor="middle" class="svg-text-body" font-size="13" font-weight="700">1. HIPERACTIVACIÓN</text>
+            <text x="240" y="110" text-anchor="middle" class="svg-text-muted svg-muted-fill" font-size="11">«Fisioneurosis» (Kardiner): alerta</text>
+            <text x="240" y="125" text-anchor="middle" class="svg-text-muted svg-muted-fill" font-size="11">autonómica permanente y sobresalto.</text>
+
+            <!-- Connecting arrows down -->
+            <line x1="185" y1="136" x2="125" y2="176" class="svg-stroke-ink"></line>
+            <line x1="295" y1="136" x2="355" y2="176" class="svg-stroke-ink"></line>
+
+            <!-- Left Node: Intrusión -->
+            <rect x="20" y="176" width="200" height="92" rx="6" class="svg-brick-soft"></rect>
+            <text x="120" y="200" text-anchor="middle" class="svg-text-error" font-size="13">2. INTRUSIÓN</text>
+            <text x="120" y="219" text-anchor="middle" class="svg-text-body" font-size="11">Revivencia en tiempo presente:</text>
+            <text x="120" y="235" text-anchor="middle" class="svg-text-body" font-size="11">pesadillas, flashbacks, pánico</text>
+            <text x="120" y="251" text-anchor="middle" class="svg-text-body" font-size="11">y recreaciones conductuales.</text>
+
+            <!-- Right Node: Constricción -->
+            <rect x="260" y="176" width="200" height="92" rx="6" class="svg-slate-soft"></rect>
+            <text x="360" y="200" text-anchor="middle" class="svg-text-slate" font-size="13">3. CONSTRICCIÓN</text>
+            <text x="360" y="219" text-anchor="middle" class="svg-text-body" font-size="11">Rendición paralizante: trance,</text>
+            <text x="360" y="235" text-anchor="middle" class="svg-text-body" font-size="11">anestesia afectiva, amnesia</text>
+            <text x="360" y="251" text-anchor="middle" class="svg-text-body" font-size="11">disociativa y aislamiento.</text>
+
+            <!-- Oscillation Loop -->
+            <path d="M 220 205 Q 240 190 260 205" class="svg-stroke-brick"></path>
+            <path d="M 260 238 Q 240 253 220 238" class="svg-stroke-slate"></path>
+            <text x="240" y="226" text-anchor="middle" class="svg-text-mono" font-size="9">OSCILA</text>
+
+            <!-- Bottom caption box -->
+            <rect x="20" y="284" width="440" height="42" rx="4" class="svg-stone"></rect>
+            <text x="240" y="303" text-anchor="middle" class="svg-text-body" font-size="11.5" font-weight="600">La persona traumatizada queda atrapada sin equilibrio entre ambos extremos:</text>
+            <text x="240" y="318" text-anchor="middle" class="svg-text-muted svg-muted-fill" font-size="11">torrentes de dolor incontrolable o vacío de entumecimiento.</text>
+          </svg>
+          <div class="svg-caption">Tríada postraumática y oscilación dialéctica entre intrusión y constricción (Cap. 2).</div>
+        </div>
+
+        <div class="svg-frame">
+          <svg viewBox="0 0 480 340" role="img" aria-label="Ilustración conceptual del trauma como un elefante blanco ignorado por disociación">
+            <rect x="0" y="0" width="480" height="340" rx="6" class="svg-bg"></rect>
+            <text x="20" y="26" class="svg-text-mono" font-size="11">METÁFORA CLÍNICA · PRESENCIA SILENCIADA DEL DAÑO</text>
+            <text x="20" y="48" class="svg-text-head" font-size="17">El trauma como un «elefante blanco»</text>
+
+            <!-- Room outline -->
+            <rect x="24" y="66" width="432" height="196" rx="6" class="svg-stone"></rect>
+            <!-- Stylized White Elephant silhouette in center -->
+            <g transform="translate(150, 88)">
+              <path d="M 35 110 L 35 145 L 55 145 L 55 115 L 95 115 L 95 145 L 115 145 L 115 110 L 145 110 L 145 145 L 163 145 L 163 92 C 163 52 135 28 96 28 C 66 28 45 42 36 62 C 22 65 14 78 14 96 C 14 110 22 118 28 118 L 28 100 C 28 92 33 88 38 88 L 35 110 Z" class="svg-card"></path>
+              <circle cx="48" cy="58" r="3.5" class="svg-ink-fill"></circle>
+              <path d="M 65 48 C 82 48 86 78 65 86" class="svg-stroke-dashed"></path>
+              <text x="102" y="78" text-anchor="middle" class="svg-text-head" font-size="14">TRAUMA</text>
+              <text x="102" y="96" text-anchor="middle" class="svg-text-mono" font-size="10">CARGA COLOSAL</text>
+            </g>
+
+            <!-- Left and right figures looking away -->
+            <circle cx="72" cy="145" r="14" class="svg-slate-soft"></circle>
+            <path d="M 52 205 C 52 175 92 175 92 205" class="svg-slate-soft"></path>
+            <line x1="65" y1="142" x2="38" y2="132" class="svg-stroke-slate"></line>
+            <text x="72" y="226" text-anchor="middle" class="svg-text-mono" font-size="9.5">PACTO DE SILENCIO</text>
+
+            <circle cx="408" cy="145" r="14" class="svg-gold-soft"></circle>
+            <path d="M 388 205 C 388 175 428 175 428 205" class="svg-gold-soft"></path>
+            <line x1="415" y1="142" x2="442" y2="132" class="svg-stroke-gold"></line>
+            <text x="408" y="226" text-anchor="middle" class="svg-text-mono" font-size="9.5">ESCISIÓN DISOCIATIVA</text>
+
+            <rect x="24" y="274" width="432" height="52" rx="4" class="svg-card"></rect>
+            <text x="40" y="296" class="svg-text-body" font-size="12" font-weight="600">«Las personas saben que lo tienen, pero lo ignoran mediante la disociación.»</text>
+            <text x="40" y="314" class="svg-text-muted svg-muted-fill" font-size="11">Al simular su inexistencia para evitar el dolor, la familia perpetúa los síntomas.</text>
+          </svg>
+          <div class="svg-caption">Representación de la analogía clínica destacada en tus apuntes del Capítulo 2.</div>
+        </div>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <span class="tag-chip slate">CAPÍTULO 3 · DESCONEXIÓN Y «RELACIONES SEGURAS»</span>
+        <p class="prose" style="margin-top: var(--space-sm);">La confianza básica se adquiere en la primera infancia (Bowlby, Erikson) y sostiene la fe en un mundo habitable. Cuando el trauma es interpersonal —violencia de pareja o maltrato infantil—, <strong>la fuente del apego se convierte en la fuente del terror</strong>. Se destruye la capacidad de establecer <strong>relaciones seguras</strong>: la víctima oscila desesperadamente entre el terror a quedarse sola y el pánico a ser controlada o traicionada (<em>«Tenía terror de estar con gente y aterrorizada de estar sola»</em>).</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: CAPÍTULO 4 -->
+    <section id="cautiverio" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CAPÍTULO 4</span>
+          <span class="dossier-meta">EL CAUTIVERIO Y EL TRAUMA CRÓNICO</span>
+        </div>
+        <span class="dossier-meta">CONTROL COERCITIVO, RENDICIÓN TOTAL Y VÍNCULO TRAUMÁTICO</span>
+      </div>
+
+      <h2 class="section-title">En cautiverio, el agresor no busca solo obediencia: fabrica una «víctima dispuesta»</h2>
+      <p class="prose">Mientras un trauma único puede ocurrir en cualquier lugar, el trauma repetido y prolongado solo nace en condiciones de cautiverio físico o relacional (campos, prisiones, sectas, prostitución coactiva, hogar violento). La meta del captor culmina en la <strong>rendición total</strong>: quebrar la resistencia moral de la prisionera obligándola a traicionar sus valores o a otros seres queridos, sumiéndola en el autodesprecio.</p>
+
+      <div class="card-grid" style="margin-top: var(--space-md);">
+        <article class="figure-card">
+          <span class="index-num">TÁCTICA 01</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">Terror continuo e impredecible</h3>
+          <p class="prose">Violencia dosificada y amenaza constante de muerte que paraliza y convence de que el captor es omnipotente.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">TÁCTICA 02</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">Aniquilación corporal</h3>
+          <p class="prose">Vigilancia de sueño, comida, vestimenta e higiene (como describe la presa política Irina Ratushinskaya) para degradar la autonomía.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">TÁCTICA 03</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">Recompensas intermitentes</h3>
+          <p class="prose">Indulgencias caprichosas o el perdón súbito ante una muerte segura generan el <strong>vínculo traumático</strong> hacia el agresor-salvador.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">TÁCTICA 04</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">Aislamiento riguroso</h3>
+          <p class="prose">Corte de redes externas (trabajo, familia, llamadas) para imponer la realidad del perpetrador como el único marco existente.</p>
+        </article>
+      </div>
+
+      <div class="split-layout" style="margin-top: var(--space-lg);">
+        <div>
+          <h3 class="sub-title">Las 4 técnicas defensivas en cautiverio y la pérdida de identidad</h3>
+          <p class="prose">Para sobrevivir en un presente interminable donde cualquier gesto se castiga (el <em>«estado de encogimiento perpetuo»</em> de Mauricio Rosencof), la persona cautiva practica cuatro operaciones mentales reunidas en el concepto orwelliano de <strong>doblepensar</strong>:</p>
+          <ul style="padding-left: 1.25rem; margin: var(--space-sm) 0 var(--space-md);">
+            <li><strong>1. Disociación:</strong> alterar la percepción corporal o inducir estados de trance (Alicia Partnoy).</li>
+            <li><strong>2. Supresión voluntaria del presente:</strong> no mirar más allá de la jornada en curso; paralizar la iniciativa.</li>
+            <li><strong>3. Minimización:</strong> restar gravedad al peligro durante los ciclos de calma.</li>
+            <li><strong>4. Negación:</strong> sostener dos creencias contradictorias simultáneamente para preservar un vínculo o sobrevivir.</li>
+          </ul>
+          <p class="prose">A largo plazo, la furia humillada que no pudo expresarse por miedo a morir se vuelve hacia dentro: <strong>la depresión severa opera como el receptáculo final de la cólera sofocada del cautivo</strong>, y la automutilación irrumpe como reseteo físico ante el vacío disociativo: <em>«para demostrar que existo»</em>.</p>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag-chip">RESISTENCIA ACTIVA VS. ROBOTIZACIÓN</span>
+          <h3 class="sub-title" style="margin-top: var(--space-sm);">Dos etapas del quiebre psíquico</h3>
+          <p class="prose">Henry Krystal describió la primera etapa como <strong>«robotización»</strong> (reducción a vegetal o autómata, aún reversible: testimonios de Jacobo Timerman y Linda Lovelace). La segunda, irreversible, es la pérdida de la voluntad de vivir. Frente a ello, la <strong>resistencia activa</strong> (como la huelga de hambre de Natan Sharansky o el ayuno en Yom Kippur) restaura el honor y el control interior.</p>
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <span class="dossier-meta">PRISIONEROS DE GUERRA · 35 A 40 AÑOS DESPUÉS</span>
+            <p class="prose" style="margin-top: var(--space-xs);">Los estudios de seguimiento a 4 décadas revelaron persistencia inalterada de pesadillas, quejas somáticas graves y silencio obstinado ante sus familias, superando ampliamente a soldados de combate sin cautiverio. El factor determinante de la cronicidad no es la batalla, sino la <strong>subordinación forzada prolongada</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top: var(--space-lg);">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>Dimensión clínica</th>
+              <th>Trauma Agudo Único (Tipo I)</th>
+              <th>Trauma Crónico Prolongado (Tipo II)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Contexto de origen</strong></td>
+              <td>Suceso imprevisto y circunscrito (accidente, desastre, combate breve, asalto).</td>
+              <td>Cautiverio físico o relacional de meses o años (campos, prisiones, sectas, maltrato doméstico, incesto).</td>
+            </tr>
+            <tr>
+              <td><strong>Posibilidad de huida</strong></td>
+              <td>La víctima conserva libertad para alejarse tras el suceso.</td>
+              <td>Barreras físicas, económicas o psicosociales infranqueables bajo control coercitivo.</td>
+            </tr>
+            <tr>
+              <td><strong>Impacto en el Yo</strong></td>
+              <td>Sensación transitoria de «no ser uno mismo»; la historia previa permanece intacta.</td>
+              <td>Erosión o invasión de la personalidad: «he cambiado irrevocablemente» o pérdida de identidad.</td>
+            </tr>
+            <tr>
+              <td><strong>Complejidad sintomática</strong></td>
+              <td>Tríada focalizada: hiperactivación, intrusión específica y evitación.</td>
+              <td>Polisintomático: fisioneurosis somática, disociación profunda, depresión, autolesiones y vínculo traumático.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: CAPÍTULOS 5 Y 6 -->
+    <section id="tept-complejo" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CAPÍTULOS 5 Y 6</span>
+          <span class="dossier-meta">ABUSO INFANTIL Y UN NUEVO DIAGNÓSTICO</span>
+        </div>
+        <span class="dossier-meta">DOBLE IDENTIDAD, CAMUFLAJE DIAGNÓSTICO Y TEPT COMPLEJO</span>
+      </div>
+
+      <h2 class="section-title">El abuso infantil no desgasta una personalidad previa: la construye alrededor del terror</h2>
+      <p class="prose">Mientras el adulto en cautiverio conserva la «memoria implícita de haber sido libre», el menor atrapado en <strong>el entorno de los abusos</strong> carece de autonomía material o legal. Su sistema inmaduro de defensas sustituye el control de la realidad exterior por una alteración radical de la realidad interna: estados disociativos de trance, «desenfocar la vista» y fragmentación del yo.</p>
+
+      <div class="split-layout-even" style="margin-top: var(--space-lg);">
+        <div class="svg-frame">
+          <svg viewBox="0 0 480 350" role="img" aria-label="Diagrama de la doble identidad, la paradoja del apego y las adaptaciones adultas del abuso infantil">
+            <rect x="0" y="0" width="480" height="350" rx="6" class="svg-bg"></rect>
+            <text x="20" y="26" class="svg-text-mono" font-size="11">CAPÍTULO 5 · FRAGMENTACIÓN DEL DESARROLLO INFANTIL</text>
+            <text x="20" y="48" class="svg-text-head" font-size="17">Doble identidad y paradoja del apego</text>
+
+            <!-- Top root box -->
+            <rect x="70" y="66" width="340" height="54" rx="6" class="svg-stone"></rect>
+            <text x="240" y="88" text-anchor="middle" class="svg-text-body" font-size="12.5" font-weight="700">Lógica de supervivencia infantil (Ferenczi / Shengold)</text>
+            <text x="240" y="107" text-anchor="middle" class="svg-text-muted svg-muted-fill" font-size="11">«Si yo soy mala, entonces mis padres son buenos y algún día me protegerán.»</text>
+
+            <!-- Split vertical arrows -->
+            <line x1="160" y1="120" x2="120" y2="152" class="svg-stroke-brick"></line>
+            <line x1="320" y1="120" x2="360" y2="152" class="svg-stroke-slate"></line>
+
+            <!-- Left Split: El Yo que Sabe -->
+            <rect x="20" y="152" width="205" height="106" rx="6" class="svg-brick-soft"></rect>
+            <text x="122" y="175" text-anchor="middle" class="svg-text-error" font-size="13">EL YO QUE SABE (OCULTO)</text>
+            <text x="122" y="195" text-anchor="middle" class="svg-text-body" font-size="11">Cuerpo mancillado, culpa,</text>
+            <text x="122" y="211" text-anchor="middle" class="svg-text-body" font-size="11">disforia, «pánico de aniquilación»</text>
+            <text x="122" y="227" text-anchor="middle" class="svg-text-body" font-size="11">(Adler), ataques nocturnos al</text>
+            <text x="122" y="243" text-anchor="middle" class="svg-text-body" font-size="11">sueño y alimentación.</text>
+
+            <!-- Right Split: Falso Yo Adaptativo -->
+            <rect x="255" y="152" width="205" height="106" rx="6" class="svg-slate-soft"></rect>
+            <text x="357" y="175" text-anchor="middle" class="svg-text-slate" font-size="13">FALSO YO ADAPTATIVO</text>
+            <text x="357" y="195" text-anchor="middle" class="svg-text-body" font-size="11">1. Perfeccionismo meticuloso</text>
+            <text x="357" y="211" text-anchor="middle" class="svg-text-body" font-size="11">2. Empatía forzada hacia padres</text>
+            <text x="357" y="227" text-anchor="middle" class="svg-text-muted svg-muted-fill" font-size="10.5">En la adultez: éxito en medicina,</text>
+            <text x="357" y="243" text-anchor="middle" class="svg-text-muted svg-muted-fill" font-size="10.5">psicología o dirección (trampa interna).</text>
+
+            <!-- Bottom Synthesis -->
+            <rect x="20" y="274" width="440" height="58" rx="4" class="svg-gold-soft"></rect>
+            <text x="240" y="296" text-anchor="middle" class="svg-text-body" font-size="12" font-weight="700">Caso paradigmático: Sylvia Fraser («doble identidad»)</text>
+            <text x="240" y="314" text-anchor="middle" class="svg-text-body" font-size="11">«Mi cabeza se desenroscaba del cuerpo como la tapa de un frasco de pepinillos.»</text>
+          </svg>
+          <div class="svg-caption">División vertical (Shengold), atomización (Ferenczi) y doble filo del perfeccionismo adulto (Cap. 5).</div>
+        </div>
+
+        <div>
+          <h3 class="sub-title">¿Por qué el TEPT clásico del DSM-III (1980) se queda corto?</h3>
+          <p class="prose">El TEPT clásico nació del paradigma del evento único (accidente o combate puntual) y deja tres vacíos frente al trauma prolongado: <strong>1)</strong> ignora la deformación de la personalidad; <strong>2)</strong> omite la dinámica relacional del vínculo traumático; y <strong>3)</strong> invisibiliza la disforia crónica, la automutilación y la pérdida de significado moral.</p>
+          <p class="prose">Jean Goodwin (1990) distinguió <strong>FEARS</strong> (TEPT simple) de <strong>BAD FEARS</strong> (trastorno grave y complejo del abuso infantil), al igual que Lenore Terr distinguió Tipo I y Tipo II. En el Capítulo 6, Herman demuestra que tres diagnósticos históricamente estigmatizados en mujeres son en realidad <strong>tres variantes fenotípicas del TEPT Complejo</strong> y herederos directos de la antigua <em>histeria</em>:</p>
+          <div class="card-grid" style="margin-top: var(--space-md);">
+            <div class="figure-card">
+              <span class="tag-chip">VARIANTE 01</span>
+              <h4 class="sub-title" style="margin-top: var(--space-xs);">Trastorno de somatización</h4>
+              <p class="prose" style="font-size: 0.92rem;">Predominio de la <em>fisioneurosis</em> corporal que encapsula el terror sin palabras (Paul Briquet, 1859).</p>
+            </div>
+            <div class="figure-card">
+              <span class="tag-chip slate">VARIANTE 02</span>
+              <h4 class="sub-title" style="margin-top: var(--space-xs);">Personalidad múltiple</h4>
+              <p class="prose" style="font-size: 0.92rem;">Predominio disociativo: la conciencia se compartimenta en <em>alters</em> para aislar el horror.</p>
+            </div>
+            <div class="figure-card">
+              <span class="tag-chip">VARIANTE 03</span>
+              <h4 class="sub-title" style="margin-top: var(--space-xs);">Personalidad límite</h4>
+              <p class="prose" style="font-size: 0.92rem;">Deformación identitaria y dialéctica interpersonal: terror al abandono vs. terror a la dominación (Herman, Perry &amp; van der Kolk, 1989).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Criterios del TEPT Complejo -->
+      <div style="margin-top: var(--space-lg);">
+        <h3 class="sub-title">Los 7 criterios operacionales del TEPT Complejo (Herman, 1992 / CIE-11)</h3>
+        <p class="prose" style="margin-bottom: var(--space-md);">Despliega cada criterio para repasar su manifestación clínica exacta:</p>
+        <details class="dossier-details" open>
+          <summary><span>01 · Historial de sometimiento a control totalitario prolongado</span><span class="index-num">CRITERIO 1</span></summary>
+          <p class="prose">Meses o años bajo dominación en prisiones, campos, sectas, violencia doméstica, abuso físico o sexual infantil o explotación sexual organizada.</p>
+        </details>
+        <details class="dossier-details">
+          <summary><span>02 · Alteraciones en la regulación afectiva</span><span class="index-num">CRITERIO 2</span></summary>
+          <p class="prose">Disforia persistente, preocupación suicida crónica, autolesión, ira explosiva o extremadamente contenida, y sexualidad compulsiva o extremadamente inhibida.</p>
+        </details>
+        <details class="dossier-details">
+          <summary><span>03 · Alteraciones en la conciencia</span><span class="index-num">CRITERIO 3</span></summary>
+          <p class="prose">Amnesia disociativa o hipermnesia traumática, episodios disociativos transitorios, despersonalización/desrealización y revivencia intrusiva o preocupación rumiante.</p>
+        </details>
+        <details class="dossier-details">
+          <summary><span>04 · Alteraciones en la autopercepción</span><span class="index-num">CRITERIO 4</span></summary>
+          <p class="prose">Impotencia y parálisis de la iniciativa, vergüenza, culpa irreal, sensación de impureza o estigma, y sentimiento de ser completamente diferente o no humano.</p>
+        </details>
+        <details class="dossier-details">
+          <summary><span>05 · Alteraciones en la percepción del perpetrador</span><span class="index-num">CRITERIO 5</span></summary>
+          <p class="prose">Preocupación por la relación con el agresor (o venganza), atribución de poder absoluto, idealización o gratitud paradójica, relación «especial» y aceptación de sus racionalizaciones.</p>
+        </details>
+        <details class="dossier-details">
+          <summary><span>06 · Alteraciones en las relaciones con los demás</span><span class="index-num">CRITERIO 6</span></summary>
+          <p class="prose">Aislamiento y retirada, oscilación en relaciones íntimas, búsqueda repetida de un «rescatador» omnipotente, desconfianza persistente y fallos de autoprotección.</p>
+        </details>
+        <details class="dossier-details">
+          <summary><span>07 · Alteraciones en los sistemas de significado</span><span class="index-num">CRITERIO 7</span></summary>
+          <p class="prose">Pérdida de la fe sustentadora y sensación persistente de desesperanza y desamparo existencial. Hoy reconocido formalmente como TEPT Complejo en la CIE-11.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: DATOS EMPÍRICOS Y ESTADÍSTICAS -->
+    <section id="evidencia" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">EVIDENCIA EMPÍRICA</span>
+          <span class="dossier-meta">ESTADÍSTICAS, COHORTES Y ESTUDIOS CITADOS</span>
+        </div>
+        <span class="dossier-meta">PSIQUIATRÍA, EPIDEMIOLOGÍA Y DESARROLLO INFANTIL</span>
+      </div>
+
+      <h2 class="section-title">La magnitud estadística del trauma: del combate militar al desarrollo infantil</h2>
+      <p class="prose">Explora las cifras reales de los estudios epidemiológicos y clínicos citados por Judith Herman en la obra principal y en su Epílogo (2015). Cambia el conjunto de datos para comparar las investigaciones:</p>
+
+      <div class="segment-controls" role="group" aria-label="Selector de estudios empíricos" style="margin-top: var(--space-md);">
+        <button type="button" class="seg-btn" id="chart-btn-clinical" aria-pressed="true" onclick="switchChartDataset('clinical')">Estudios clínicos y violencia</button>
+        <button type="button" class="seg-btn" id="chart-btn-vietnam" aria-pressed="false" onclick="switchChartDataset('vietnam')">Veteranos de Vietnam (15 años)</button>
+        <button type="button" class="seg-btn" id="chart-btn-pathways" aria-pressed="false" onclick="switchChartDataset('pathways')">Proyecto Family Pathways</button>
+      </div>
+
+      <div class="split-layout">
+        <div class="figure-card">
+          <h3 class="sub-title" id="chart-title">Prevalencia de antecedentes traumáticos y secuelas clínicas (%)</h3>
+          <p class="dossier-meta" id="chart-subtitle" style="margin-bottom: var(--space-md);">PORCENTAJES REPORTADOS EN POBLACIÓN CLÍNICA Y ESTUDIOS HISTÓRICOS</p>
+          <div class="chart-box" style="min-height: 360px;">
+            <canvas id="evidence-chart" aria-label="Gráfico estadístico de estudios sobre trauma"></canvas>
+          </div>
+          <div class="svg-caption" id="chart-source-line">Fuente: Bryer et al. (1987); Jacobson &amp; Richardson (1987); Paul Briquet (1859); Herman (2015).</div>
+        </div>
+
+        <div class="figure-card" id="chart-insights-box">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 06: PARTE II - RECUPERACIÓN -->
+    <section id="recuperacion" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">PARTE II · CAPÍTULOS 7 AL 11 Y EPÍLOGO</span>
+          <span class="dossier-meta">ETAPAS DE RECUPERACIÓN Y COMUNIDAD</span>
+        </div>
+        <span class="dossier-meta">EMPODERAMIENTO, ESPIRAL TERAPÉUTICA Y RESOLUCIÓN</span>
+      </div>
+
+      <h2 class="section-title">La curación no es una línea recta: es una espiral sostenida en la alianza y la comunidad</h2>
+      <p class="prose">Si las experiencias centrales del trauma son la <strong>desposesión de poder</strong> y la <strong>desconexión</strong>, la recuperación debe reconstruir el poder personal dentro de relaciones humanas significativas. Herman formula el primer principio rector: <strong>«El primer principio de la recuperación es el empoderamiento de la sobreviviente. Ella debe ser la autora y árbitra de su propia recuperación.»</strong></p>
+
+      <div class="split-layout" style="margin-top: var(--space-lg);">
+        <div class="svg-frame">
+          <svg viewBox="0 0 460 390" role="img" aria-label="Diagrama de la espiral de las tres etapas de la recuperación según Judith Herman">
+            <rect x="0" y="0" width="460" height="390" rx="6" class="svg-bg"></rect>
+            <text x="20" y="26" class="svg-text-mono" font-size="11">MODELO TRIFÁSICO EN ESPIRAL (CAPS. 7–11)</text>
+            <text x="20" y="48" class="svg-text-head" font-size="17">Arquitectura dialéctica de la sanación</text>
+
+            <!-- Spiral Curve Path -->
+            <path d="M 85 330 C 40 275, 410 275, 375 215 C 345 160, 65 180, 95 125 C 125 75, 360 85, 355 125" class="svg-stroke-dashed"></path>
+
+            <!-- Base: Relación Sanadora -->
+            <rect x="25" y="324" width="410" height="46" rx="4" class="svg-stone"></rect>
+            <text x="230" y="344" text-anchor="middle" class="svg-text-body" font-size="12" font-weight="700">CIMIENTO (CAP. 7): UNA RELACIÓN SANADORA</text>
+            <text x="230" y="360" text-anchor="middle" class="svg-text-muted svg-muted-fill" font-size="10.5">Empoderamiento · Solidaridad moral (Danieli) · Límites sin «jugar a ser Dios» (Krystal)</text>
+
+            <!-- Stage 1 -->
+            <g style="cursor: pointer;" tabindex="0" role="button" aria-label="Seleccionar Etapa 1: Seguridad" onclick="selectStage(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectStage(1);}">
+              <rect x="30" y="248" width="210" height="60" rx="6" class="svg-slate-soft"></rect>
+              <text x="45" y="270" class="svg-text-slate" font-size="12.5">ETAPA 1 · SEGURIDAD (CAP. 8)</text>
+              <text x="45" y="287" class="svg-text-body" font-size="11">Control del cuerpo y entorno.</text>
+              <text x="45" y="301" class="svg-text-mono" font-size="9.5">METÁFORA: ENTRENAR UNA MARATÓN</text>
+            </g>
+
+            <!-- Stage 2 -->
+            <g style="cursor: pointer;" tabindex="0" role="button" aria-label="Seleccionar Etapa 2: Recuerdo y duelo" onclick="selectStage(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectStage(2);}">
+              <rect x="220" y="164" width="215" height="62" rx="6" class="svg-gold-soft"></rect>
+              <text x="235" y="186" class="svg-text-body" font-size="12.5" font-weight="700">ETAPA 2 · RECUERDO Y DUELO</text>
+              <text x="235" y="203" class="svg-text-body" font-size="11">Narrativa verbal situada en el pasado</text>
+              <text x="235" y="218" class="svg-text-mono" font-size="9.5">CRÍTICA AL PERDÓN MILAGROSO (CAP. 9)</text>
+            </g>
+
+            <!-- Stage 3 -->
+            <g style="cursor: pointer;" tabindex="0" role="button" aria-label="Seleccionar Etapa 3: Reconexión y comunidad" onclick="selectStage(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectStage(3);}">
+              <rect x="30" y="76" width="245" height="66" rx="6" class="svg-pine-soft"></rect>
+              <text x="45" y="98" class="svg-text-pine" font-size="12.5">ETAPA 3 · RECONEXIÓN Y COMUNIDAD</text>
+              <text x="45" y="115" class="svg-text-body" font-size="11">«Sé que me tengo a mí misma»</text>
+              <text x="45" y="130" class="svg-text-mono" font-size="9.5">SEGUNDA ADOLESCENCIA · ESPEJO GRUPAL</text>
+            </g>
+          </svg>
+          <div class="svg-caption">Haz clic en cualquier etapa del diagrama o usa los botones contiguos para estudiar sus tareas, casos y advertencias técnicas.</div>
+        </div>
+
+        <div>
+          <div class="segment-controls" role="group" aria-label="Etapas de la recuperación">
+            <button type="button" class="seg-btn" id="stage-btn-0" aria-pressed="true" onclick="selectStage(0)">Cap. 7 · Alianza</button>
+            <button type="button" class="seg-btn" id="stage-btn-1" aria-pressed="false" onclick="selectStage(1)">Etapa 1 · Seguridad</button>
+            <button type="button" class="seg-btn" id="stage-btn-2" aria-pressed="false" onclick="selectStage(2)">Etapa 2 · Duelo</button>
+            <button type="button" class="seg-btn" id="stage-btn-3" aria-pressed="false" onclick="selectStage(3)">Etapa 3 · Reconexión</button>
+          </div>
+          <div class="figure-card" id="stage-detail-panel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="editorial-quote" style="margin-top: var(--space-lg);">
+        <p>«La exigencia de perdonar al agresor suele ser un intento de esquivar el trabajo del duelo mediante un acto de amor ilusorio. La curación no depende del perdón ni del arrepentimiento del maltratador; depende de que el superviviente descubra un amor reparador hacia su propia vida.»</p>
+        <footer>Judith L. Herman — Cap. 9: Recuerdo y duelo (2015, p. 190)</footer>
+      </blockquote>
+
+      <div class="card-grid-2" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <span class="tag-chip slate">CAPÍTULO 10 · CRITERIOS DE MARY HARVEY (1991)</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">Los 7 indicadores de resolución del trauma</h3>
+          <ol style="padding-left: 1.25rem; margin: var(--space-sm) 0 0;">
+            <li>Síntomas fisiológicos reducidos a límites manejables.</li>
+            <li>Capacidad para tolerar los sentimientos ligados al recuerdo.</li>
+            <li>Control voluntario sobre la memoria (elegir recordar o apartar).</li>
+            <li>Recuerdo convertido en narración coherente con emoción integrada.</li>
+            <li>Autoestima restaurada, libre de culpa y vergüenza patológicas.</li>
+            <li>Vínculos importantes reconstruidos con reciprocidad y límites.</li>
+            <li>Marco coherente de significado y creencias que da cabida a la tragedia.</li>
+          </ol>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag-chip">CAPÍTULO 11 Y EPÍLOGO (2015)</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">El espejo transformador y las terapias contemporáneas</h3>
+          <p class="prose">En los grupos terapéuticos orientados por etapas se corrige la <strong>asimetría de la compasión</strong> (ser indulgente con otros e implacable consigo misma): al ver dignidad en la compañera, la superviviente aplica ese <strong>espejo transformador</strong> a su propia historia (casos de Robin y Melissa).</p>
+          <p class="prose" style="margin-top: var(--space-sm);">En el Epílogo, Herman valida este orden gradual con modelos posteriores como <strong>STAIR/NST</strong> (Marylene Cloitre) y la Terapia Centrada en el Presente, y subraya la dimensión política tras dictaduras y abusos institucionales: sin memoria pública ni rendición de cuentas, la impunidad y la amnistía perpetúan la amnesia social.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 07: TALLER DIDÁCTICO INTERACTIVO -->
+    <section id="taller" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">TALLER DE INTERIORIZACIÓN</span>
+          <span class="dossier-meta">4 EJERCICIOS DIDÁCTICOS INTERACTIVOS</span>
+        </div>
+        <span class="dossier-meta">GUARDADO AUTOMÁTICO DE PROGRESO</span>
+      </div>
+
+      <h2 class="section-title">Pon a prueba tu criterio clínico y consolida tus apuntes</h2>
+      <p class="prose">Estos cuatro ejercicios traducen la teoría de Herman y tus notas de lectura en decisiones diagnósticas, criterio terapéutico, recuperación activa (<em>active recall</em>) y síntesis personal.</p>
+
+      <!-- EJERCICIO 1: CLASIFICADOR CLÍNICO -->
+      <div class="exercise-panel" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <div class="dossier-bar-left">
+            <span class="index-num">EJERCICIO 01</span>
+            <span class="dossier-meta">DISCRIMINACIÓN NOSOLÓGICA · FEARS VS. BAD FEARS</span>
+          </div>
+          <span class="dossier-meta" id="ex1-score-label">ACIERTOS: 0 / 6</span>
+        </div>
+        <h3 class="sub-title">Clasifica cada cuadro clínico según el espectro de Judith Herman</h3>
+        <p class="prose" style="margin-bottom: var(--space-md);">Identifica si cada descripción corresponde a un <strong>TEPT Simple (FEARS / Tipo I)</strong> o a una de las <strong>tres variantes fenotípicas del TEPT Complejo (BAD FEARS / Tipo II)</strong>.</p>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <span class="tag-chip slate" id="ex1-case-counter">CASO 1 DE 6</span>
+          <div style="display: flex; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="prevEx1()">Anterior</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="nextEx1()">Siguiente</button>
+          </div>
+        </div>
+
+        <div class="aside-box" style="margin-bottom: var(--space-md);" id="ex1-prompt-box">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="card-grid" id="ex1-options-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="ex1-feedback" class="feedback-box hidden" aria-live="polite"></div>
+      </div>
+
+      <!-- EJERCICIO 2: SECUENCIA TERAPÉUTICA -->
+      <div class="exercise-panel" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <div class="dossier-bar-left">
+            <span class="index-num">EJERCICIO 02</span>
+            <span class="dossier-meta">SIMULADOR DE CRITERIO TERAPÉUTICO · LA ESPIRAL</span>
+          </div>
+          <span class="dossier-meta" id="ex2-score-label">ACIERTOS: 0 / 5</span>
+        </div>
+        <h3 class="sub-title">¿Cuál es la intervención adecuada para la etapa del paciente?</h3>
+        <p class="prose" style="margin-bottom: var(--space-md);">Recuerda la regla de oro de Herman: aplicar técnicas de exposición o recuerdo intenso a destiempo desorganiza al superviviente.</p>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <span class="tag-chip" id="ex2-case-counter">DILEMA 1 DE 5</span>
+          <div style="display: flex; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="prevEx2()">Anterior</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="nextEx2()">Siguiente</button>
+          </div>
+        </div>
+
+        <div class="aside-box" style="margin-bottom: var(--space-md);" id="ex2-prompt-box">
+          <!-- Populated by JS -->
+        </div>
+
+        <div style="display: grid; gap: var(--space-sm);" id="ex2-options-list">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="ex2-feedback" class="feedback-box hidden" aria-live="polite"></div>
+      </div>
+
+      <!-- EJERCICIO 3: TARJETAS DE INTERIORIZACIÓN (ACTIVE RECALL DE APUNTES) -->
+      <div class="exercise-panel" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <div class="dossier-bar-left">
+            <span class="index-num">EJERCICIO 03</span>
+            <span class="dossier-meta">RECUERDO ACTIVO · PREGUNTAS CLAVE DE TUS APUNTES</span>
+          </div>
+          <span class="dossier-meta" id="ex3-score-label">DOMINADAS: 0 / 8</span>
+        </div>
+        <h3 class="sub-title">Tarjetas de interiorización conceptual</h3>
+        <p class="prose" style="margin-bottom: var(--space-md);">Formula mentalmente tu respuesta antes de revelar la síntesis. Marca cada tarjeta como dominada para actualizar tu progreso.</p>
+
+        <div class="card-grid-2" id="flashcards-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- EJERCICIO 4: SÍNTESIS PERSONAL Y EXPORTACIÓN -->
+      <div class="exercise-panel" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <div class="dossier-bar-left">
+            <span class="index-num">EJERCICIO 04</span>
+            <span class="dossier-meta">BITÁCORA DE SÍNTESIS Y EXPORTACIÓN</span>
+          </div>
+          <span class="dossier-meta" id="save-status-indicator">SIN CAMBIOS PENDIENTES</span>
+        </div>
+        <h3 class="sub-title">Consolida tu aprendizaje con tus propias palabras</h3>
+        <p class="prose" style="margin-bottom: var(--space-md);">Escribe una breve síntesis integrando cómo se conectan el control coercitivo, la disociación y la primera etapa de seguridad. Tus notas quedan guardadas en este cuaderno y puedes exportar tu guía de repaso en texto.</p>
+
+        <div class="field-group">
+          <label class="field-label" for="reflection-input">TU SÍNTESIS PERSONAL DE REPASO (MÍNIMO SUGERIDO: 1 IDEA CLAVE)</label>
+          <textarea id="reflection-input" class="study-textarea" oninput="handleReflectionInput(this.value)"></textarea>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="exportStudySummary()">Exportar resumen de estudio (.txt)</button>
+          <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">Reiniciar progreso</button>
+          <span id="action-inline-message" class="dossier-meta" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUENTES Y REFERENCIAS -->
+    <footer class="aside-box reveal" style="margin-top: var(--space-md);">
+      <span class="dossier-meta">FUENTES PRINCIPALES INTEGRADAS EN ESTA GUÍA</span>
+      <p class="prose" style="font-size: 0.92rem; margin-top: var(--space-xs);">
+        Basado en <em>Trauma y recuperación: Cómo superar las consecuencias de la violencia, desde el abuso doméstico hasta el terror político</em> de Judith L. Herman (Basic Books, 1992; edición española y Epílogo de 2015) y los 8 documentos de estudio sistematizados sobre los capítulos 1 al 11 (Amnistía Internacional, 1973; Bowlby, 1969; Breuer &amp; Freud, 1895; Briquet, 1859; Bryer et al., 1987; Cloitre; Danieli; Ferenczi, 1933; Goodwin, 1990; Harvey, 1991; Herman, Perry &amp; van der Kolk, 1989; Jacobson &amp; Richardson, 1987; Janet, 1889; Kardiner, 1941; Krystal; Niederland, 1968; Shengold, 1989; Terr, 1988).
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings in backtick template literals for safety)
+    // =========================================================================
+
+    const WAVES_DATA = {
+      1: {
+        badge: `OLEADA I · FINALES DEL SIGLO XIX (FRANCIA)`,
+        title: `La histeria y el origen del trauma sexual`,
+        movement: `Movimiento político republicano y anticlerical de la Tercera República en Francia («Las mujeres deben pertenecer a la ciencia, o pertenecerán a la iglesia», Jules Ferry).`,
+        figures: `Jean-Martin Charcot (Hospital de la Salpêtrière), Pierre Janet (1889, «ideas fijas subconscientes»), Josef Breuer y Sigmund Freud (Estudios sobre la histeria, 1895).`,
+        discovery: `Demostraron que los síntomas físicos y disociativos histéricos no eran simulación ni posesión demoníaca, sino comunicaciones veladas de experiencias traumáticas intolerables, en especial abuso sexual infantil (etiología traumática de Freud, 1896).`,
+        amnesia: `Al consolidarse la república y emerger las reivindicaciones feministas (caso «Dora»), faltó respaldo político para escuchar a las mujeres. Freud se retractó atribuyendo los relatos de incesto a fantasías internas (1897–1905) y la obra de Janet cayó en el olvido durante décadas.`
+      },
+      2: {
+        badge: `OLEADA II · 1914–1975 (PRIMERA GUERRA, SEGUNDA GUERRA Y VIETNAM)`,
+        title: `La neurosis de combate o «shell shock»`,
+        movement: `Colapso del culto heroico a la guerra y auge del movimiento antibelicista (Declaración del soldado de Siegfried Sassoon, 1917; grupos de veteranos de Vietnam en los años 70).`,
+        figures: `W. H. R. Rivers (tratamiento humano a Sassoon en Craiglockhart) y Abram Kardiner (Las neurosis traumáticas de la guerra, 1941), quien definió el núcleo del cuadro como una «fisioneurosis».`,
+        discovery: `Se comprobó que hombres moralmente íntegros sucumbían al terror crónico de las trincheras. Sin embargo, los tradicionalistas tachaban al soldado afectado de «inválido moral» o cobarde, y la psiquiatría rápida de la II Guerra devolvió al 80 % al servicio en una semana sin seguimiento.`,
+        amnesia: `Tras cada posguerra sobrevino el silencio institucional. Solo la organización política de los veteranos de Vietnam forzó el reconocimiento del TEPT en el DSM-III de la APA en 1980.`
+      },
+      3: {
+        badge: `OLEADA III · DÉCADA DE 1970 A LA ACTUALIDAD`,
+        title: `Violencia sexual, abuso doméstico e infancia`,
+        movement: `Movimiento de liberación de la mujer en Europa Occidental y Norteamérica, que rompió el pacto de silencio sobre la esfera privada.`,
+        figures: `Judith Herman y Lisa Hirschman (artículo clandestino sobre incesto en 1976), centros de atención a víctimas de violación (primer centro en 1971) y grupos de concienciación feminista.`,
+        discovery: `Se redefinió la violación como un delito de violencia y dominación, no un acto sexual. Se descubrió que el trastorno postraumático más frecuente no ocurre en los campos de batalla masculinos, sino en la vida civil cotidiana de mujeres y niños.`,
+        amnesia: `Herman advierte en su Epílogo (2015) que las reacciones de negación persisten («guerras de la memoria», ataques a la credibilidad de supervivientes de abuso clerical e incesto) y solo una alianza con los derechos humanos evita un nuevo retroceso.`
+      }
+    };
+
+    const STAGES_DATA = {
+      0: {
+        badge: `CIMIENTO · CAPÍTULO 7`,
+        title: `Una relación sanadora y el principio de empoderamiento`,
+        core: `«La sobreviviente debe ser la autora y árbitra de su propia recuperación.» El clínico actúa como asistente y testigo moral solidario, jamás como rescatador omnipotente.`,
+        tasks: `Establecer un contrato terapéutico claro con límites que protejan la autonomía del paciente. Reconocer la tríada transferencial (Eric Lister): el perpetrador invisible que exigió silencio está simbólicamente presente en la sala.`,
+        warning: `Evitar la neutralidad moral indiferente (Yael Danieli insiste en decir «asesinados» en vez de «murieron») y evitar las tres trampas narcisistas del terapeuta, especialmente el impulso fáustico de «jugar a ser Dios» (Henry Krystal).`
+      },
+      1: {
+        badge: `ETAPA 1 · CAPÍTULO 8`,
+        title: `Establecimiento de la seguridad`,
+        core: `Todo empieza con la seguridad. Antes de explorar recuerdos dolorosos, la persona debe recuperar el control básico sobre su cuerpo y su entorno inmediato.`,
+        tasks: `Regularizar sueño, alimentación e hiperactivación; detener conductas autolesivas o adicciones; crear un plan de contingencia ante agresores (no confiar en promesas del maltratador); asegurar autonomía financiera y refugio (caso Carmen y caso Vera).`,
+        warning: `Metáfora de la maratón: nadie corre 42 km sin entrenar antes. El caso Kevin ilustra el peligro de la intervención a destiempo: relatar detalles escalofriantes de su infancia sin estabilidad previa agravó sus pesadillas y lo llevó a recaer en el alcohol.`
+      },
+      2: {
+        badge: `ETAPA 2 · CAPÍTULO 9`,
+        title: `Recuerdo y duelo`,
+        core: `Descongelar la memoria traumática «prenarrativa» (sensaciones físicas sin tiempo ni palabras) y transformarla en una historia verbal fechada y situada en el pasado.`,
+        tasks: `Reconstruir hechos junto con emociones y significado moral (testigo, no detective). Descender al duelo por las pérdidas irreparables (la infancia perdida, la salud, la confianza). Los testimonios de Sohaila Abdulali y la Sra. K muestran cómo el duelo desactiva la carga invasiva del trauma.`,
+        warning: `Herman critica dos atajos falsos que evitan el duelo: la fantasía de la venganza (degrada al superviviente a la crueldad del agresor) y la fantasía del perdón milagroso (el perdón no es requisito para sanar; la curación exige amor hacia la propia vida).`
+      },
+      3: {
+        badge: `ETAPA 3 Y COMUNIDAD · CAPÍTULOS 10 Y 11`,
+        title: `Reconexión, «segunda adolescencia» y lo común`,
+        core: `Habiendo hecho las paces con el pasado, el superviviente —como un «refugiado apátrida» (Michael Stone) en tierra libre— forja una nueva identidad: «Sé que me tengo a mí misma» (Linda Lovelace).`,
+        tasks: `Atravesar una «segunda adolescencia» con humor y ensayos sociales; pasar de la desconfianza binaria a la confianza gradual; autodefensa consciente; participar en grupos fase-específicos donde el «espejo transformador» disuelve la vergüenza (casos Robin y Melissa) y buscar justicia pública.`,
+        warning: `La resolución nunca es un punto final absoluto (Mary Harvey, 1991): nuevas etapas vitales reactivarán ecos del dolor, pero el superviviente ejerce dominio sobre sus recuerdos y celebra la vida cotidiana (Richard Rhodes).`
+      }
+    };
+
+    const CHART_DATASETS = {
+      clinical: {
+        title: `Prevalencia de abuso y secuelas en población clínica (%)`,
+        subtitle: `ESTUDIOS PSIQUIÁTRICOS, PEDIÁTRICOS Y DE VIOLENCIA SEXUAL / DOMÉSTICA`,
+        source: `Fuente: Jacobson & Richardson (1987); Herman (2015); Briquet (1859); estudios sobre justicia sexual.`,
+        labels: [
+          `Urgencias psiquiátricas con abuso previo`,
+          `Somatización pediátrica c/ abuso parental (Briquet)`,
+          `Mujeres maltratadas c/ intento o idea suicida`,
+          `Violaciones denunciadas a la policía (<10%)`,
+          `Violaciones con detención y condena`
+        ],
+        values: [70, 33, 42, 10, 1],
+        colorTokens: [`--data-1`, `--data-2`, `--data-4`, `--data-3`, `--error`],
+        insightsTitle: `Lectura clínica de las cifras`,
+        insights: [
+          `<strong>70 % en urgencias psiquiátricas:</strong> Demuestra que el trauma interpersonal no es un fenómeno marginal, sino la base oculta de gran parte de la demanda psiquiátrica adulta.`,
+          `<strong>Briquet (1859) — 33 % + 10 %:</strong> De 87 niños menores de 12 años con histeria somática severa, un tercio sufría maltrato parental habitual y otro 10 % trauma externo (43 % en total).`,
+          `<strong>42 % de suicidalidad:</strong> Confirma que la ira reprimida bajo terror en cautiverio conyugal suele volverse autodestructiva incluso tras salir del encierro.`,
+          `<strong>Brecha judicial (<10 % y 1 %):</strong> La impunidad estructural mantiene el trauma sexual confinado a la esfera privada.`
+        ]
+      },
+      vietnam: {
+        title: `TEPT en veteranos de Vietnam 15 años después de la guerra (%)`,
+        subtitle: `ESTUDIO NACIONAL DE READAPTACIÓN DE VETERANOS DE VIETNAM (NVVRS)`,
+        source: `Fuente: Estudio Nacional de Readaptación de Veteranos de Vietnam, citado en Herman (2015), Cap. 3.`,
+        labels: [
+          `Combate intenso (TEPT activo a 15 años)`,
+          `Combate intenso (síntomas en algún momento)`,
+          `Combate bajo o moderado (a 15 años)`,
+          `Veteranos no enviados a Vietnam`,
+          `Homólogos civiles`
+        ],
+        values: [36, 75, 9, 4, 1],
+        colorTokens: [`--data-4`, `--data-1`, `--data-2`, `--data-3`, `--data-context`],
+        insightsTitle: `Dosis traumática y vulnerabilidad social`,
+        insights: [
+          `<strong>36 % persistente y ~75 % acumulado:</strong> Tres de cada cuatro hombres expuestos a combate intenso desarrollaron un síndrome postraumático tras regresar.`,
+          `<strong>Efecto dosis-respuesta:</strong> La prevalencia cae al 9 % en combate moderado y al 4 % en no desplegados, refutando que el TEPT sea una «debilidad constitucional» aislada.`,
+          `<strong>Desigualdad social:</strong> Los soldados más jóvenes, con menor nivel educativo y menos red de apoyo al regreso sufrieron tasas más altas de cronificación.`
+        ]
+      },
+      pathways: {
+        title: `Proyecto Family Pathways: prevención temprana en familias de alto riesgo (%)`,
+        subtitle: `IMPACTO DE VISITAS DOMICILIARIAS ANTES DE LOS 18 MESES (EPÍLOGO, 2015)`,
+        source: `Fuente: Proyecto Family Pathways (Lyons-Ruth y cols.), citado en el Epílogo de Herman (2015).`,
+        labels: [
+          `Apego inseguro a los 18 meses (Sin visitas)`,
+          `Apego inseguro a los 18 meses (Con visitas)`,
+          `Conducta hostil a los 5 años (Sin visitas)`,
+          `Conducta hostil a los 5 años (Con visitas)`,
+          `Conducta perturbada 2.º grado (Con visitas)`
+        ],
+        values: [60, 32, 71, 29, 33],
+        colorTokens: [`--data-4`, `--data-3`, `--data-4`, `--data-1`, `--data-3`],
+        insightsTitle: `Apego desorganizado y prevención`,
+        insights: [
+          `<strong>El apego temprano predice el TEPT Complejo:</strong> El seguimiento hasta los 19–20 años probó que lo que <em>no</em> ocurrió en los primeros meses (distanciamiento materno y apego desorganizado a los 18 meses) predijo disociación, autolesiones y trastorno límite con tanta fuerza como el abuso posterior.`,
+          `<strong>Efecto protector duradero:</strong> Un año de visitas domiciliarias por trabajadoras sociales o mujeres de la comunidad redujo casi a la mitad el apego inseguro (de 60 % a 32 %) y la hostilidad infantil a los 5 años (de 71 % a 29 %).`
+        ]
+      }
+    };
+
+    const EX1_CASES = [
+      {
+        id: 0,
+        vignette: `Un conductor sufre un choque automovilístico grave. Durante las semanas siguientes presenta sobresaltos ante los frenazos, pesadillas repetidas del choque y evita conducir por esa avenida, pero conserva intacta su autoestima y sus relaciones de pareja.`,
+        correct: `simple`,
+        options: [
+          { key: `simple`, label: `TEPT Simple (FEARS / Tipo I)` },
+          { key: `somat`, label: `TEPT Complejo — Variante Somatización` },
+          { key: `mpd`, label: `TEPT Complejo — Variante Disociativa / Personalidad Múltiple` },
+          { key: `bpd`, label: `TEPT Complejo — Variante Límite / Relacional` }
+        ],
+        explanation: `Es un evento agudo único y circunscrito (Tipo I). Presenta la tríada clásica (hiperactivación, intrusión y constricción evitativa) sin erosión de la identidad ni alteraciones crónicas en el vínculo.`
+      },
+      {
+        id: 1,
+        vignette: `Mujer adulta con historial de maltrato infantil severo. Acude por dolores pélvicos crónicos, cefaleas tensionales intratables, alteraciones gastrointestinales severas y náuseas sin hallazgo orgánico en estudios médicos repetidos; no asocia sus dolores con su historia familiar.`,
+        correct: `somat`,
+        options: [
+          { key: `simple`, label: `TEPT Simple (FEARS / Tipo I)` },
+          { key: `somat`, label: `TEPT Complejo — Variante Somatización` },
+          { key: `mpd`, label: `TEPT Complejo — Variante Disociativa / Personalidad Múltiple` },
+          { key: `bpd`, label: `TEPT Complejo — Variante Límite / Relacional` }
+        ],
+        explanation: `Corresponde al predominio somático de la «fisioneurosis» (Trastorno de somatización como variante del TEPT Complejo). El cuerpo encapsula mediante un lenguaje visceral mudo la memoria que no pudo verbalizarse (Briquet, Niederland, Herman).`
+      },
+      {
+        id: 2,
+        vignette: `Superviviente de incesto temprano que relata sentir que su mente «se desenroscó del cuerpo» durante los ataques. Presenta lagunas amnésicas extensas y estados compartimentados con nombres, voces y recuerdos separados para aislar el horror del funcionamiento cotidiano.`,
+        correct: `mpd`,
+        options: [
+          { key: `simple`, label: `TEPT Simple (FEARS / Tipo I)` },
+          { key: `somat`, label: `TEPT Complejo — Variante Somatización` },
+          { key: `mpd`, label: `TEPT Complejo — Variante Disociativa / Personalidad Múltiple` },
+          { key: `bpd`, label: `TEPT Complejo — Variante Límite / Relacional` }
+        ],
+        explanation: `Es la variante disociativa del TEPT Complejo (Trastorno de personalidad múltiple / identidad disociativa), ilustrada por Herman con el caso de Sylvia Fraser: la disociación extrema organiza compartimentos («alters») como defensa extrema.`
+      },
+      {
+        id: 3,
+        vignette: `Paciente con historia de abuso crónico que oscila violentamente entre idealizar a su terapeuta como salvador omnipotente y acusarlo con furia de traición ante un mínimo límite de horario; alterna pánico visceral al abandono con terror a ser dominada en la intimidad, además de autolesiones en trance disociativo.`,
+        correct: `bpd`,
+        options: [
+          { key: `simple`, label: `TEPT Simple (FEARS / Tipo I)` },
+          { key: `somat`, label: `TEPT Complejo — Variante Somatización` },
+          { key: `mpd`, label: `TEPT Complejo — Variante Disociativa / Personalidad Múltiple` },
+          { key: `bpd`, label: `TEPT Complejo — Variante Límite / Relacional` }
+        ],
+        explanation: `Es la variante del Trastorno límite de la personalidad (Herman, Perry & van der Kolk, 1989): predominio de la deformación de la identidad y los sistemas de apego, gobernada por la dialéctica entre terror al abandono y terror a la dominación.`
+      },
+      {
+        id: 4,
+        vignette: `Ex prisionero de guerra liberado hace 38 años. Evita hablar con su esposa e hijos de la prisión, vive en «encogimiento perpetuo» sobresaltándose ante pasos detrás de él, sufre depresión refractaria y siente que dejó de pertenecer a la especie humana.`,
+        correct: `bpd`,
+        options: [
+          { key: `simple`, label: `TEPT Simple (FEARS / Tipo I)` },
+          { key: `somat`, label: `TEPT Complejo — Variante Somatización` },
+          { key: `mpd`, label: `TEPT Complejo — Variante Disociativa / Personalidad Múltiple` },
+          { key: `bpd`, label: `TEPT Complejo — Identidad mancillada y síndrome crónico` }
+        ],
+        explanation: `El cautiverio prolongado (Tipo II) produce pérdida de identidad, aislamiento crónico y depresión como receptáculo de la ira sofocada (Niederland, Rosencof, Herman), excediendo por completo al TEPT simple.`
+      },
+      {
+        id: 5,
+        vignette: `Cajera asaltada a mano armada hace un mes. Tiene hipervigilancia al cerrar la caja, imágenes intrusivas del arma al intentar dormir, pero reconoce con claridad lo ocurrido como un hecho externo ajeno a su valía moral y acepta el apoyo de su familia.`,
+        correct: `simple`,
+        options: [
+          { key: `simple`, label: `TEPT Simple (FEARS / Tipo I)` },
+          { key: `somat`, label: `TEPT Complejo — Variante Somatización` },
+          { key: `mpd`, label: `TEPT Complejo — Variante Disociativa / Personalidad Múltiple` },
+          { key: `bpd`, label: `TEPT Complejo — Variante Límite / Relacional` }
+        ],
+        explanation: `A diferencia del trauma crónico en cautiverio, la persona afectada por un único suceso reciente mantiene intactas sus estructuras básicas de identidad y su confianza en sus redes afectivas.`
+      }
+    ];
+
+    const EX2_CASES = [
+      {
+        id: 0,
+        prompt: `Kevin llega a terapia pidiendo hablar de inmediato sobre los escalofriantes recuerdos de abuso de su infancia. Aún bebe en secreto entre sesiones y hace llamadas de emergencia desbordado tras evocar el pasado. ¿Qué debe hacer el clínico?`,
+        correct: 1,
+        options: [
+          `Continuar con exposición prolongada para lograr una catarsis rápida y vaciar los recuerdos reprimidos.`,
+          `Detener la exploración del pasado y regresar de inmediato a la Etapa 1 (Seguridad): estabilizar el consumo, la rutina y la alianza terapéutica.`,
+          `Hospitalizarlo contra su voluntad indefinidamente para sustituir su criterio por el del médico.`
+        ],
+        explanation: `Correcto según el Cap. 8: en el caso real de Kevin, explorar recuerdos de Etapa 2 sin estabilidad de Etapa 1 («intervención a destiempo») desbordó sus defensas y agravó las crisis. En la espiral terapéutica se debe volver a cimentar la seguridad.`
+      },
+      {
+        id: 1,
+        prompt: `Carmen descubre en terapia la magnitud del incesto paterno, pero teme confrontarlo o avanzar porque su padre paga la universidad y la terapia, y siente que no puede mantenerse sola. ¿Cuál es el paso clínico clave de Etapa 1?`,
+        correct: 0,
+        options: [
+          `Trabajar en su autonomía material y entorno seguro (planificar independencia económica y ajuste de honorarios) para romper el control coercitivo presente.`,
+          `Convencerla de perdonar a su padre de forma incondicional para que conserve la estabilidad financiera.`,
+          `Llamar directamente al padre desde el consultorio para confrontarlo y defender a la paciente.`
+        ],
+        explanation: `En el caso de Carmen (Cap. 8), el tratamiento no podía avanzar mientras el agresor mantuviera el control económico. Tomar la iniciativa de conseguir empleo, vivienda y tarifa propia devolvió la soberanía a la superviviente sin que el terapeuta usurpara su rol.`
+      },
+      {
+        id: 2,
+        prompt: `En un grupo de Etapa 1 enfocado en autocuidado diario, una participante intenta narrar con detalle gráfico una violación reciente, generando pánico disociativo en las demás. ¿Cómo debe actuar la coordinación?`,
+        correct: 2,
+        options: [
+          `Dejar que continúe libremente porque toda catarsis grupal es automáticamente sanadora.`,
+          `Suspender el grupo de forma permanente por incompatibilidad de las participantes.`,
+          `Proteger el encuadre fase-específico: contener el relato gráfico y redirigir al grupo hacia el manejo presente de síntomas, reservando el testimonio detallado para grupos de Etapa 2.`
+        ],
+        explanation: `En el Cap. 11, Herman advierte que los grupos de Etapa 1 deben centrarse estrictamente en seguridad y autocuidado presente; escuchar horrores detallados sin estabilidad previa desorganiza a las integrantes.`
+      },
+      {
+        id: 3,
+        prompt: `Una paciente que ya construyó su narrativa traumática en Etapa 2 dice sentir una rabia inmensa y pregunta si está obligada a perdonar a su agresor para poder «sanar espiritualmente». ¿Cuál es la postura clínica de Herman?`,
+        correct: 1,
+        options: [
+          `Confirmar que sin perdón incondicional el trauma nunca se cerrará.`,
+          `Validar su indignación moral, señalar que la «fantasía del perdón milagroso» suele evadir el trabajo del duelo, y explicar que el perdón auténtico no precede al arrepentimiento ni es requisito para su sanación.`,
+          `Fomentar fantasías de venganza física para que descargue la cólera acumulada.`
+        ],
+        explanation: `Herman (Cap. 9) desmonta tanto la venganza como el perdón incondicional impuesto: la curación depende del duelo profundo y del amor reparador hacia la propia vida, no de absolver al victimario.`
+      },
+      {
+        id: 4,
+        prompt: `Tras sufrir una agresión sexual reciente, Irene siente que nadie quiere oírla y su terapeuta, abrumado por su propia impotencia, empieza a darle órdenes prácticas sobre qué hacer con la policía, logrando que Irene las rechace y empeore. ¿Qué debe corregir el terapeuta?`,
+        correct: 0,
+        options: [
+          `Reconocer su contratransferencia salvadora, recuperar la escucha empática sin asumir el rol de rescatador y devolver a Irene la autoría de sus estrategias de protección.`,
+          `Insistir con consejos más firmes porque la paciente demuestra incapacidad para cuidarse sola.`,
+          `Mantener absoluta neutralidad afectiva evitando validar el crimen sufrido.`
+        ],
+        explanation: `En el caso de Irene (Cap. 7), asumir el rol de salvador por contratransferencia confirma la indefensión de la víctima y perpetúa la transferencia traumática. Al devolverle la escucha y su agencia, Irene diseñó sus propios planes.`
+      }
+    ];
+
+    const FLASHCARDS_DATA = [
+      {
+        id: 0,
+        kicker: `CAPÍTULO 1 · APUNTES`,
+        question: `¿Qué significa «la relación de histeria, guerra y la vida de las mujeres»?`,
+        answer: `Demuestra la identidad estructural entre los síntomas de los combatientes en la guerra (neurosis de combate) y los de las mujeres sometidas a violencia doméstica o sexual (antes llamada histeria). La guerra ocurre en la esfera pública masculina y el maltrato en la privada femenina, pero el mecanismo de colapso humano es idéntico.`
+      },
+      {
+        id: 1,
+        kicker: `CAPÍTULO 2 · APUNTES`,
+        question: `¿Por qué compara Herman el trauma con un «elefante blanco»?`,
+        answer: `Porque el trauma es una presencia colosal, ruinosa y evidente en el centro de la vida del sujeto y su familia; sin embargo, al ser intolerable confrontarlo, todos los involucrados fingen que no existe mediante la disociación y un pacto de silencio que perpetúa los síntomas.`
+      },
+      {
+        id: 2,
+        kicker: `CAPÍTULO 4 · APUNTES`,
+        question: `¿Qué diferencia la obediencia forzada de la «rendición total» en cautiverio?`,
+        answer: `La obediencia se logra mediante terror, control corporal, recompensas intermitentes y aislamiento; pero la «rendición total» culmina cuando el captor obliga a la víctima a violar sus propios principios morales y traicionar a otros, destruyendo su amor propio para convertirla en «víctima dispuesta».`
+      },
+      {
+        id: 3,
+        kicker: `CAPÍTULO 4 · APUNTES`,
+        question: `¿Por qué la depresión crónica es el «receptáculo de la cólera sofocada» y qué función cumple la automutilación?`,
+        answer: `Bajo cautiverio, expresar rabia implica riesgo de muerte; la furia humillada se reprime durante años y desemboca en depresión severa o odio autodirigido (42 % de suicidalidad en mujeres maltratadas). En ese contexto, autolesionarse en trance disociativo rompe la anestesia psíquica «para demostrar que existo».`
+      },
+      {
+        id: 4,
+        kicker: `CAPÍTULO 5 · APUNTES`,
+        question: `¿Cómo operan el perfeccionismo y la empatía forzada hacia los padres en la vida adulta?`,
+        answer: `Nacidos en la infancia para aplacar el terror y encubrir la supuesta «maldad innata», en la adultez impulsan un alto rendimiento profesional (medicina, psicología, trabajo social, dirección). Su trampa interna es que la fachada de hipercompetencia suele colapsar bajo disforia crónica y agotamiento si no se elabora el trauma.`
+      },
+      {
+        id: 5,
+        kicker: `CAPÍTULO 6 · APUNTES`,
+        question: `¿Cómo unifica el TEPT Complejo a la somatización, la personalidad múltiple y el trastorno límite?`,
+        answer: `No son defectos morales femeninos ni cuadros aislados, sino tres variantes fenotípicas de adaptación al trauma infantil prolongado (herederas de la histeria): predominio de la fisioneurosis corporal (somatización), de la fragmentación disociativa (personalidad múltiple) o de la deformación vincular e identitaria (límite).`
+      },
+      {
+        id: 6,
+        kicker: `CAPÍTULOS 7 Y 8 · APUNTES`,
+        question: `¿Por qué «todo empieza con la seguridad» y qué expresa la metáfora de la maratón?`,
+        answer: `Saltar al recuerdo traumático sin control del cuerpo ni del entorno provoca recaídas, crisis disociativas o abandono. Como entrenar meses antes de correr una maratón de 42 km, la Etapa 1 construye la resistencia biológica, social y relacional indispensable antes de enfrentar el duelo del pasado.`
+      },
+      {
+        id: 7,
+        kicker: `CAPÍTULOS 10 Y 11 · APUNTES`,
+        question: `¿Qué corrige el «espejo transformador» del grupo en la etapa de reconexión?`,
+        answer: `Corrige la asimetría de la compasión: las supervivientes juzgan con ternura y justicia a las demás, pero con implacable dureza a sí mismas. Al reconocer la inocencia y valentía de su compañera en el grupo, la persona se ve obligada por coherencia afectiva a mirar su propia historia sin vergüenza ni estigma.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (Persisted via notebookAppApi)
+    // =========================================================================
+
+    let appState = {
+      activeWave: 1,
+      activeStage: 0,
+      activeChart: `clinical`,
+      ex1Index: 0,
+      ex1Answers: {}, // { caseId: selectedKey }
+      ex2Index: 0,
+      ex2Answers: {}, // { caseId: selectedIdx }
+      flashcardsRevealed: {},
+      flashcardsMastered: {},
+      reflectionText: ``
+    };
+
+    let chartInstance = null;
+    let saveTimeout = null;
+
+    async function persistState() {
+      const statusEl = document.getElementById(`save-status-indicator`);
+      if (statusEl) statusEl.textContent = `GUARDANDO...`;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        if (statusEl) statusEl.textContent = `PROGRESO GUARDADO`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `MODO LOCAL`;
+      }
+      updateMasterProgress();
+    }
+
+    function updateMasterProgress() {
+      let ex1Correct = 0;
+      EX1_CASES.forEach(function(c) {
+        if (appState.ex1Answers[c.id] === c.correct) ex1Correct++;
+      });
+
+      let ex2Correct = 0;
+      EX2_CASES.forEach(function(c) {
+        if (appState.ex2Answers[c.id] === c.correct) ex2Correct++;
+      });
+
+      let masteredCount = 0;
+      FLASHCARDS_DATA.forEach(function(f) {
+        if (appState.flashcardsMastered[f.id]) masteredCount++;
+      });
+
+      const totalMilestones = EX1_CASES.length + EX2_CASES.length + FLASHCARDS_DATA.length;
+      const doneMilestones = ex1Correct + ex2Correct + masteredCount;
+      const pct = Math.round((doneMilestones / totalMilestones) * 100);
+
+      const headerProg = document.getElementById(`header-progress-text`);
+      if (headerProg) headerProg.textContent = `PROGRESO: ${doneMilestones} / ${totalMilestones} HITOS`;
+
+      const fill = document.getElementById(`master-progress-fill`);
+      if (fill) fill.style.width = `${pct}%`;
+
+      const pctEl = document.getElementById(`master-progress-pct`);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+
+      const sumEl = document.getElementById(`progress-summary-label`);
+      if (sumEl) {
+        if (doneMilestones === 0) {
+          sumEl.textContent = `Explora los módulos y completa los ejercicios para registrar tu repaso.`;
+        } else if (doneMilestones < totalMilestones) {
+          sumEl.textContent = `Has interiorizado ${doneMilestones} de ${totalMilestones} hitos conceptuales y clínicos.`;
+        } else {
+          sumEl.textContent = `Repaso completo: has dominado los ${totalMilestones} hitos de la guía.`;
+        }
+      }
+
+      const ex1ScoreEl = document.getElementById(`ex1-score-label`);
+      if (ex1ScoreEl) ex1ScoreEl.textContent = `ACIERTOS: ${ex1Correct} / ${EX1_CASES.length}`;
+
+      const ex2ScoreEl = document.getElementById(`ex2-score-label`);
+      if (ex2ScoreEl) ex2ScoreEl.textContent = `ACIERTOS: ${ex2Correct} / ${EX2_CASES.length}`;
+
+      const ex3ScoreEl = document.getElementById(`ex3-score-label`);
+      if (ex3ScoreEl) ex3ScoreEl.textContent = `DOMINADAS: ${masteredCount} / ${FLASHCARDS_DATA.length}`;
+    }
+
+    // =========================================================================
+    // SECTION INTERACTIONS (Hoisted function declarations)
+    // =========================================================================
+
+    function selectWave(waveId) {
+      appState.activeWave = waveId;
+      [1, 2, 3].forEach(function(id) {
+        const btn = document.getElementById(`wave-btn-${id}`);
+        if (btn) btn.setAttribute(`aria-pressed`, id === waveId ? `true` : `false`);
+      });
+
+      const data = WAVES_DATA[waveId];
+      const panel = document.getElementById(`wave-detail-panel`);
+      if (!panel || !data) return;
+
+      panel.innerHTML = `
+        <span class="tag-chip">${data.badge}</span>
+        <h4 class="sub-title" style="margin-top: var(--space-sm);">${data.title}</h4>
+        <p class="prose" style="margin-top: var(--space-xs);"><strong>Contexto político:</strong> ${data.movement}</p>
+        <p class="prose" style="margin-top: var(--space-xs);"><strong>Figuras clave:</strong> ${data.figures}</p>
+        <p class="prose" style="margin-top: var(--space-xs);"><strong>Descubrimiento central:</strong> ${data.discovery}</p>
+        <div class="aside-box" style="margin-top: var(--space-md);">
+          <span class="dossier-meta">MECANISMO DEL OLVIDO O RESISTENCIA</span>
+          <p class="prose" style="margin-top: var(--space-xs); font-size: 0.94rem;">${data.amnesia}</p>
+        </div>
+      `;
+      persistState();
+    }
+
+    function selectStage(stageId) {
+      appState.activeStage = stageId;
+      [0, 1, 2, 3].forEach(function(id) {
+        const btn = document.getElementById(`stage-btn-${id}`);
+        if (btn) btn.setAttribute(`aria-pressed`, id === stageId ? `true` : `false`);
+      });
+
+      const data = STAGES_DATA[stageId];
+      const panel = document.getElementById(`stage-detail-panel`);
+      if (!panel || !data) return;
+
+      panel.innerHTML = `
+        <span class="tag-chip slate">${data.badge}</span>
+        <h4 class="sub-title" style="margin-top: var(--space-sm);">${data.title}</h4>
+        <p class="prose" style="margin-top: var(--space-xs);"><strong>Eje conceptual:</strong> ${data.core}</p>
+        <p class="prose" style="margin-top: var(--space-xs);"><strong>Tareas clínicas centrales:</strong> ${data.tasks}</p>
+        <div class="aside-box" style="margin-top: var(--space-md);">
+          <span class="dossier-meta">ADVERTENCIA TÉCNICA / METÁFORA</span>
+          <p class="prose" style="margin-top: var(--space-xs); font-size: 0.94rem;">${data.warning}</p>
+        </div>
+      `;
+      persistState();
+    }
+
+    function switchChartDataset(key) {
+      appState.activeChart = key;
+      const keys = [`clinical`, `vietnam`, `pathways`];
+      keys.forEach(function(k) {
+        const btn = document.getElementById(`chart-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+      });
+
+      const ds = CHART_DATASETS[key];
+      if (!ds) return;
+
+      const titleEl = document.getElementById(`chart-title`);
+      const subEl = document.getElementById(`chart-subtitle`);
+      const srcEl = document.getElementById(`chart-source-line`);
+      const insEl = document.getElementById(`chart-insights-box`);
+
+      if (titleEl) titleEl.textContent = ds.title;
+      if (subEl) subEl.textContent = ds.subtitle;
+      if (srcEl) srcEl.textContent = ds.source;
+
+      if (insEl) {
+        const itemsHtml = ds.insights.map(function(txt) {
+          return `<li style="margin-bottom: var(--space-sm);">${txt}</li>`;
+        }).join(``);
+        insEl.innerHTML = `
+          <span class="tag-chip">${ds.insightsTitle}</span>
+          <ul style="padding-left: 1.2rem; margin: var(--space-md) 0 0; font-size: 0.96rem;">
+            ${itemsHtml}
+          </ul>
+        `;
+      }
+
+      renderChart(ds);
+      persistState();
+    }
+
+    function getCssToken(tokenName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+    }
+
+    function renderChart(ds) {
+      const canvas = document.getElementById(`evidence-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      if (chartInstance) {
+        chartInstance.destroy();
+        chartInstance = null;
+      }
+
+      const resolvedColors = ds.colorTokens.map(getCssToken);
+      const gridColor = getCssToken(`--outline-variant`);
+      const textColor = getCssToken(`--on-surface`);
+      const mutedColor = getCssToken(`--on-surface-variant`);
+
+      const ctx = canvas.getContext(`2d`);
+      chartInstance = new Chart(ctx, {
+        type: `bar`,
+        data: {
+          labels: ds.labels,
+          datasets: [{
+            label: `Porcentaje (%)`,
+            data: ds.values,
+            backgroundColor: resolvedColors,
+            borderRadius: 3,
+            barPercentage: 0.68
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return ` ${context.parsed.x}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 85,
+              ticks: {
+                color: mutedColor,
+                callback: function(value) { return value + `%`; },
+                font: { family: `Geist Mono`, size: 11 }
+              },
+              grid: { color: gridColor }
+            },
+            y: {
+              ticks: {
+                color: textColor,
+                font: { family: `Plus Jakarta Sans`, size: 12, weight: `600` }
+              },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // EXERCISE 1: CLINICAL CLASSIFICATION
+    // =========================================================================
+
+    function renderEx1() {
+      const item = EX1_CASES[appState.ex1Index];
+      if (!item) return;
+
+      const counterEl = document.getElementById(`ex1-case-counter`);
+      if (counterEl) counterEl.textContent = `CASO ${appState.ex1Index + 1} DE ${EX1_CASES.length}`;
+
+      const promptBox = document.getElementById(`ex1-prompt-box`);
+      if (promptBox) {
+        promptBox.innerHTML = `<p class="prose" style="font-weight: 500;">${item.vignette}</p>`;
+      }
+
+      const chosen = appState.ex1Answers[item.id];
+      const optionsGrid = document.getElementById(`ex1-options-grid`);
+      if (optionsGrid) {
+        optionsGrid.innerHTML = item.options.map(function(opt) {
+          let extraClass = ``;
+          if (chosen) {
+            if (opt.key === chosen) {
+              extraClass = opt.key === item.correct ? `selected-correct` : `selected-wrong`;
+            } else if (opt.key === item.correct) {
+              extraClass = `selected-correct`;
+            }
+          }
+          return `<button type="button" class="quiz-option ${extraClass}" onclick="answerEx1('${opt.key}')">${opt.label}</button>`;
+        }).join(``);
+      }
+
+      const fb = document.getElementById(`ex1-feedback`);
+      if (fb) {
+        if (chosen) {
+          const isOk = chosen === item.correct;
+          fb.className = `feedback-box ${isOk ? `correct` : `wrong`}`;
+          fb.innerHTML = `<strong>${isOk ? `Clasificación precisa:` : `Revisa el criterio clínico:`}</strong> ${item.explanation}`;
+        } else {
+          fb.className = `feedback-box hidden`;
+          fb.innerHTML = ``;
+        }
+      }
+      updateMasterProgress();
+    }
+
+    function answerEx1(selectedKey) {
+      const item = EX1_CASES[appState.ex1Index];
+      if (!item) return;
+      appState.ex1Answers[item.id] = selectedKey;
+      renderEx1();
+      persistState();
+    }
+
+    function prevEx1() {
+      appState.ex1Index = (appState.ex1Index - 1 + EX1_CASES.length) % EX1_CASES.length;
+      renderEx1();
+      persistState();
+    }
+
+    function nextEx1() {
+      appState.ex1Index = (appState.ex1Index + 1) % EX1_CASES.length;
+      renderEx1();
+      persistState();
+    }
+
+    // =========================================================================
+    // EXERCISE 2: THERAPEUTIC SEQUENCE
+    // =========================================================================
+
+    function renderEx2() {
+      const item = EX2_CASES[appState.ex2Index];
+      if (!item) return;
+
+      const counterEl = document.getElementById(`ex2-case-counter`);
+      if (counterEl) counterEl.textContent = `DILEMA ${appState.ex2Index + 1} DE ${EX2_CASES.length}`;
+
+      const promptBox = document.getElementById(`ex2-prompt-box`);
+      if (promptBox) {
+        promptBox.innerHTML = `<p class="prose" style="font-weight: 500;">${item.prompt}</p>`;
+      }
+
+      const chosen = appState.ex2Answers[item.id];
+      const optionsList = document.getElementById(`ex2-options-list`);
+      if (optionsList) {
+        optionsList.innerHTML = item.options.map(function(optText, idx) {
+          let extraClass = ``;
+          if (typeof chosen === `number`) {
+            if (idx === chosen) {
+              extraClass = idx === item.correct ? `selected-correct` : `selected-wrong`;
+            } else if (idx === item.correct) {
+              extraClass = `selected-correct`;
+            }
+          }
+          return `<button type="button" class="quiz-option ${extraClass}" onclick="answerEx2(${idx})"><span class="index-num">0${idx + 1}</span> <span>${optText}</span></button>`;
+        }).join(``);
+      }
+
+      const fb = document.getElementById(`ex2-feedback`);
+      if (fb) {
+        if (typeof chosen === `number`) {
+          const isOk = chosen === item.correct;
+          fb.className = `feedback-box ${isOk ? `correct` : `wrong`}`;
+          fb.innerHTML = `<strong>${isOk ? `Decisión terapéutica alineada con Herman:` : `Riesgo clínico:`}</strong> ${item.explanation}`;
+        } else {
+          fb.className = `feedback-box hidden`;
+          fb.innerHTML = ``;
+        }
+      }
+      updateMasterProgress();
+    }
+
+    function answerEx2(idx) {
+      const item = EX2_CASES[appState.ex2Index];
+      if (!item) return;
+      appState.ex2Answers[item.id] = idx;
+      renderEx2();
+      persistState();
+    }
+
+    function prevEx2() {
+      appState.ex2Index = (appState.ex2Index - 1 + EX2_CASES.length) % EX2_CASES.length;
+      renderEx2();
+      persistState();
+    }
+
+    function nextEx2() {
+      appState.ex2Index = (appState.ex2Index + 1) % EX2_CASES.length;
+      renderEx2();
+      persistState();
+    }
+
+    // =========================================================================
+    // EXERCISE 3: ACTIVE RECALL FLASHCARDS
+    // =========================================================================
+
+    function renderFlashcards() {
+      const grid = document.getElementById(`flashcards-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = FLASHCARDS_DATA.map(function(card) {
+        const isRev = Boolean(appState.flashcardsRevealed[card.id]);
+        const isMas = Boolean(appState.flashcardsMastered[card.id]);
+        return `
+          <div class="card-wrapper">
+            <article class="flashcard ${isMas ? `mastered` : ``}">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-xs);">
+                  <span class="tag-chip slate">${card.kicker}</span>
+                  ${isMas ? `<span class="tag-chip" style="background: var(--positive-soft); color: var(--positive);">DOMINADA</span>` : ``}
+                </div>
+                <h4 class="sub-title" style="margin-top: var(--space-xs);">${card.question}</h4>
+              </div>
+              ${isRev ? `<div class="flashcard-answer">${card.answer}</div>` : ``}
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleFlashcard(${card.id})">
+                  ${isRev ? `Ocultar síntesis` : `Revelar síntesis`}
+                </button>
+                <button type="button" class="btn ${isMas ? `btn-accent` : `btn-primary`} btn-sm" onclick="toggleMastered(${card.id})">
+                  ${isMas ? `Marcada como dominada` : `Marcar dominada`}
+                </button>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join(``);
+
+      updateMasterProgress();
+    }
+
+    function toggleFlashcard(id) {
+      appState.flashcardsRevealed[id] = !appState.flashcardsRevealed[id];
+      renderFlashcards();
+      persistState();
+    }
+
+    function toggleMastered(id) {
+      appState.flashcardsMastered[id] = !appState.flashcardsMastered[id];
+      if (appState.flashcardsMastered[id]) {
+        appState.flashcardsRevealed[id] = true;
+      }
+      renderFlashcards();
+      persistState();
+    }
+
+    // =========================================================================
+    // EXERCISE 4: REFLECTION, EXPORT & RESET
+    // =========================================================================
+
+    function handleReflectionInput(val) {
+      appState.reflectionText = val;
+      const statusEl = document.getElementById(`save-status-indicator`);
+      if (statusEl) statusEl.textContent = `ESCRIBIENDO...`;
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(function() {
+        persistState();
+      }, 450);
+    }
+
+    function exportStudySummary() {
+      const msgEl = document.getElementById(`action-inline-message`);
+      let lines = [];
+      lines.push(`RESUMEN DE REPASO — TRAUMA Y RECUPERACIÓN (JUDITH HERMAN)`);
+      lines.push(`=========================================================`);
+      lines.push(``);
+      lines.push(`1. PUNTOS CLAVE DE LOS EJERCICIOS:`);
+      let ex1Ok = 0;
+      EX1_CASES.forEach(function(c) { if (appState.ex1Answers[c.id] === c.correct) ex1Ok++; });
+      let ex2Ok = 0;
+      EX2_CASES.forEach(function(c) { if (appState.ex2Answers[c.id] === c.correct) ex2Ok++; });
+      let masCount = 0;
+      FLASHCARDS_DATA.forEach(function(f) { if (appState.flashcardsMastered[f.id]) masCount++; });
+
+      lines.push(`- Clasificación clínica (FEARS vs BAD FEARS): ${ex1Ok} / ${EX1_CASES.length}`);
+      lines.push(`- Secuencia terapéutica en la espiral: ${ex2Ok} / ${EX2_CASES.length}`);
+      lines.push(`- Tarjetas de apuntes dominadas: ${masCount} / ${FLASHCARDS_DATA.length}`);
+      lines.push(``);
+      lines.push(`2. SÍNTESIS PERSONAL DEL ESTUDIANTE:`);
+      lines.push(appState.reflectionText && appState.reflectionText.trim().length > 0
+        ? appState.reflectionText.trim()
+        : `(Sin notas personales redactadas aún.)`);
+      lines.push(``);
+      lines.push(`3. SÍNTESIS DE LAS TARJETAS DE APUNTES:`);
+      FLASHCARDS_DATA.forEach(function(f, idx) {
+        lines.push(`${idx + 1}. ${f.question}`);
+        lines.push(`   -> ${f.answer}`);
+      });
+
+      const contentStr = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: contentStr,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `repaso_trauma_y_recuperacion.txt`
+        });
+        if (msgEl) msgEl.textContent = `Resumen exportado como archivo de texto.`;
+      } else {
+        if (msgEl) msgEl.textContent = `Exportación disponible dentro del entorno del cuaderno.`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      const msgEl = document.getElementById(`action-inline-message`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Haz clic otra vez para confirmar`;
+        if (msgEl) msgEl.textContent = `Se borrarán tus respuestas y notas guardadas.`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar progreso`;
+          }
+        }, 5000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar progreso`;
+
+      appState = {
+        activeWave: 1,
+        activeStage: 0,
+        activeChart: `clinical`,
+        ex1Index: 0,
+        ex1Answers: {},
+        ex2Index: 0,
+        ex2Answers: {},
+        flashcardsRevealed: {},
+        flashcardsMastered: {},
+        reflectionText: ``
+      };
+
+      const refl = document.getElementById(`reflection-input`);
+      if (refl) refl.value = ``;
+
+      selectWave(1);
+      selectStage(0);
+      switchChartDataset(`clinical`);
+      renderEx1();
+      renderEx2();
+      renderFlashcards();
+      persistState();
+
+      if (msgEl) msgEl.textContent = `Progreso reiniciado correctamente.`;
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & INITIALIZATION
+    // =========================================================================
+
+    function initScrollReveals() {
+      const nodes = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        nodes.forEach(function(n) { n.classList.add(`visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      nodes.forEach(function(n) { obs.observe(n); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback silently to default initial state
+      }
+
+      const refl = document.getElementById(`reflection-input`);
+      if (refl) refl.value = appState.reflectionText || ``;
+
+      selectWave(appState.activeWave || 1);
+      selectStage(typeof appState.activeStage === `number` ? appState.activeStage : 0);
+      switchChartDataset(appState.activeChart || `clinical`);
+      renderEx1();
+      renderEx2();
+      renderFlashcards();
+      updateMasterProgress();
+      initScrollReveals();
+
+      if (typeof lucide !== `undefined` && lucide.createIcons) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
