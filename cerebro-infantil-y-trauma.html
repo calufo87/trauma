@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>El cerebro infantil y la huella del trauma — Guía de Psicología</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-soft: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Tinted semantic surfaces (no inline hex needed elsewhere) */
+      --tint-slate: #e8f0f2;
+      --tint-gold: #fcf1cf;
+      --tint-pine: #e7f2ec;
+      --tint-brick: #fae8e6;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: var(--secondary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.65rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Dossier bar treatment */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-pill {
+      display: inline-block;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.3;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Typography */
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 22ch;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 64ch;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 34ch;
+    }
+
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 66ch;
+    }
+
+    .prose {
+      max-width: 66ch;
+    }
+
+    .prose p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .prose h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      line-height: 1.25;
+    }
+
+    .prose strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Quick navigation strip */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Figure & stat cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .stat-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .stat-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .stat-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Warm stone callout / aside box */
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin: var(--space-lg) 0;
+      max-width: 66ch;
+    }
+
+    .aside-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .aside-quote {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .aside-cite {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Narrative sections */
+    .narrative-section {
+      padding-top: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Interactive Figure Containers with @container queries */
+    .interactive-module {
+      container-type: inline-size;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .module-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .module-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (min-width: 720px) {
+      .split-panel {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      }
+      .split-panel-wide-chart {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      }
+    }
+
+    /* Interactive Buttons & Controls */
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .control-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .btn-tab {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+
+    .btn-tab:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-tab[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-tab[aria-pressed="true"] .btn-code {
+      color: var(--primary-container);
+    }
+
+    .btn-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+
+    /* Brain SVG Interactive Canvas */
+    .svg-frame {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brain-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 380px;
+    }
+
+    .brain-region {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .brain-region:focus-visible {
+      outline: none;
+    }
+
+    .region-label-mono {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+
+    .region-sub-mono {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      fill: var(--on-surface-variant);
+    }
+
+    /* Status pill inside readouts */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .status-safe {
+      background-color: var(--tint-pine);
+      color: var(--data-3);
+    }
+
+    .status-alert {
+      background-color: var(--tint-brick);
+      color: var(--error);
+    }
+
+    .status-watch {
+      background-color: var(--tint-gold);
+      color: var(--tertiary);
+    }
+
+    .status-info {
+      background-color: var(--tint-slate);
+      color: var(--secondary);
+    }
+
+    /* Readout Grid */
+    .readout-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .readout-box {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .readout-box.is-alert {
+      border-left-color: var(--error);
+    }
+
+    .readout-box.is-safe {
+      border-left-color: var(--data-3);
+    }
+
+    .readout-box.is-watch {
+      border-left-color: var(--tertiary);
+    }
+
+    .readout-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .metrics-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .metric-mini {
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .metric-mini-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .metric-mini-val {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+
+    table.dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+    }
+
+    table.dossier-table tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    table.dossier-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .td-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    /* Charts */
+    .chart-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .chart-svg-box {
+      min-height: 250px;
+      width: 100%;
+    }
+
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      margin: 0;
+    }
+
+    /* Attachment Grid & Card */
+    .attachment-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .att-cell {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .att-cell-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .att-cell p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    /* DSM vs DTD Comparator */
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .lens-box {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .lens-box.is-dtd {
+      border-top: 3px solid var(--secondary);
+    }
+
+    .lens-box.is-dsm {
+      border-top: 3px solid var(--data-context);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin: var(--space-sm) 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tag-item {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--badge-radius);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .tag-item.is-dtd {
+      background-color: var(--tint-slate);
+      color: var(--secondary);
+    }
+
+    /* Timeline Strip */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .timeline-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .timeline-year {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .timeline-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.48;
+      color: var(--on-surface);
+    }
+
+    /* Quiz / Self-Check */
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .quiz-q {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+    }
+
+    .quiz-q:last-of-type {
+      border-bottom: none;
+    }
+
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.4;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .quiz-opt.is-correct {
+      background-color: var(--tint-pine);
+      border-color: var(--data-3);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .quiz-opt.is-wrong {
+      background-color: var(--tint-brick);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      display: none;
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    .quiz-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--section-rule);
+    }
+
+    .quiz-score-readout {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--secondary);
+    }
+
+    /* Collapsible deep-dive note */
+    details.study-note {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      max-width: 66ch;
+    }
+
+    details.study-note summary {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+
+    details.study-note summary::after {
+      content: "+";
+      font-family: var(--font-label);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    details.study-note[open] summary::after {
+      content: "−";
+    }
+
+    details.study-note summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.study-note[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    details.study-note p {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: 0.9375rem;
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    .dossier-footer p {
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 72ch;
+    }
+
+    /* Reveal animation */
+    .reveal-scene {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-scene.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .interactive-module, .figure-card, .chart-card, .quiz-card {
+        padding: var(--space-md);
+      }
+      .metrics-mini-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">Dossier de Psicobiología y Desarrollo</span>
+        <span class="dossier-meta">Psicología · 1.º Año · Lectura guiada · Basado en Bessel van der Kolk</span>
+      </div>
+
+      <h1 class="hero-title">Cómo se construye el cerebro infantil y cómo el trauma altera su desarrollo</h1>
+      <p class="standfirst">Una guía interactiva sobre la anatomía de la supervivencia, el apego temprano según John Bowlby y el impacto del maltrato infantil en el cerebro emocional, basada en <em>El cuerpo lleva la cuenta</em> (Cap. 4 y Parte 3, caps. 7–10).</p>
+
+      <nav class="toc-nav" aria-label="Índice de secciones">
+        <a class="toc-link" href="#sec-1"><span class="toc-num">01</span> Cerebro triúnico y supervivencia</a>
+        <a class="toc-link" href="#sec-2"><span class="toc-num">02</span> El enfoque de John Bowlby</a>
+        <a class="toc-link" href="#sec-3"><span class="toc-num">03</span> Costo relacional y estudio ACE</a>
+        <a class="toc-link" href="#sec-4"><span class="toc-num">04</span> Trauma del desarrollo</a>
+        <a class="toc-link" href="#sec-5"><span class="toc-num">05</span> Síntesis y autoevaluación</a>
+      </nav>
+
+      <div class="prose">
+        <p>Al comenzar a estudiar psicología, suele asumirse que los problemas humanos se resuelven hablando y razonando. Sin embargo, Bessel van der Kolk muestra que nuestro cerebro racional y cognitivo es en realidad la capa más joven del encéfalo: ocupa apenas alrededor del <strong>30 %</strong> del espacio dentro del cráneo. Debajo de él operan dos cerebros evolutivamente más antiguos —el cerebro reptiliano y el sistema límbico— encargados de mantener la vida momento a momento.</p>
+        <p>Como resume el psiquiatra infantil Bruce Perry, el cerebro del niño se esculpe «en función de su uso». Cuando los cuidados tempranos ofrecen seguridad, los circuitos neuronales se especializan en la exploración, el juego y la cooperación. Cuando un niño crece bajo amenaza crónica o abandono, el cerebro se reprograma para sobrevivir ante enemigos presentes o invisibles, pagando un alto costo en su capacidad de aprender, regular sus emociones y confiar en los demás.</p>
+      </div>
+    </header>
+
+    <section aria-label="Cifras clave del dossier">
+      <div class="card-grid">
+        <article class="stat-card">
+          <div class="stat-head">
+            <span class="index-num">01</span>
+            <span class="stat-tag">Anatomía cerebral</span>
+          </div>
+          <div class="stat-value">~30 %</div>
+          <p class="stat-desc">Espacio craneal ocupado por el neocórtex racional; el 70 % restante corresponde a estructuras evolutivas más antiguas y emocionales.</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-head">
+            <span class="index-num">02</span>
+            <span class="stat-tag">Hospital de Cambridge</span>
+          </div>
+          <div class="stat-value">81 %</div>
+          <p class="stat-desc">Pacientes con Trastorno Límite de la Personalidad (TLP) que reportaron maltrato o abandono infantil grave, iniciado mayoritariamente antes de los 7 años.</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-head">
+            <span class="index-num">03</span>
+            <span class="stat-tag">Vacío diagnóstico</span>
+          </div>
+          <div class="stat-value">3 a 8</div>
+          <p class="stat-desc">Promedio de trastornos comórbidos asignados hoy a niños con trauma crónico al no existir el diagnóstico de Trastorno de Trauma del Desarrollo.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 01: CAPÍTULO 4 -->
+    <section id="sec-1" class="narrative-section reveal-scene">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Sección 01</span>
+        <span class="dossier-meta">Capítulo 4 · Correr para salvar la vida: anatomía de la supervivencia</span>
+      </div>
+
+      <h2 class="section-title">El cerebro se desarrolla de abajo hacia arriba: tres niveles evolutivos frente al peligro</h2>
+      <p class="section-deck">Antes de poder hablar o pensar en el futuro, el bebé habita un cerebro diseñado para regular el cuerpo y detectar amenazas.</p>
+
+      <div class="prose">
+        <p>El desarrollo cerebral infantil sigue el mismo orden que la evolución de las especies: comienza en la base del cráneo durante la gestación y asciende capa por capa hasta la maduración de los lóbulos frontales. Comprender esta arquitectura «de abajo hacia arriba» explica por qué el trauma infantil altera primero las funciones fisiológicas y emocionales antes que el pensamiento lógico.</p>
+        <ul>
+          <li><strong>Nivel 1 — Cerebro reptiliano (tronco cerebral e hipotálamo):</strong> Ya está conectado al nacer. Coordina todo lo que hace un recién nacido: respirar, comer, dormir, llorar, sentir temperatura, hambre y dolor, orinar y defecar, además de mantener la <em>homeostasis</em> de los sistemas cardíaco, pulmonar, endocrino e inmunológico. Van der Kolk enfatiza que el trauma impacta primero en este «mantenimiento elemental del cuerpo» (alterando sueño, apetito y respiración).</li>
+          <li><strong>Nivel 2 — Sistema límbico («cerebro de los mamíferos»):</strong> Su desarrollo comienza realmente al nacer y se organiza de manera fundamental durante los primeros <strong>6 años</strong> de vida. Es el centro de las emociones, el monitor del peligro y el juez de lo que resulta placentero o aterrador. Junto con el cerebro reptiliano forma lo que van der Kolk llama el <strong>cerebro emocional</strong>.</li>
+          <li><strong>Nivel 3 — Neocórtex y lóbulos frontales (corteza prefrontal):</strong> Comienza a crecer con rapidez en el segundo año de vida y alcanza hacia los <strong>7 años</strong> lo que la tradición filosófica llamaba la «edad de la razón». Nos permite usar el lenguaje, el pensamiento abstracto, inhibir impulsos (corteza orbitofrontal), proyectar el tiempo para saber que un malestar terminará (corteza prefrontal dorsolateral) y comprender que los demás tienen mentes propias.</li>
+        </ul>
+      </div>
+
+      <!-- MÓDULO INTERACTIVO 1: CEREBRO TRIÚNICO -->
+      <div class="interactive-module" id="brain-explorer">
+        <div class="module-header">
+          <h3 class="module-title">Explorador anatómico: el cerebro infantil bajo tres estados</h3>
+          <span class="module-sub">Selecciona un estado o una región cerebral</span>
+        </div>
+
+        <span class="control-label">1. Estado del sistema nervioso</span>
+        <div class="control-group" role="group" aria-label="Estado del sistema nervioso">
+          <button type="button" class="btn-tab" id="state-btn-safe" aria-pressed="true" onclick="setBrainState('safe')">
+            <span class="btn-code">A</span> Desarrollo seguro (exploración)
+          </button>
+          <button type="button" class="btn-tab" id="state-btn-alarm" aria-pressed="false" onclick="setBrainState('alarm')">
+            <span class="btn-code">B</span> Amenaza aguda (lucha o huida)
+          </button>
+          <button type="button" class="btn-tab" id="state-btn-chronic" aria-pressed="false" onclick="setBrainState('chronic')">
+            <span class="btn-code">C</span> Trauma crónico / Flashback
+          </button>
+        </div>
+
+        <span class="control-label">2. Capa cerebral a inspeccionar</span>
+        <div class="control-group" role="group" aria-label="Región cerebral">
+          <button type="button" class="btn-tab" id="reg-btn-cortex" aria-pressed="true" onclick="setBrainRegion('cortex')">
+            Neocórtex y Prefrontal
+          </button>
+          <button type="button" class="btn-tab" id="reg-btn-limbic" aria-pressed="false" onclick="setBrainRegion('limbic')">
+            Sistema Límbico (Amígdala / Tálamo)
+          </button>
+          <button type="button" class="btn-tab" id="reg-btn-reptilian" aria-pressed="false" onclick="setBrainRegion('reptilian')">
+            Tronco Cerebral (Reptiliano)
+          </button>
+        </div>
+
+        <div class="split-panel">
+          <div class="svg-frame">
+            <svg class="brain-svg" viewBox="0 0 460 340" role="img" aria-label="Esquema interactivo del cerebro triúnico infantil">
+              <!-- Fondo suave guía -->
+              <rect x="8" y="8" width="444" height="324" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <!-- Etiqueta orden evolutivo -->
+              <text x="24" y="30" class="region-sub-mono">ORDEN DE DESARROLLO: DE ABAJO HACIA ARRIBA</text>
+              <line x1="28" y1="290" x2="28" y2="54" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <polygon points="28,46 24,56 32,56" fill="var(--secondary)"/>
+
+              <!-- 3. NEOCÓRTEX (Capa superior) -->
+              <g id="svg-region-cortex" class="brain-region" tabindex="0" role="button" aria-label="Seleccionar Neocórtex y Lóbulos Frontales" onclick="setBrainRegion('cortex')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setBrainRegion('cortex');}">
+                <path id="path-cortex" d="M 92,155 C 88,95 142,48 228,46 C 318,44 388,92 390,156 C 392,196 364,225 322,226 C 304,195 275,176 235,176 C 185,176 150,198 130,214 C 102,208 94,182 92,155 Z"
+                  fill="var(--tint-slate)" stroke="var(--secondary)" stroke-width="2.5"/>
+                <!-- Corteza prefrontal destacada -->
+                <path id="path-pfc" d="M 94,155 C 92,115 118,75 168,58 C 165,112 162,155 156,192 C 122,205 97,188 94,155 Z"
+                  fill="var(--data-1)" fill-opacity="0.18" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 2"/>
+                <text x="242" y="88" class="region-label-mono" text-anchor="middle">NEOCÓRTEX (CAPA RACIONAL)</text>
+                <text x="242" y="104" class="region-sub-mono" text-anchor="middle">Lenguaje, abstracción y sentido del tiempo</text>
+                <text x="128" y="142" class="region-label-mono" text-anchor="middle">Lóbulo</text>
+                <text x="128" y="156" class="region-label-mono" text-anchor="middle">Prefrontal</text>
+              </g>
+
+              <!-- 2. SISTEMA LÍMBICO (Capa intermedia) -->
+              <g id="svg-region-limbic" class="brain-region" tabindex="0" role="button" aria-label="Seleccionar Sistema Límbico" onclick="setBrainRegion('limbic')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setBrainRegion('limbic');}">
+                <path id="path-limbic" d="M 148,195 C 168,148 215,134 268,142 C 308,148 334,182 320,218 C 302,244 252,248 206,242 C 168,236 140,218 148,195 Z"
+                  fill="var(--tint-gold)" stroke="var(--tertiary)" stroke-width="2"/>
+                <!-- Tálamo -->
+                <ellipse id="node-thalamus" cx="242" cy="184" rx="28" ry="15" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.8"/>
+                <text x="242" y="188" class="region-label-mono" text-anchor="middle">Tálamo</text>
+                <!-- Amígdala -->
+                <circle id="node-amygdala" cx="192" cy="212" r="14" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.5"/>
+                <text x="192" y="236" class="region-sub-mono" text-anchor="middle">Amígdala</text>
+                <!-- Hipocampo -->
+                <path id="node-hippocampus" d="M 272,202 Q 294,216 266,228" fill="none" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"/>
+                <text x="284" y="236" class="region-sub-mono" text-anchor="middle">Hipocampo</text>
+              </g>
+
+              <!-- 1. CEREBRO REPTILIANO / TRONCO CEREBRAL (Base) -->
+              <g id="svg-region-reptilian" class="brain-region" tabindex="0" role="button" aria-label="Seleccionar Tronco Cerebral" onclick="setBrainRegion('reptilian')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setBrainRegion('reptilian');}">
+                <!-- Cerebelo -->
+                <path id="path-cerebellum" d="M 294,234 C 334,228 362,250 352,278 C 340,298 302,296 286,274 Z"
+                  fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                <!-- Tronco -->
+                <path id="path-reptilian" d="M 218,242 L 266,242 C 276,262 280,292 276,318 L 228,318 C 228,290 222,262 218,242 Z"
+                  fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+                <text x="252" y="282" class="region-label-mono" text-anchor="middle">TRONCO</text>
+                <text x="252" y="296" class="region-sub-mono" text-anchor="middle">Reptiliano</text>
+                <text x="324" y="268" class="region-sub-mono" text-anchor="middle">Cerebelo</text>
+              </g>
+
+              <!-- Flecha de entrada sensorial hacia el Tálamo -->
+              <path id="sensory-arrow" d="M 48,224 Q 130,224 212,188" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="48" y="242" class="region-sub-mono">Estímulo sensorial</text>
+            </svg>
+            <p class="chart-source" style="margin-top: var(--space-sm);">Esquema didáctico inspirado en el modelo del cerebro triúnico y el procesamiento sensorial (Cap. 4, <em>El cuerpo lleva la cuenta</em>).</p>
+          </div>
+
+          <div class="readout-panel" aria-live="polite">
+            <div class="readout-box" id="brain-readout-box">
+              <span class="status-badge status-safe" id="brain-status-badge">Estado A · Equilibrio y neuroplasticidad</span>
+              <h4 class="readout-title" id="brain-readout-title">Neocórtex y Corteza Prefrontal en sintonía</h4>
+              <p id="brain-readout-desc" style="margin: 0 0 var(--space-sm) 0;">Cuando el niño se siente seguro y amado, los lóbulos frontales maduran para planificar, usar palabras antes de actuar, inhibir impulsos y distinguir el presente del pasado.</p>
+              <p id="brain-readout-clinical" style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);"></p>
+            </div>
+
+            <div class="metrics-mini-grid">
+              <div class="metric-mini">
+                <span class="metric-mini-label">Amígdala (alarma)</span>
+                <span class="metric-mini-val" id="metric-amygdala">Calibrada</span>
+              </div>
+              <div class="metric-mini">
+                <span class="metric-mini-label">Tálamo (integración)</span>
+                <span class="metric-mini-val" id="metric-thalamus">Activo</span>
+              </div>
+              <div class="metric-mini">
+                <span class="metric-mini-label">Lóbulo prefrontal</span>
+                <span class="metric-mini-val" id="metric-pfc">Conectado</span>
+              </div>
+              <div class="metric-mini">
+                <span class="metric-mini-label">Tronco / Fisiología</span>
+                <span class="metric-mini-val" id="metric-stem">Homeostasis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h3>¿Por qué el trauma fragmenta la memoria y apaga el lenguaje?</h3>
+        <p>Toda percepción externa (vista, oído, tacto) y corporal converge primero en el <strong>tálamo</strong>, que actúa como un «cocinero» integrando las sensaciones en la sopa coherente de nuestra memoria autobiográfica. Desde allí, la información viaja por dos vías: una ruta rápida hacia la <strong>amígdala</strong> (el detector de peligro que dispara cortisol y adrenalina para luchar o huir) y una ruta más lenta hacia los lóbulos frontales para evaluar el contexto.</p>
+        <p>Cuando los escáneres de neuroimagen realizados por van der Kolk y Scott Rauch reactivaron recuerdos traumáticos en el laboratorio, revelaron un patrón dramático: el tálamo dejaba de funcionar, el <strong>hemisferio izquierdo</strong> (encargado del lenguaje y la secuencia temporal) se desactivaba y solo se iluminaba el <strong>hemisferio derecho</strong> (emocional, visual, sensorial). Por eso el trauma no se recuerda como una historia con inicio y final, sino como fragmentos físicos y sensoriales que regresan en forma de <em>flashback</em> como si ocurrieran hoy mismo.</p>
+      </div>
+
+      <details class="study-note">
+        <summary>Nota clínica: La teoría polivagal de Stephen Porges y los tres niveles de defensa</summary>
+        <p>Cuando surge una amenaza, el primer sistema que responde es el <strong>Complejo Vagal Ventral (CVV)</strong>: modificamos la expresión facial y el tono de voz para pedir ayuda a otros seres humanos. Si nadie responde o el peligro escala, el sistema límbico activa el <strong>sistema nervioso simpático</strong> para luchar o huir (aceleración cardíaca y sudoración). Si escapar es imposible (como en el abuso infantil o la inmovilización extrema), el organismo recurre al circuito más arcaico: la <strong>parálisis o colapso</strong> (desconexión y disociación). En las personas traumatizadas, el organismo sigue gastando su energía luchando contra enemigos invisibles, sin espacio para jugar, aprender o amar.</p>
+      </details>
+    </section>
+
+    <!-- SECCIÓN 02: ENFOQUE DE JOHN BOWLBY -->
+    <section id="sec-2" class="narrative-section reveal-scene">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Sección 02</span>
+        <span class="dossier-meta">Enfoque de John Bowlby · Parte 3 (Capítulos 7 y 8)</span>
+      </div>
+
+      <h2 class="section-title">El enfoque de John Bowlby: la «base segura» y el origen del mapamundi interior</h2>
+      <p class="section-deck">Cómo un psiquiatra británico desafió al psicoanálisis de su época al demostrar que el sufrimiento infantil nace de separaciones, abandonos y malos tratos reales.</p>
+
+      <div class="prose">
+        <p>El estudio científico del vínculo madre-hijo surgió paradójicamente de un grupo de psiquiatras británicos de clase alta (entre ellos John Bowlby, Donald Winnicott, Wilfred Bion, Ronald Fairbairn y Harry Guntrip, cuyas fotografías colgaban en la famosa Clínica Tavistock de Londres) que habían sido enviados de niños a internados a edades muy tempranas. Bowlby comenzó trabajando con jóvenes infractores en el East End londinense y observando los efectos psicológicos de las evacuaciones durante la Segunda Guerra Mundial y de las hospitalizaciones pediátricas en una época en que no se permitía a los padres quedarse por la noche.</p>
+        <p>A finales de los años cuarenta, Bowlby se convirtió en <em>persona non grata</em> para el psicoanálisis ortodoxo británico por defender una tesis radical: el comportamiento perturbado de los niños no era producto de fantasías sexuales inconscientes, sino una <strong>respuesta biológica a experiencias vitales reales</strong> de abandono, separación o maltrato. Dedicó el resto de su vida a construir la <strong>Teoría del Apego</strong>.</p>
+
+        <h3>Las observaciones de Regent's Park y la danza de la sintonización</h3>
+        <p>En sus observaciones sistemáticas en Regent's Park (Londres), Bowlby notó que mientras las madres permanecían sentadas tejiendo o leyendo, los niños pequeños se aventuraban a explorar el parque mirando de reojo por encima del hombro para confirmar que seguían bajo su mirada. Si un desconocido captaba la atención de la madre, el niño regresaba corriendo para recuperar su sintonía. Para Bowlby, el apego es un programa evolutivo de supervivencia que provee una <strong>base segura</strong> desde la cual salir al mundo, desarrollar autosuficiencia, empatía, control de impulsos y curiosidad.</p>
+        <p>Décadas después, investigaciones como las de Colwyn Trevarthen (sobre la musicalidad del habla materna incluso antes de nacer), Andrew Meltzoff (bebés de seis horas imitando gestos mediante neuronas espejo), Donald Winnicott (sostener físicamente al bebé para que «sienta el cuerpo como el lugar donde vive la psique») y Ed Tronick confirmaron la mecánica de esta sincronización. En el laboratorio de Tronick, una secuencia natural de juego, ruptura accidental, miedo del bebé y consuelo materno ocurre en menos de doce segundos: ese ciclo repetido de <strong>ruptura y reparación</strong> enseña al cerebro infantil que la angustia tiene fin y construye su <strong>centro interno de control</strong>.</p>
+      </div>
+
+      <aside class="aside-box" aria-label="Cita fundamental de John Bowlby">
+        <span class="aside-label">Principio clave de John Bowlby</span>
+        <p class="aside-quote">«Lo que no se puede comunicar a una madre no se puede comunicar a uno mismo.»</p>
+        <p class="aside-cite">Citado por Bessel van der Kolk en <em>El cuerpo lleva la cuenta</em> (Cap. 8 y 14). Cuando un niño debe negar lo que siente para conservar el vínculo, desarrolla desconfianza crónica hacia otros y hacia sus propios sentidos.</p>
+      </aside>
+
+      <!-- MÓDULO INTERACTIVO 2: PATRONES DE APEGO -->
+      <div class="interactive-module" id="attachment-explorer">
+        <div class="module-header">
+          <h3 class="module-title">«La Extraña Situación» (Mary Ainsworth y Mary Main): 4 patrones de apego</h3>
+          <span class="module-sub">Explora cómo el bebé se adapta a su cuidador</span>
+        </div>
+
+        <span class="control-label">Selecciona un patrón de apego para analizar su dinámica</span>
+        <div class="control-group" role="group" aria-label="Patrones de apego">
+          <button type="button" class="btn-tab" id="att-btn-secure" aria-pressed="true" onclick="setAttachment('secure')">
+            <span class="btn-code">01</span> Apego seguro
+          </button>
+          <button type="button" class="btn-tab" id="att-btn-avoidant" aria-pressed="false" onclick="setAttachment('avoidant')">
+            <span class="btn-code">02</span> Apego de evitación
+          </button>
+          <button type="button" class="btn-tab" id="att-btn-anxious" aria-pressed="false" onclick="setAttachment('anxious')">
+            <span class="btn-code">03</span> Apego ansioso
+          </button>
+          <button type="button" class="btn-tab" id="att-btn-disorganized" aria-pressed="false" onclick="setAttachment('disorganized')">
+            <span class="btn-code">04</span> Apego desorganizado
+          </button>
+        </div>
+
+        <div id="attachment-content" aria-live="polite">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <span class="status-badge status-safe" id="att-badge">Estrategia organizada</span>
+            <h4 class="readout-title" id="att-title" style="margin: 0;">Apego seguro: refugio, sintonía y reparación</h4>
+          </div>
+
+          <div class="attachment-detail-grid">
+            <div class="att-cell">
+              <h5 class="att-cell-head">Conducta en la separación</h5>
+              <p id="att-behavior"></p>
+            </div>
+            <div class="att-cell">
+              <h5 class="att-cell-head">Fisiología interna oculta</h5>
+              <p id="att-physiology"></p>
+            </div>
+            <div class="att-cell">
+              <h5 class="att-cell-head">Mapamundi interior</h5>
+              <p id="att-map"></p>
+            </div>
+            <div class="att-cell">
+              <h5 class="att-cell-head">Trayectoria evolutiva</h5>
+              <p id="att-longterm"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>El hallazgo más inquietante provino de Mary Main y de la investigadora de Harvard Karlen Lyons-Ruth al estudiar familias de alto riesgo. A diferencia de los estilos evitativo y ansioso —que siguen siendo estrategias <em>organizadas</em> para obtener la mejor atención disponible de un cuidador distante o inconsistente—, el <strong>apego desorganizado</strong> aparece cuando el cuidador es al mismo tiempo la única fuente de supervivencia y la fuente directa del terror («el miedo sin solución»). Lyons-Ruth demostró que la desafección emocional materna y la falta de sincronía en los primeros dos años de vida predecían síntomas graves de <strong>disociación</strong> en la adultez temprana: aprender simultáneamente a «saber y no saber» lo que sucede, sintiéndose vacío o irreal.</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: CAPÍTULO 9 -->
+    <section id="sec-3" class="narrative-section reveal-scene">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Sección 03</span>
+        <span class="dossier-meta">Capítulo 9 · ¿Qué tiene que ver el amor con esto?</span>
+      </div>
+
+      <h2 class="section-title">El costo del maltrato y el abandono: del TLP al estudio ACE</h2>
+      <p class="section-deck">Cuando las heridas relacionales tempranas quedan inscritas en el cerebro emocional y en la salud física de por vida.</p>
+
+      <div class="prose">
+        <p>Los mapas interiores que construimos con nuestros primeros cuidadores determinan quién es seguro y quién nos abandonará; por eso no pueden modificarse simplemente mediante argumentos racionales. En su investigación clínica en el Hospital de Cambridge junto con Judith Herman y Chris Perry, van der Kolk entrevistó a 55 pacientes ambulatorios diagnosticados con <strong>Trastorno Límite de la Personalidad (TLP)</strong>, una categoría psiquiátrica que solía explicarse sin preguntar por la infancia. Los datos confirmaron las tesis de Bowlby: el <strong>81 %</strong> de los pacientes relató graves historias de maltrato y abandono infantil, y en la gran mayoría esos traumas comenzaron <strong>antes de los 7 años</strong>.</p>
+        <p>Además, van der Kolk señala una consecuencia neurobiológica crucial: si una persona carece por completo de un recuerdo profundo de haberse sentido segura y amada en la infancia, los receptores cerebrales que responden a la bondad humana pueden no haberse desarrollado adecuadamente. Paralelamente, el médico Vincent Felitti descubrió en el célebre <strong>Estudio ACE (Experiencias Infantiles Adversas)</strong> con miles de pacientes de Kaiser Permanente que incluso la obesidad mórbida funcionaba en muchos sobrevivientes como una armadura somática protectora tras abusos sexuales o agresiones físicas («el sobrepeso se ignora, y esto es lo que yo necesito»). El estrés crónico temprano eleva de forma drástica la vulnerabilidad a enfermedades físicas graves décadas después.</p>
+      </div>
+
+      <!-- ANCLA VISUAL 3: GRÁFICOS EMPÍRICOS -->
+      <div class="split-panel split-panel-wide-chart">
+        <div class="chart-card">
+          <div>
+            <h3 class="module-title" style="font-size: 1.15rem;">Estudio ACE: riesgo en adultos con puntuación ≥ 6 frente a 0</h3>
+            <span class="module-sub">Multiplicador de probabilidad y exceso de mortalidad (Cap. 9)</span>
+          </div>
+          <div class="chart-svg-box">
+            <svg viewBox="0 0 460 220" width="100%" height="220" role="img" aria-label="Gráfico comparativo del impacto de puntuaciones ACE iguales o mayores a 6">
+              <!-- Gridlines -->
+              <line x1="155" y1="25" x2="155" y2="185" stroke="var(--outline)" stroke-width="1.2"/>
+              <line x1="220" y1="25" x2="220" y2="185" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3"/>
+              <line x1="285" y1="25" x2="285" y2="185" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3"/>
+              <line x1="350" y1="25" x2="350" y2="185" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3"/>
+              <line x1="415" y1="25" x2="415" y2="185" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3"/>
+
+              <!-- Eje X ticks -->
+              <text x="155" y="204" class="region-sub-mono" text-anchor="middle">1× (Ref. ACE=0)</text>
+              <text x="220" y="204" class="region-sub-mono" text-anchor="middle">2×</text>
+              <text x="285" y="204" class="region-sub-mono" text-anchor="middle">3×</text>
+              <text x="350" y="204" class="region-sub-mono" text-anchor="middle">4×</text>
+
+              <!-- Barra 1: Enfisema 4x -->
+              <text x="146" y="60" class="region-label-mono" text-anchor="end">Enfisema pulmonar</text>
+              <rect x="155" y="42" width="195" height="24" fill="var(--data-4)"/>
+              <text x="358" y="59" class="region-label-mono" style="fill: var(--error);">4× probabilidad</text>
+
+              <!-- Barra 2: Cáncer 2x -->
+              <text x="146" y="112" class="region-label-mono" text-anchor="end">Cáncer</text>
+              <rect x="155" y="94" width="65" height="24" fill="var(--data-2)"/>
+              <text x="228" y="111" class="region-label-mono" style="fill: var(--tertiary);">2× probabilidad</text>
+
+              <!-- Barra 3: Top 10 mortalidad (+15% o más) -->
+              <text x="146" y="160" class="region-label-mono" text-anchor="end">10 causas principales</text>
+              <text x="146" y="173" class="region-sub-mono" text-anchor="end">de muerte (EE. UU.)</text>
+              <rect x="155" y="146" width="38" height="24" fill="var(--data-1)"/>
+              <text x="201" y="163" class="region-label-mono" style="fill: var(--secondary);">+15 % o más riesgo</text>
+            </svg>
+          </div>
+          <p class="chart-source">Fuente: Vincent Felitti, Estudio ACE (Kaiser Permanente), citado en <em>El cuerpo lleva la cuenta</em>, Cap. 9. Incluye EPOC, cardiopatía isquémica y enfermedad hepática.</p>
+        </div>
+
+        <div class="chart-card">
+          <div>
+            <h3 class="module-title" style="font-size: 1.15rem;">Perfil de ~2,000 menores traumatizados (Spinazzola)</h3>
+            <span class="module-sub">Red nacional de trauma infantil (Cap. 10)</span>
+          </div>
+          <div class="chart-svg-box">
+            <svg viewBox="0 0 380 220" width="100%" height="220" role="img" aria-label="Gráfico de frecuencias de exposición traumática en aproximadamente 2000 niños y adolescentes">
+              <line x1="20" y1="180" x2="360" y2="180" stroke="var(--outline)" stroke-width="1.2"/>
+              <line x1="20" y1="105" x2="360" y2="105" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3"/>
+              <line x1="20" y1="30" x2="360" y2="30" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3"/>
+              <text x="358" y="25" class="region-sub-mono" text-anchor="end">100 %</text>
+              <text x="358" y="100" class="region-sub-mono" text-anchor="end">50 %</text>
+
+              <!-- Columna 1: >50% Abuso emocional / cuidador deteriorado -->
+              <rect x="44" y="96" width="64" height="84" fill="var(--data-1)"/>
+              <text x="76" y="88" class="region-label-mono" text-anchor="middle" style="fill: var(--secondary);">&gt; 50 %</text>
+              <text x="76" y="198" class="region-sub-mono" text-anchor="middle">Abuso emocional /</text>
+              <text x="76" y="210" class="region-sub-mono" text-anchor="middle">cuidador dañado</text>
+
+              <!-- Columna 2: ~50% Pérdida cuidador / violencia doméstica -->
+              <rect x="158" y="105" width="64" height="75" fill="var(--data-2)"/>
+              <text x="190" y="97" class="region-label-mono" text-anchor="middle" style="fill: var(--tertiary);">~50 %</text>
+              <text x="190" y="198" class="region-sub-mono" text-anchor="middle">Pérdida cuidador o</text>
+              <text x="190" y="210" class="region-sub-mono" text-anchor="middle">violencia doméstica</text>
+
+              <!-- Columna 3: 25% Abuso físico o sexual -->
+              <rect x="272" y="142" width="64" height="38" fill="var(--data-4)"/>
+              <text x="304" y="134" class="region-label-mono" text-anchor="middle" style="fill: var(--error);">25 %</text>
+              <text x="304" y="198" class="region-sub-mono" text-anchor="middle">Abuso físico</text>
+              <text x="304" y="210" class="region-sub-mono" text-anchor="middle">o sexual</text>
+            </svg>
+          </div>
+          <p class="chart-source">Fuente: Joseph Spinazzola (Trauma Clinic), análisis de historiales de ~2,000 niños y adolescentes (Cap. 10).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: CAPÍTULO 10 -->
+    <section id="sec-4" class="narrative-section reveal-scene">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Sección 04</span>
+        <span class="dossier-meta">Capítulo 10 · Trauma del desarrollo: la epidemia oculta</span>
+      </div>
+
+      <h2 class="section-title">El maltrato como un cincel sobre la biología: epigenética, estudios longitudinales y el vacío del DSM</h2>
+      <p class="section-deck">Por qué el trauma infantil crónico no equivale al TEPT adulto y cómo esculpe desde la expresión genética hasta las funciones ejecutivas.</p>
+
+      <div class="prose">
+        <p>El trauma infantil es radicalmente distinto al estrés traumático en adultos cuyo cerebro ya maduró. Las experiencias tempranas esculpen la biología en desarrollo con la fuerza de un cincel:</p>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Investigación clave</th>
+              <th>Población / Modelo</th>
+              <th>Hallazgo neurobiológico y evolutivo central</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Michael Meaney</strong><br><span style="color: var(--on-surface-variant); font-size: 0.85rem;">Univ. McGill (Epigenética)</span></td>
+              <td>Crías de rata (primeras 12 horas de vida)</td>
+              <td>Los cuidados y lametones maternos en las primeras <span class="td-num">12 h</span> modifican la configuración de más de <span class="td-num">1,000 genes</span> del estrés, generan conexiones más gruesas en el hipocampo y menor respuesta hormonal al estrés de por vida.</td>
+            </tr>
+            <tr>
+              <td><strong>Estudios en primates</strong><br><span style="color: var(--on-surface-variant); font-size: 0.85rem;">Crianza materna vs. pares</span></td>
+              <td>Monos con vulnerabilidad genética vs. crianza sin madre</td>
+              <td>Monos criados solo con sus pares (sin madre) muestran cortisol disparado y peor metabolismo de serotonina que monos con predisposición genética agresiva criados por madres colaborativas. La experiencia pesa tanto como la herencia.</td>
+            </tr>
+            <tr>
+              <td><strong>Alan Sroufe</strong><br><span style="color: var(--on-surface-variant); font-size: 0.85rem;">Estudio longitudinal</span></td>
+              <td>Niños con crianza errática vs. constante</td>
+              <td>La crianza imprevisible impide sintonizar los sistemas cerebrales excitador e inhibidor. Al final de la adolescencia, el <span class="td-num">50 %</span> presentaba trastornos mentales diagnosticables.</td>
+            </tr>
+            <tr>
+              <td><strong>Frank Putnam y Penelope Trickett</strong><br><span style="color: var(--on-surface-variant); font-size: 0.85rem;">NIMH (desde 1986)</span></td>
+              <td>Seguimiento longitudinal en niñas con abuso sexual</td>
+              <td>Pubertad más temprana, déficits cognitivos, depresión, disociación y autolesiones. A los <span class="td-num">3 años</span>, al narrar lo peor del año, su cortisol <strong>se reducía</strong> en lugar de subir: el cuerpo se insensibilizó ante el trauma crónico.</td>
+            </tr>
+            <tr>
+              <td><strong>Mezzacappa</strong><br><span style="color: var(--on-surface-variant); font-size: 0.85rem;">Seminarios clínicos</span></td>
+              <td>Niños con TDAH apoyados vs. niños abusados</td>
+              <td>Con padres consistentes, niños con TDAH maduran su función ejecutiva hasta normalizarse hacia los <span class="td-num">20–21 años</span>. En entornos abusivos, a los <span class="td-num">14 años</span> siguen tan impulsivos como niños de 4 años.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- MÓDULO INTERACTIVO 3: DSM VS DTD -->
+      <div class="interactive-module" id="dtd-explorer">
+        <div class="module-header">
+          <h3 class="module-title">Lente clínica: etiquetas fragmentadas vs. Trastorno de Trauma del Desarrollo (DTD)</h3>
+          <span class="module-sub">Compara cómo se interpreta el sufrimiento infantil (Cap. 10)</span>
+        </div>
+
+        <span class="control-label">Elige una presentación clínica infantil documentada por van der Kolk</span>
+        <div class="control-group" role="group" aria-label="Perfiles clínicos infantiles">
+          <button type="button" class="btn-tab" id="dtd-btn-a" aria-pressed="true" onclick="setDtdCase('a')">
+            <span class="btn-code">Caso A</span> Hiperalerta e impulsividad escolar
+          </button>
+          <button type="button" class="btn-tab" id="dtd-btn-b" aria-pressed="false" onclick="setDtdCase('b')">
+            <span class="btn-code">Caso B</span> Insensibilización y disociación
+          </button>
+          <button type="button" class="btn-tab" id="dtd-btn-c" aria-pressed="false" onclick="setDtdCase('c')">
+            <span class="btn-code">Caso C</span> Somatización y colapso afectivo
+          </button>
+        </div>
+
+        <div class="lens-grid" aria-live="polite">
+          <div class="lens-box is-dsm">
+            <span class="status-badge status-watch">Enfoque convencional (DSM)</span>
+            <h4 class="readout-title" id="dsm-case-title">Múltiples etiquetas sin origen común</h4>
+            <p id="dsm-case-desc" style="margin: 0 0 var(--space-sm) 0; font-size: 0.94rem;"></p>
+            <span class="control-label" style="margin-top: var(--space-sm);">Diagnósticos comórbidos habituales (3 a 8)</span>
+            <ul class="tag-list" id="dsm-tags"></ul>
+            <p id="dsm-risk" style="margin: var(--space-sm) 0 0 0; font-size: 0.88rem; color: var(--on-surface-variant);"></p>
+          </div>
+
+          <div class="lens-box is-dtd">
+            <span class="status-badge status-info">Propuesta DTD (van der Kolk et al., 2009)</span>
+            <h4 class="readout-title" id="dtd-case-title">Un núcleo único: trauma + apego alterado</h4>
+            <p id="dtd-case-desc" style="margin: 0 0 var(--space-sm) 0; font-size: 0.94rem;"></p>
+            <span class="control-label" style="margin-top: var(--space-sm);">Ejes centrales afectados</span>
+            <ul class="tag-list" id="dtd-tags"></ul>
+            <p id="dtd-approach" style="margin: var(--space-sm) 0 0 0; font-size: 0.88rem; color: var(--secondary); font-weight: 500;"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h3>Cronología del debate sobre el diagnóstico</h3>
+        <p>Pese a que los datos de la Red Nacional de Estrés Traumático Infantil mostraban un perfil coherente —desregulación generalizada, problemas de atención y apego roto—, la Asociación Americana de Psiquiatría rechazó incluir el diagnóstico unificado en el DSM-V, manteniendo una fragmentación que dificulta tratar la raíz del problema.</p>
+      </div>
+
+      <div class="timeline-grid" aria-label="Hitos históricos del Trastorno de Trauma del Desarrollo">
+        <div class="timeline-item">
+          <span class="timeline-year">1986</span>
+          <p>Putnam y Trickett inician en el NIMH el primer estudio longitudinal sobre abuso sexual infantil y biología del desarrollo femenino.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">1990</span>
+          <p>Vincent Felitti presenta los primeros hallazgos del vínculo entre abuso infantil, obesidad protectora y salud adulta (origen del Estudio ACE).</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">Febrero 2009</span>
+          <p>Van der Kolk y colegas presentan a la APA la propuesta de Trastorno de Trauma del Desarrollo respaldada por datos de ~350 menores.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">Mayo 2011</span>
+          <p>La APA deniega el nuevo diagnóstico alegando falta de evidencia causal, publicando luego el DSM-V pese a las críticas sobre su baja fiabilidad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: SÍNTESIS Y AUTOEVALUACIÓN -->
+    <section id="sec-5" class="narrative-section reveal-scene">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Sección 05</span>
+        <span class="dossier-meta">Implicaciones clínicas y autoevaluación de primer año</span>
+      </div>
+
+      <h2 class="section-title">Neuroplasticidad y reparación: qué significa esto para tu formación en psicología</h2>
+      <p class="section-deck">Comprender la mente del niño exige mirar más allá del síntoma verbal y atender al cuerpo, el ritmo y la seguridad relacional.</p>
+
+      <div class="prose">
+        <p>La gran lección de <em>El cuerpo lleva la cuenta</em> para quienes inician psicología es que el pensamiento racional por sí solo no apaga una alarma en la amígdala ni reorganiza un tronco cerebral en hiperalerta. Para sanar, el cuerpo del niño (y del adulto que fue niño traumatizado) debe aprender en tiempo presente que el peligro ya pasó. Esto requiere activar las estructuras de la línea media cerebral (interocepción y autoconciencia) mediante experiencias seguras, juego, movimiento, sintonía corporal y escuelas que funcionen como «islas de seguridad» en lugar de suprimir el recreo, el coro o el teatro.</p>
+      </div>
+
+      <!-- MÓDULO INTERACTIVO 4: AUTOEVALUACIÓN -->
+      <div class="quiz-card" id="quiz-module">
+        <div class="module-header">
+          <h3 class="module-title">Autoevaluación rápida: verifica tu comprensión</h3>
+          <span class="module-sub">5 preguntas basadas en los capítulos 4, 7, 8, 9 y 10</span>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="quiz-summary-bar">
+          <span class="quiz-score-readout" id="quiz-score">Respondidas: 0 / 5 · Aciertos: 0</span>
+          <button type="button" class="btn-secondary" onclick="resetQuiz()">Reiniciar autoevaluación</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <p><strong>Fuentes del dossier:</strong> Elaborado a partir de <em>El cuerpo lleva la cuenta: cerebro, mente y cuerpo en la superación del trauma</em> de Bessel van der Kolk (Capítulo 4 «Correr para salvar la vida: anatomía de la supervivencia», y Parte 3 «La mente de los niños», especialmente Capítulos 7, 8, 9 y 10) y transcripciones de sus seminarios clínicos.</p>
+      <p>Investigaciones citadas en los capítulos de referencia: John Bowlby (Teoría del Apego), Mary Ainsworth y Mary Main (La Extraña Situación), Karlen Lyons-Ruth, Donald Winnicott, Ed Tronick, Stephen Porges (Teoría Polivagal), Vincent Felitti (Estudio ACE), Michael Meaney (Epigenética), Alan Sroufe, Frank Putnam y Penelope Trickett, Joseph Spinazzola y Martin Teicher.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    const BRAIN_STATES = {
+      safe: {
+        badge: `Estado A · Sintonía y neuroplasticidad`,
+        badgeClass: `status-safe`,
+        boxClass: `is-safe`,
+        amygdala: `Calibrada`,
+        thalamus: `Integrando relatos`,
+        pfc: `Activa (regulación)`,
+        stem: `Homeostasis estable`,
+        regions: {
+          cortex: {
+            title: `Neocórtex y Corteza Prefrontal en sintonía`,
+            desc: `Cuando el niño se siente seguro y visto, los lóbulos frontales maduran para planificar, usar palabras antes de actuar, inhibir impulsos y proyectar el tiempo («este malestar pasará»).`,
+            clinical: `Clave de estudio: La corteza prefrontal ocupa parte de ese ~30 % más joven del cerebro y depende del sostén de los cuidadores para calibrar sus frenos ejecutivos.`
+          },
+          limbic: {
+            title: `Sistema Límbico especializado en exploración y juego`,
+            desc: `El tálamo reúne todas las sensaciones en una memoria autobiográfica coherente y el hipocampo ubica los hechos en el pasado. La amígdala solo alerta ante peligros reales.`,
+            clinical: `Clave de estudio: El sistema límbico se organiza principalmente en los primeros 6 años y se moldea «en función de su uso».`
+          },
+          reptilian: {
+            title: `Tronco Cerebral regulando la vitalidad`,
+            desc: `El cerebro reptiliano y el hipotálamo sostienen ciclos estables de sueño, apetito, respiración tranquila y respuesta inmunológica equilibrada.`,
+            clinical: `Clave de estudio: Es el primer nivel en conectarse desde el útero; en calma, permite que la energía se dirija al aprendizaje y la curiosidad.`
+          }
+        }
+      },
+      alarm: {
+        badge: `Estado B · Movilización simpática (lucha o huida)`,
+        badgeClass: `status-watch`,
+        boxClass: `is-watch`,
+        amygdala: `Hiperactiva (alarma)`,
+        thalamus: `Prioridad rápida`,
+        pfc: `Inhibida parcialmente`,
+        stem: `Adrenalina / Cortisol`,
+        regions: {
+          cortex: {
+            title: `Corteza Prefrontal desplazada por la urgencia`,
+            desc: `Si la petición social de ayuda (Complejo Vagal Ventral) falla, la razón pierde el timón: no hay tiempo para reflexionar o negociar porque el cerebro prioriza la defensa física inmediata.`,
+            clinical: `Clave de estudio: Por eso exigirle «razona y cálmate» a un niño en pleno pánico es ineficaz mientras su alarma siga encendida.`
+          },
+          limbic: {
+            title: `Amígdala secuestra la respuesta emocional`,
+            desc: `La amígdala interpreta sonidos, miradas o sensaciones como peligro inminente y dispara cortisol y adrenalina antes de que la corteza consciente termine de analizar la escena.`,
+            clinical: `Clave de estudio: En condiciones agudas normales, una vez que pasa el peligro el cuerpo vuelve pronto a la calma; el problema surge cuando la recuperación se bloquea.`
+          },
+          reptilian: {
+            title: `Tronco Cerebral movilizando corazón y pulmones`,
+            desc: `El ritmo cardíaco y la presión arterial suben, la respiración se acelera y la voz se vuelve aguda para preparar los músculos para correr o defenderse.`,
+            clinical: `Clave de estudio: Si un niño crece en alerta constante, estas descargas repetidas generan dolores de cabeza, trastornos del sueño y agotamiento físico.`
+          }
+        }
+      },
+      chronic: {
+        badge: `Estado C · Trauma crónico y flashback`,
+        badgeClass: `status-alert`,
+        boxClass: `is-alert`,
+        amygdala: `Hipersensible`,
+        thalamus: `En blanco (fragmentado)`,
+        pfc: `Desconectada / Sin tiempo`,
+        stem: `Alerta o insensibilidad`,
+        regions: {
+          cortex: {
+            title: `Bloqueo prefrontal y silencio del hemisferio izquierdo`,
+            desc: `Los escáneres de van der Kolk muestran que al revivir un trauma se apaga el área del lenguaje (hemisferio izquierdo) y la noción del tiempo: el horror parece eterno e imposible de narrar.`,
+            clinical: `Clave de estudio: Un niño traumatizado no logra filtrar información irrelevante en clase y reacciona ante un gesto neutro como si fuera un ataque.`
+          },
+          limbic: {
+            title: `Avería del Tálamo: recuerdos como fragmentos sueltos`,
+            desc: `El tálamo («el cocinero») deja de funcionar en ambos hemisferios durante el flashback. El trauma no se guarda como un relato pasado, sino como olores, imágenes y pánico visceral en presente.`,
+            clinical: `Clave de estudio: Esta fragmentación explica por qué el trauma infantil se expresa más en actos de rabia, retraimiento o disociación que en relatos verbales.`
+          },
+          reptilian: {
+            title: `Desregulación crónica o colapso fisiológico`,
+            desc: `Tras amenazas ineludibles, el cuerpo permanece atrapado en alerta perpetua o desconecta sus sensaciones viscerales (alexitimia y disociación) para no sentir terror.`,
+            clinical: `Clave de estudio: En las entrevistas clínicas de van der Kolk, casi ningún paciente traumatizado crónico presenta patrones regulares de sueño, apetito o respiración.`
+          }
+        }
+      }
+    };
+
+    const ATTACHMENT_DATA = {
+      secure: {
+        badge: `Estrategia organizada · Base segura`,
+        badgeClass: `status-safe`,
+        title: `Apego seguro: exploración, protesta y consuelo efectivo`,
+        behavior: `El niño se angustia cuando su madre sale de la sala, pero al regresar la busca con alegría, se calma rápidamente en sus brazos y vuelve a explorar y jugar.`,
+        physiology: `Asocia sensaciones intensas con alivio y confort gracias a miles de ciclos rápidos de «ruptura y reparación» (como mostró Ed Tronick). El sistema nervioso aprende a autorregularse.`,
+        map: `«Soy digno de cuidado, mis acciones importan y los demás responderán cuando necesite ayuda». Se forma un sólido centro interno de control y agencia.`,
+        longterm: `Desarrolla empatía, intuición para detectar personas falsas o peligrosas, capacidad para distinguir juego de realidad y relaciones armónicas con sus pares.`
+      },
+      avoidant: {
+        badge: `Estrategia organizada · «Lidiar sin sentir»`,
+        badgeClass: `status-watch`,
+        title: `Apego de evitación: calma aparente sobre hiperactivación oculta`,
+        behavior: `No llora cuando el cuidador se marcha y lo ignora o evita cuando regresa, actuando como si nada le importara ni necesitara contacto.`,
+        physiology: `Aunque en la superficie parece imperturbable, las mediciones muestran un ritmo cardíaco crónicamente elevado: el niño está en estado permanente de hiperactivación fisiológica.`,
+        map: `«Mostrar necesidades provoca rechazo o incomodidad; debo valerme sin sentir». Muchos padres en este patrón evitan abrazar o jugar cara a cara.`,
+        longterm: `Tiende a convertirse en un adulto desconectado de sus propios sentimientos y de los ajenos. En la escuela, los niños evitativos tienen mayor probabilidad de acosar a sus pares.`
+      },
+      anxious: {
+        badge: `Estrategia organizada · Hiperactivación relacional`,
+        badgeClass: `status-watch`,
+        title: `Apego ansioso (ambivalente): exigencia y dificultad para calmarse`,
+        behavior: `Se muestra crónicamente insatisfecho, aferrado o exigente con el cuidador. El contacto tras el reencuentro no logra tranquilizarlo ni devolverlo al juego.`,
+        physiology: `Crianza imprevisible o errática mantiene el sistema de alarma encendido. La búsqueda constante de reafirmación consume la energía destinada a explorar.`,
+        map: `«Nunca sé si estarán disponibles para mí; debo amplificar mi malestar para mantener la conexión».`,
+        longterm: `Mayor vulnerabilidad a crecer crónicamente nervioso, poco atrevido y frustrado ante retos cotidianos. En el entorno escolar suelen convertirse en blanco de acoso.`
+      },
+      disorganized: {
+        badge: `Colapso estratégico · «Miedo sin solución»`,
+        badgeClass: `status-alert`,
+        title: `Apego desorganizado: cuando el refugio es la fuente del terror`,
+        behavior: `Incapaz de acercarse o huir, se mece en cuatro patas, queda congelado con los brazos en alto, parece entrar en trance o cae al suelo al ver entrar a su cuidador.`,
+        physiology: `Dilema biológico insoluble: el sistema de apego exige acercarse para sobrevivir mientras el sistema de defensa ordena escapar. Predispone a respuestas de parálisis y disociación.`,
+        map: `«No sé quién es seguro ni a quién pertenezco; no puedo confiar en nadie o confío ciegamente en extraños».`,
+        longterm: `Karlen Lyons-Ruth halló que la desafección materna en los primeros 2 años predice síntomas disociativos en la adultez joven («saber y no saber», sensación de irrealidad o vacío).`
+      }
+    };
+
+    const DTD_CASES = {
+      a: {
+        dsmTitle: `Niño etiquetado por conducta disruptiva`,
+        dsmDesc: `En la escuela interrumpe, golpea al menor estímulo, no logra permanecer sentado y desafía las normas. Al no preguntar por violencia o abandono en casa, cada síntoma recibe un código distinto.`,
+        dsmTags: [`TDAH`, `Trastorno negativista desafiante`, `Trastorno explosivo`, `Trastorno bipolar infantil`],
+        dsmRisk: `Consecuencia: Se medica la conducta o se aplican castigos punitivos sin advertir que sus lóbulos frontales (inhibición) están desconectados por miedo.`,
+        dtdTitle: `Hiperactivación y fallo del freno prefrontal`,
+        dtdDesc: `Bajo la lente del Trastorno de Trauma del Desarrollo, la impulsividad se entiende como un cerebro emocional programado para anticipar peligro tras violencia doméstica o cuidadores imprevisibles.`,
+        dtdTags: [`Desregulación biológica`, `Atención secuestrada por amenaza`, `Falta de seguridad vincular`],
+        dtdApproach: `Prioridad terapéutica: Restaurar la seguridad física, entrenar la autorregulación corporal y ayudar al niño a salir del modo lucha o huida antes de exigirle control cognitivo.`
+      },
+      b: {
+        dsmTitle: `Adolescente «distraída» y sin motivación`,
+        dsmDesc: `Se queda mirando al vacío en clase, olvida instrucciones simples, presenta retraso auditivo para seguir tareas y parece indiferente cuando ocurren conflictos graves.`,
+        dsmTags: [`Depresión mayor`, `Déficit atencional inatento`, `Fobia escolar`, `Trastorno de aprendizaje`],
+        dsmRisk: `Consecuencia: Como mostró el estudio de Putnam y Trickett, la insensibilización biológica (cortisol reducido) oculta su sufrimiento a maestros y médicos.`,
+        dtdTitle: `Disociación adaptativa e integración sensorial alterada`,
+        dtdDesc: `El maltrato crónico desincroniza la integración auditiva-verbal y apaga las áreas de autoconciencia (ínsula y corteza prefrontal medial) para no sentir dolor insoportable.`,
+        dtdTags: [`Disociación («saber y no saber»)`, `Integración sensorial dañada`, `Alexitimia`],
+        dtdApproach: `Prioridad terapéutica: Reactivar gradualmente la interocepción segura (movimiento, ritmo, respiración, teatro o terapia sensoriomotriz) para que habite su cuerpo sin pánico.`
+      },
+      c: {
+        dsmTitle: `Acumulación de síntomas físicos y autolesión`,
+        dsmDesc: `Acude por cefaleas, dolor abdominal crónico, alteraciones severas del sueño, conductas alimentarias compulsivas y cortes en los brazos o impulsos suicidas ante el menor rechazo.`,
+        dsmTags: [`Trastorno límite (TLP)`, `Trastorno somatomorfo`, `Trastorno de conducta alimentaria`, `Ansiedad generalizada`],
+        dsmRisk: `Consecuencia: Se tratan los órganos o los síntomas aislados sin conectar las huellas somáticas del abandono temprano (81 % de historial traumático en TLP).`,
+        dtdTitle: `El cuerpo llevando la cuenta del abandono temprano`,
+        dtdDesc: `Sin recuerdos de consuelo temprano, los sistemas de regulación del tronco cerebral quedan alterados y el dolor emocional se descarga directamente en el cuerpo o busca aliviar el vacío.`,
+        dtdTags: [`Homeostasis alterada`, `Vergüenza tóxica e identidad`, `Terror al abandono`],
+        dtdApproach: `Prioridad terapéutica: Construir un vínculo terapéutico paciente y sintonizado, reconstruir los mapas internos de valía y dar nombre al dolor silenciado.`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. Según el Capítulo 4 de van der Kolk, ¿en qué orden se desarrolla el cerebro infantil y qué ocurre durante un flashback traumático?`,
+        options: [
+          `Se desarrolla de arriba hacia abajo; durante el flashback se activa sobre todo la corteza prefrontal lógica.`,
+          `Se desarrolla de abajo hacia arriba (reptiliano → límbico → neocórtex); durante el flashback el tálamo y el área del lenguaje se apagan mientras domina el hemisferio derecho.`,
+          `Todas las áreas maduran al mismo ritmo desde el nacimiento; el flashback borra por completo la actividad del sistema límbico.`
+        ],
+        correct: 1,
+        explanation: `Exacto. El cerebro madura de abajo hacia arriba. Las neuroimágenes de van der Kolk mostraron que en el flashback el tálamo deja de integrar la experiencia, el hemisferio izquierdo (lenguaje) se desconecta y el hemisferio derecho revive sensaciones aisladas en tiempo presente.`
+      },
+      {
+        q: `2. ¿Qué descubrió John Bowlby que lo enfrentó con la comunidad psicoanalítica británica a finales de los años cuarenta?`,
+        options: [
+          `Que el sufrimiento infantil respondía a experiencias reales de separación, abandono y maltrato, y no a meras fantasías infantiles.`,
+          `Que los bebés no crean vínculos específicos antes de aprender a hablar hacia los tres años.`,
+          `Que los niños hospitalizados se recuperan mejor cuando se prohíben las visitas nocturnas de sus padres.`
+        ],
+        correct: 0,
+        explanation: `Correcto. Bowlby observó niños evacuados en la guerra y hospitalizados y demostró que el apego es un instinto biológico de supervivencia; su insistencia en que el trauma y la separación reales causan psicopatología lo volvió persona non grata en el psicoanálisis clásico de su época.`
+      },
+      {
+        q: `3. En «La Extraña Situación» de Mary Ainsworth, ¿qué rasgo fisiológico oculto caracteriza a los niños con apego de evitación?`,
+        options: [
+          `Presentan una calma fisiológica total porque han superado biológicamente la necesidad de afecto.`,
+          `Aunque parecen indiferentes al irse o volver su madre, su ritmo cardíaco está crónicamente elevado («lidiar sin sentir»).`,
+          `Se quedan paralizados en trance o caen al suelo al intentar saludar a su cuidador.`
+        ],
+        correct: 1,
+        explanation: `Muy bien. Los niños evitativos aprenden a «lidiar sin sentir» para no provocar rechazo, pero su ritmo cardíaco revela un estado permanente de hiperactivación. La parálisis o el trance corresponden al apego desorganizado («miedo sin solución»).`
+      },
+      {
+        q: `4. ¿Qué hallazgo biológico clave reveló el estudio longitudinal de Frank Putnam y Penelope Trickett en niñas que sufrieron abuso sexual?`,
+        options: [
+          `Al cabo de tres años, cuando relataban el evento más estresante del año, su cortisol disminuía en lugar de subir, mostrando insensibilización biológica.`,
+          `Su nivel de cortisol se duplicaba indefinidamente en cada entrevista hasta la edad adulta sin adaptarse jamás.`,
+          `El abuso sexual temprano aceleraba la maduración del lóbulo prefrontal y prevenía la disociación.`
+        ],
+        correct: 0,
+        explanation: `Correcto. Tras tres años, el cuerpo se ajusta al trauma crónico desconectándose e insensibilizándose: mientras las niñas del grupo control mostraban un alza de cortisol al hablar de algo angustiante, en las niñas abusadas el cortisol se reducía, ocultando su malestar.`
+      },
+      {
+        q: `5. ¿Por qué Bessel van der Kolk y sus colegas propusieron en 2009 el diagnóstico de Trastorno de Trauma del Desarrollo (DTD)?`,
+        options: [
+          `Para reemplazar por completo el diagnóstico de TEPT en veteranos de guerra adultos.`,
+          `Porque sin un diagnóstico que reconozca el origen en el trauma interpersonal y el apego, los niños reciben de 3 a 8 etiquetas comórbidas que ocultan la causa real.`,
+          `Porque el estudio ACE demostró que el trauma infantil no produce consecuencias médicas en la adultez.`
+        ],
+        correct: 1,
+        explanation: `Exacto. En el estudio de ~2,000 menores de la Trauma Clinic, los niños recibían entre 3 y 8 diagnósticos separados (como TDAH o trastorno negativista) que fragmentaban el tratamiento en lugar de abordar la desregulación, la atención y el apego dañado.`
+      }
+    ];
+
+    let currentBrainState = `safe`;
+    let currentBrainRegion = `cortex`;
+    let quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+
+    function setBrainState(stateKey) {
+      if (!BRAIN_STATES[stateKey]) return;
+      currentBrainState = stateKey;
+
+      const stateKeys = [`safe`, `alarm`, `chronic`];
+      stateKeys.forEach((k) => {
+        const btn = document.getElementById(`state-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(k === stateKey));
+      });
+
+      updateBrainExplorer();
+    }
+
+    function setBrainRegion(regionKey) {
+      if (!BRAIN_STATES[currentBrainState].regions[regionKey]) return;
+      currentBrainRegion = regionKey;
+
+      const regionKeys = [`cortex`, `limbic`, `reptilian`];
+      regionKeys.forEach((k) => {
+        const btn = document.getElementById(`reg-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(k === regionKey));
+      });
+
+      updateBrainExplorer();
+    }
+
+    function updateBrainExplorer() {
+      const state = BRAIN_STATES[currentBrainState];
+      const reg = state.regions[currentBrainRegion];
+
+      const badgeEl = document.getElementById(`brain-status-badge`);
+      const boxEl = document.getElementById(`brain-readout-box`);
+      const titleEl = document.getElementById(`brain-readout-title`);
+      const descEl = document.getElementById(`brain-readout-desc`);
+      const clinEl = document.getElementById(`brain-readout-clinical`);
+
+      if (badgeEl) {
+        badgeEl.textContent = state.badge;
+        badgeEl.className = `status-badge ${state.badgeClass}`;
+      }
+      if (boxEl) {
+        boxEl.className = `readout-box ${state.boxClass}`;
+      }
+      if (titleEl) titleEl.textContent = reg.title;
+      if (descEl) descEl.textContent = reg.desc;
+      if (clinEl) clinEl.textContent = reg.clinical;
+
+      const mAmyg = document.getElementById(`metric-amygdala`);
+      const mThal = document.getElementById(`metric-thalamus`);
+      const mPfc = document.getElementById(`metric-pfc`);
+      const mStem = document.getElementById(`metric-stem`);
+
+      if (mAmyg) mAmyg.textContent = state.amygdala;
+      if (mThal) mThal.textContent = state.thalamus;
+      if (mPfc) mPfc.textContent = state.pfc;
+      if (mStem) mStem.textContent = state.stem;
+
+      // Update SVG visual cues
+      const pathCortex = document.getElementById(`path-cortex`);
+      const pathPfc = document.getElementById(`path-pfc`);
+      const pathLimbic = document.getElementById(`path-limbic`);
+      const nodeThalamus = document.getElementById(`node-thalamus`);
+      const nodeAmygdala = document.getElementById(`node-amygdala`);
+      const pathReptilian = document.getElementById(`path-reptilian`);
+
+      const gCortex = document.getElementById(`svg-region-cortex`);
+      const gLimbic = document.getElementById(`svg-region-limbic`);
+      const gReptilian = document.getElementById(`svg-region-reptilian`);
+
+      if (gCortex && gLimbic && gReptilian) {
+        gCortex.style.opacity = currentBrainRegion === `cortex` ? `1` : `0.62`;
+        gLimbic.style.opacity = currentBrainRegion === `limbic` ? `1` : `0.62`;
+        gReptilian.style.opacity = currentBrainRegion === `reptilian` ? `1` : `0.62`;
+      }
+
+      if (pathCortex && pathPfc && nodeThalamus && nodeAmygdala && pathReptilian && pathLimbic) {
+        if (currentBrainState === `safe`) {
+          pathCortex.setAttribute(`fill`, `var(--tint-slate)`);
+          pathPfc.setAttribute(`fill`, `var(--data-1)`);
+          pathPfc.setAttribute(`fill-opacity`, `0.22`);
+          nodeThalamus.setAttribute(`fill`, `var(--surface-container-low)`);
+          nodeAmygdala.setAttribute(`fill`, `var(--data-3)`);
+          nodeAmygdala.setAttribute(`r`, `13`);
+          pathLimbic.setAttribute(`fill`, `var(--tint-gold)`);
+          pathReptilian.setAttribute(`fill`, `var(--surface-container-high)`);
+        } else if (currentBrainState === `alarm`) {
+          pathCortex.setAttribute(`fill`, `var(--surface-container)`);
+          pathPfc.setAttribute(`fill`, `var(--data-context)`);
+          pathPfc.setAttribute(`fill-opacity`, `0.25`);
+          nodeThalamus.setAttribute(`fill`, `var(--tint-gold)`);
+          nodeAmygdala.setAttribute(`fill`, `var(--data-2)`);
+          nodeAmygdala.setAttribute(`r`, `17`);
+          pathLimbic.setAttribute(`fill`, `var(--tint-gold)`);
+          pathReptilian.setAttribute(`fill`, `var(--tint-gold)`);
+        } else {
+          pathCortex.setAttribute(`fill`, `var(--surface-container)`);
+          pathPfc.setAttribute(`fill`, `var(--data-context)`);
+          pathPfc.setAttribute(`fill-opacity`, `0.15`);
+          nodeThalamus.setAttribute(`fill`, `var(--background)`);
+          nodeAmygdala.setAttribute(`fill`, `var(--error)`);
+          nodeAmygdala.setAttribute(`r`, `19`);
+          pathLimbic.setAttribute(`fill`, `var(--tint-brick)`);
+          pathReptilian.setAttribute(`fill`, `var(--tint-brick)`);
+        }
+      }
+    }
+
+    function setAttachment(type) {
+      const data = ATTACHMENT_DATA[type];
+      if (!data) return;
+
+      [`secure`, `avoidant`, `anxious`, `disorganized`].forEach((k) => {
+        const btn = document.getElementById(`att-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(k === type));
+      });
+
+      const badge = document.getElementById(`att-badge`);
+      const title = document.getElementById(`att-title`);
+      const beh = document.getElementById(`att-behavior`);
+      const phy = document.getElementById(`att-physiology`);
+      const map = document.getElementById(`att-map`);
+      const lon = document.getElementById(`att-longterm`);
+
+      if (badge) {
+        badge.textContent = data.badge;
+        badge.className = `status-badge ${data.badgeClass}`;
+      }
+      if (title) title.textContent = data.title;
+      if (beh) beh.textContent = data.behavior;
+      if (phy) phy.textContent = data.physiology;
+      if (map) map.textContent = data.map;
+      if (lon) lon.textContent = data.longterm;
+    }
+
+    function setDtdCase(caseKey) {
+      const c = DTD_CASES[caseKey];
+      if (!c) return;
+
+      [`a`, `b`, `c`].forEach((k) => {
+        const btn = document.getElementById(`dtd-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(k === caseKey));
+      });
+
+      const dsmTitle = document.getElementById(`dsm-case-title`);
+      const dsmDesc = document.getElementById(`dsm-case-desc`);
+      const dsmTags = document.getElementById(`dsm-tags`);
+      const dsmRisk = document.getElementById(`dsm-risk`);
+
+      const dtdTitle = document.getElementById(`dtd-case-title`);
+      const dtdDesc = document.getElementById(`dtd-case-desc`);
+      const dtdTags = document.getElementById(`dtd-tags`);
+      const dtdApp = document.getElementById(`dtd-approach`);
+
+      if (dsmTitle) dsmTitle.textContent = c.dsmTitle;
+      if (dsmDesc) dsmDesc.textContent = c.dsmDesc;
+      if (dsmRisk) dsmRisk.textContent = c.dsmRisk;
+      if (dsmTags) {
+        dsmTags.innerHTML = c.dsmTags.map((t) => `<li class="tag-item">${t}</li>`).join(``);
+      }
+
+      if (dtdTitle) dtdTitle.textContent = c.dtdTitle;
+      if (dtdDesc) dtdDesc.textContent = c.dtdDesc;
+      if (dtdApp) dtdApp.textContent = c.dtdApproach;
+      if (dtdTags) {
+        dtdTags.innerHTML = c.dtdTags.map((t) => `<li class="tag-item is-dtd">${t}</li>`).join(``);
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const answered = chosen !== null;
+        const isRight = chosen === item.correct;
+
+        const optsHtml = item.options.map((optText, oIdx) => {
+          let cls = `quiz-opt`;
+          if (answered) {
+            if (oIdx === item.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" ${answered ? `disabled` : ``} onclick="answerQuiz(${qIdx}, ${oIdx})">${optText}</button>`;
+        }).join(``);
+
+        const fbText = answered
+          ? (isRight ? `Respuesta correcta. ${item.explanation}` : `Revisa este punto: ${item.explanation}`)
+          : ``;
+
+        return `
+          <div class="quiz-q">
+            <p class="quiz-q-title">${item.q}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-feedback ${answered ? `is-visible` : ``}" aria-live="polite">${fbText}</div>
+          </div>
+        `;
+      }).join(``);
+
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      const scoreEl = document.getElementById(`quiz-score`);
+      if (!scoreEl) return;
+      const answeredCount = quizAnswers.filter((a) => a !== null).length;
+      const correctCount = quizAnswers.reduce((acc, a, i) => acc + (a === QUIZ_QUESTIONS[i].correct ? 1 : 0), 0);
+      scoreEl.textContent = `Respondidas: ${answeredCount} / ${QUIZ_QUESTIONS.length} · Aciertos: ${correctCount}`;
+    }
+
+    function resetQuiz() {
+      quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+      renderQuiz();
+    }
+
+    // Scroll reveal once per section
+    function initRevealObserver() {
+      const scenes = document.querySelectorAll(`.reveal-scene`);
+      if (!(`IntersectionObserver` in window)) {
+        scenes.forEach((s) => s.classList.add(`is-visible`));
+        return;
+      }
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add(`is-visible`);
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.08 });
+
+      scenes.forEach((el) => io.observe(el));
+    }
+
+    // Initialize all modules cleanly on load
+    document.addEventListener(`DOMContentLoaded`, function () {
+      updateBrainExplorer();
+      setAttachment(`secure`);
+      setDtdCase(`a`);
+      renderQuiz();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>
