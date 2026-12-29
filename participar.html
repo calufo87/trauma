@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encuesta anónima sobre experiencias de la infancia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --papel: #faf9f5;
+      --tinta: #17181a;
+      --tinta-suave: #56585c;
+      --linea: #dedad0;
+      --amarillo: #f2b705;
+      --azul: #1f4e5f;
+      --serif: 'Source Serif 4', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--papel); color: var(--tinta); font-family: var(--sans); font-size: clamp(1rem, 0.96rem + 0.2vw, 1.09rem); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .pagina { max-width: 760px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+    a { color: var(--azul); }
+    .volver { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+    h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+    h1 { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.2rem); line-height: 1.1; margin-top: 1rem; }
+    h2 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem); line-height: 1.2; }
+    .intro { color: var(--tinta-suave); margin: 1rem 0 2rem; }
+    .info { border-top: 1.5px solid var(--tinta); padding: 1.5rem 0; }
+    .info li { margin: 0.5rem 0; }
+    .ayuda { background: #f1efe8; border-radius: 0.25rem; padding: 1.25rem 1.5rem; margin: 1rem 0 2rem; }
+    .ayuda h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .ayuda p { margin: 0.5rem 0; }
+    .acepto { display: flex; gap: 0.85rem; align-items: flex-start; border: 2px solid var(--azul); border-radius: 0.25rem; padding: 1rem 1.25rem; font-weight: 600; cursor: pointer; }
+    input { accent-color: var(--azul); }
+    p.acepto { cursor: default; }
+    .acepto input { width: 24px; height: 24px; flex: none; margin: 0.1rem 0 0; }
+    form { margin-top: 2.5rem; }
+    fieldset { border: 0; border-top: 1px solid var(--linea); margin: 0; padding: 1.25rem 0; min-width: 0; }
+    legend { float: left; width: 100%; padding: 0; font-weight: 600; margin-bottom: 0.6rem; }
+    .opciones { clear: both; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .opciones label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.4rem 1rem; border: 1px solid #a9a598; border-radius: 0.25rem; cursor: pointer; background: #fff; }
+    .opciones label:has(:checked) { border-color: var(--azul); background: #eaf1f3; }
+    .opciones input { width: 18px; height: 18px; margin: 0; }
+    .botones { display: flex; flex-wrap: wrap; gap: 0.75rem; border-top: 1.5px solid var(--tinta); padding-top: 1.5rem; }
+    button { font: inherit; font-weight: 700; min-height: 48px; padding: 0.5rem 1.5rem; border-radius: 0.25rem; cursor: pointer; border: 1px solid var(--tinta); background: transparent; color: var(--tinta); }
+    button[type=submit] { background: var(--amarillo); border-color: var(--amarillo); }
+    button:disabled { opacity: 0.6; cursor: default; }
+    #estado { min-height: 1.6em; margin: 1rem 0 0; font-weight: 600; }
+    #estado.error { color: #b42318; }
+    .trampa { position: absolute; left: -9999px; }
+    :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <div class="pagina">
+    <a class="volver" href="index.html">Volver al inicio</a>
+
+    <main>
+      <h1>Encuesta anónima sobre experiencias de la infancia</h1>
+      <p class="intro">Son 11 preguntas basadas en el cuestionario ACE, sobre lo que viviste antes de los 18 años.</p>
+
+      <section id="informacion">
+        <div class="info">
+          <h2>Antes de empezar</h2>
+          <ul>
+            <li><strong>Es totalmente voluntaria.</strong> Puedes saltarte preguntas o cerrar la página en cualquier momento.</li>
+            <li><strong>Es anónima.</strong> No se pide nombre, correo ni ubicación. Solo se guardan tus respuestas y la fecha, sin la hora.</li>
+            <li><strong>Nada se guarda hasta que presiones Enviar.</strong> Como las respuestas no llevan tu nombre, después de enviarlas no es posible ubicarlas para borrarlas.</li>
+            <li><strong>Hay preguntas difíciles.</strong> Tratan sobre abuso, violencia, negligencia, consumo de sustancias e intentos de suicidio en la familia.</li>
+            <li><strong>No es un diagnóstico</strong> ni sustituye la atención de un profesional.</li>
+          </ul>
+          <p>Las respuestas se guardan en una hoja de cálculo de Google a la que solo accede la persona responsable, con fines de estudio. GitHub y Google, que alojan esta página y la hoja, manejan datos técnicos de conexión como cualquier sitio web, pero esos datos no se guardan junto a tus respuestas.</p>
+          <p id="responsable" hidden></p>
+        </div>
+
+        <div class="ayuda">
+          <h2>Si necesitas apoyo</h2>
+          <p>Si algo de esto te movió, no tienes que llevarlo a solas. En Costa Rica:</p>
+        <ul>
+          <li><strong><a href="tel:911">911</a></strong>: emergencias, a cualquier hora.</li>
+          <li><strong><a href="tel:+50622723774">2272-3774</a></strong>: línea Aquí Estoy, del Colegio de Profesionales en Psicología. Gratuita, de lunes a viernes de 2:00 p. m. a 10:00 p. m.</li>
+        </ul>
+        <p>Si estás en otro país, busca una línea en <a href="https://findahelpline.com/es-419" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+        </div>
+
+        <p class="acepto" id="cerrada" hidden>La encuesta todavía no está abierta. Por ahora puedes leer la información; el formulario aparecerá aquí cuando empiece.</p>
+        <label class="acepto" id="casilla"><input type="checkbox" id="acepto"> <span>Soy mayor de 18 años, leí esta información y acepto participar de forma voluntaria.</span></label>
+      </section>
+
+      <form id="encuesta" hidden novalidate autocomplete="off">
+        <h2 style="margin-bottom: 1rem">Antes de cumplir 18 años…</h2>
+        <fieldset>
+          <legend>1. ¿Sentiste que no tenías suficiente comida, que tenías que usar ropa sucia o que no había nadie que te protegiera o cuidara?</legend>
+          <div class="opciones"><label><input type="radio" name="p1" value="Sí"> Sí</label><label><input type="radio" name="p1" value="No"> No</label><label><input type="radio" name="p1" value="Prefiero no responder"> Prefiero no responder</label></div>
+        </fieldset>
+        <fieldset>
+          <legend>2. ¿Perdiste a uno de tus padres por divorcio, abandono, fallecimiento u otra razón?</legend>
+          <div class="opciones"><label><input type="radio" name="p2" value="Sí"> Sí</label><label><input type="radio" name="p2" value="No"> No</label><label><input type="radio" name="p2" value="Prefiero no responder"> Prefiero no responder</label></div>
+        </fieldset>
+        <fieldset>
+          <legend>3. ¿Viviste con alguien que estuviera deprimido, tuviera una enfermedad mental o hubiera intentado suicidarse?</legend>
+          <div class="opciones"><label><input type="radio" name="p3" value="Sí"> Sí</label><label><input type="radio" name="p3" value="No"> No</label><label><input type="radio" name="p3" value="Prefiero no responder"> Prefiero no responder</label></div>
+        </fieldset>
+        <fieldset>
+          <legend>4. ¿Viviste con alguien que tuviera problemas con la bebida o el consumo de drogas, incluidos medicamentos recetados?</legend>
+          <div class="opciones"><label><input type="radio" name="p4" value="Sí"> Sí</label><label><input type="radio" name="p4" value="No"> No</label><label><input type="radio" name="p4" value="Prefiero no responder"> Prefiero no responder</label></div>
+        </fieldset>
+        <fieldset>
+          <legend>5. ¿Tus padres o adultos en tu hogar alguna vez se golpearon, dieron puñetazos, agredieron o amenazaron con hacerse daño entre sí?</legend>
+          <div class="opciones"><label><input type="radio" name="p5" value="Sí"> Sí</label><label><input type="radio" name="p5" value="No"> No</label><label><input type="radio" name="p5" value="Prefiero no responder"> Prefiero no responder</label></div>
+        </fieldset>
+        <fieldset>
+          <legend>6. ¿Viviste con alguien que fue a la cárcel o prisión?</legend>
+          <div class="opciones"><label><input type="radio" name="p6" value="Sí"> Sí</label><label><input type="radio" name="p6" value="No"> No</label><label><input type="radio" name="p6" value="Prefiero no responder"> Prefiero no responder</label></div>
+        </fieldset>
+        <fieldset>
+          <legend>7. ¿Algún padre o adulto en tu hogar alguna vez te insultó, maldijo o humilló?</legend>
+          <div class="opciones"><label><input type="radio" name="p7" value="Sí"> Sí</label><label><input type="radio" name="p7" value="No"> No</label><label><input type="radio" name="p7" value="Prefiero no responder"> Prefiero no responder</label></div>
+        </fieldset>
+        <fieldset>
+          <legend>8. ¿Algún padre o adulto en tu hogar alguna vez te golpeó, pateó o lastimó físicamente de alguna manera?</legend>
+          <div class="opciones"><label><input type="radio" name="p8" value="Sí"> Sí</label><label><input type="radio" name="p8" value="No"> No</label><label><input type="radio" name="p8" value="Prefiero no responder"> Prefiero no responder</label></div>
+        </fieldset>
+        <fieldset>
+          <legend>9. ¿Sentiste que nadie en tu familia te quería o pensaba que eras especial?</legend>
+          <div class="opciones"><label><input type="radio" name="p9" value="Sí"> Sí</label><label><input type="radio" name="p9" value="No"> No</label><label><input type="radio" name="p9" value="Prefiero no responder"> Prefiero no responder</label></div>
+        </fieldset>
+        <fieldset>
+          <legend>10. ¿Experimentaste contacto sexual no deseado (como tocamientos o relaciones sexuales orales, anales o vaginales)?</legend>
+          <div class="opciones"><label><input type="radio" name="p10" value="Sí"> Sí</label><label><input type="radio" name="p10" value="No"> No</label><label><input type="radio" name="p10" value="Prefiero no responder"> Prefiero no responder</label></div>
+        </fieldset>
+        <fieldset>
+          <legend>11. ¿Crees que estas experiencias han afectado tu salud?</legend>
+          <div class="opciones"><label><input type="radio" name="impacto" value="No mucho"> No mucho</label><label><input type="radio" name="impacto" value="Algo"> Algo</label><label><input type="radio" name="impacto" value="Mucho"> Mucho</label><label><input type="radio" name="impacto" value="Prefiero no responder"> Prefiero no responder</label></div>
+        </fieldset>
+        <label class="trampa" aria-hidden="true">Deja este campo vacío <input type="text" name="sitio" tabindex="-1"></label>
+        <div class="botones">
+          <button type="submit" id="enviar">Enviar</button>
+          <button type="button" id="limpiar">Limpiar</button>
+        </div>
+        <p id="estado" role="status"></p>
+      </form>
+
+      <section id="gracias" hidden>
+        <h2 tabindex="-1">Gracias por participar</h2>
+        <p>Tus respuestas se guardaron de forma anónima.</p>
+        <div class="ayuda">
+          <h2>Si necesitas apoyo</h2>
+          <p>Si algo de esto te movió, no tienes que llevarlo a solas. En Costa Rica:</p>
+        <ul>
+          <li><strong><a href="tel:911">911</a></strong>: emergencias, a cualquier hora.</li>
+          <li><strong><a href="tel:+50622723774">2272-3774</a></strong>: línea Aquí Estoy, del Colegio de Profesionales en Psicología. Gratuita, de lunes a viernes de 2:00 p. m. a 10:00 p. m.</li>
+        </ul>
+        <p>Si estás en otro país, busca una línea en <a href="https://findahelpline.com/es-419" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ====== COMPLETA ESTOS TRES DATOS PARA ABRIR LA ENCUESTA ======
+    const URL_HOJA = "";      // La dirección que termina en /exec
+    const RESPONSABLE = "";   // Nombre de la persona responsable
+    const CONTACTO = "";      // Correo para preguntas
+    // ==============================================================
+
+    const $ = id => document.getElementById(id);
+    const form = $("encuesta");
+    const abierta = URL_HOJA && RESPONSABLE && CONTACTO;
+
+    if (RESPONSABLE && CONTACTO) {
+      $("responsable").textContent = `Responsable: ${RESPONSABLE}. Preguntas: ${CONTACTO}`;
+      $("responsable").hidden = false;
+    }
+
+    $("cerrada").hidden = !!abierta;
+    $("casilla").hidden = !abierta;
+
+    function estado(texto, error) {
+      $("estado").textContent = texto;
+      $("estado").className = error ? "error" : "";
+    }
+    function mostrarFormulario() { form.hidden = !$("acepto").checked; }
+    $("acepto").addEventListener("change", mostrarFormulario);
+    $("acepto").checked = false;
+    form.reset();
+    addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
+
+    $("limpiar").addEventListener("click", () => {
+      form.reset();
+      estado("Se borraron las respuestas del formulario.");
+    });
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!$("acepto").checked) return;
+      const datos = Object.fromEntries(new FormData(form));
+      if (!Object.keys(datos).some(k => k !== "sitio")) return estado("Responde al menos una pregunta antes de enviar.", true);
+      if (!abierta) return estado("La encuesta todavía no está abierta. No se envió nada.", true);
+      datos.mayor18 = true;
+      $("enviar").disabled = $("limpiar").disabled = true;
+      estado("Enviando…");
+      try {
+        // text/plain evita una verificación previa que Apps Script no contesta.
+        const r = await fetch(URL_HOJA, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(datos) });
+        if (!(await r.json()).ok) throw new Error();
+        form.reset();
+        form.hidden = $("informacion").hidden = true;
+        $("gracias").hidden = false;
+        $("gracias").querySelector("h2").focus();
+        scrollTo(0, 0);
+      } catch (err) {
+        estado("No se pudo confirmar el envío. Revisa tu conexión e inténtalo de nuevo.", true);
+      }
+      $("enviar").disabled = $("limpiar").disabled = false;
+    });
+  </script>
+</body>
+</html>
