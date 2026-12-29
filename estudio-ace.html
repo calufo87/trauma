@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>El Estudio ACE: Experiencias Adversas en la Infancia, Trauma y Salud Adulta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared semantic & focus tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Derived surface tints (referencing tokens only) */
+      --ok-tint: color-mix(in srgb, var(--tertiary) 13%, var(--background));
+      --alert-tint: color-mix(in srgb, var(--error) 10%, var(--background));
+      --watch-tint: color-mix(in srgb, var(--warning) 12%, var(--background));
+      --band-fill: color-mix(in srgb, var(--tertiary) 12%, transparent);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Banded background sections for visual rhythm */
+    .band-wash {
+      background-color: var(--surface-container-low);
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      padding: var(--space-2xl) var(--space-lg);
+      margin-left: calc(-1 * var(--space-lg));
+      margin-right: calc(-1 * var(--space-lg));
+    }
+
+    .band-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 34ch;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-md) 0 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      margin: 0;
+    }
+
+    /* Navigation strip */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-md) 0;
+      margin-top: var(--space-lg);
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+
+    .section-nav a {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 3px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .section-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--outline-variant);
+    }
+
+    .section-nav a.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Reassurance & status chips (Treatment 4) */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--ok-tint);
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+
+    .chip[data-status="info"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .chip[data-status="alert"] {
+      background-color: var(--alert-tint);
+      color: var(--error);
+    }
+
+    .chip[data-status="watch"] {
+      background-color: var(--watch-tint);
+      color: var(--on-surface);
+    }
+
+    /* Status cards (Treatment 1) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="watch"] { border-left-color: var(--data-3); }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .kpi-caption {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .kpi-caption.status-alert { color: var(--error); font-weight: 700; }
+    .kpi-caption.status-ok { color: var(--secondary); font-weight: 700; }
+
+    /* Callouts */
+    .callout {
+      background-color: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      max-width: 68ch;
+      margin-top: var(--space-lg);
+    }
+
+    .callout strong {
+      color: var(--on-surface);
+    }
+
+    /* Buttons and segmented controls */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .btn-secondary[data-armed="true"] {
+      background-color: var(--alert-tint);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0 var(--space-md) 0;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--card-border);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .tab-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Figure & Panels */
+    .panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1875rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Split Asymmetric Layouts */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .split-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    /* SVG Chart styling */
+    .svg-frame {
+      width: 100%;
+      min-height: 290px;
+      display: block;
+    }
+
+    .svg-gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+    }
+
+    .svg-axis-line {
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+
+    .svg-ref-line {
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+    }
+
+    .svg-range-band {
+      fill: var(--tertiary);
+      fill-opacity: 0.12;
+      stroke: none;
+    }
+
+    .svg-tick {
+      font-family: var(--font-label);
+      font-size: 12px;
+      fill: var(--on-surface-variant);
+    }
+
+    .svg-bar-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 13px;
+      fill: var(--on-surface);
+    }
+
+    /* Dose-response step selector */
+    .score-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+
+    .score-step-btn {
+      min-height: 44px;
+      min-width: 56px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .score-step-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .score-step-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    thead th {
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Aggression Scenarios Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .scenario-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .scenario-card[data-domain="abuse"] { border-top-color: var(--error); }
+    .scenario-card[data-domain="household"] { border-top-color: var(--primary); }
+    .scenario-card[data-domain="violence"] { border-top-color: var(--data-3); }
+
+    .scenario-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+
+    .scenario-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .scenario-pct {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.375rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    .scenario-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .scenario-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: baseline;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+
+    .scenario-bar-track {
+      grid-column: 1 / -1;
+      height: 6px;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .scenario-bar-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .scenario-card[data-domain="abuse"] .scenario-bar-fill { background-color: var(--error); }
+    .scenario-card[data-domain="violence"] .scenario-bar-fill { background-color: var(--data-3); }
+
+    /* Co-occurrence Explorer */
+    .cooccur-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .cooccur-row {
+      display: grid;
+      grid-template-columns: minmax(0, 175px) minmax(0, 1fr) 54px;
+      gap: var(--space-sm);
+      align-items: center;
+      font-size: 0.92rem;
+    }
+
+    .cooccur-track {
+      height: 12px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .cooccur-fill {
+      height: 100%;
+      background: var(--data-1);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* ACE Pyramid Interactive Diagram */
+    .pyramid-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .pyramid-tier {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .pyramid-tier:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .pyramid-tier[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .tier-6 { width: 42%; }
+    .tier-5 { width: 54%; }
+    .tier-4 { width: 66%; }
+    .tier-3 { width: 78%; }
+    .tier-2 { width: 90%; }
+    .tier-1 { width: 100%; }
+
+    .pyramid-arrow {
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* 4F Survival Strategies Grid */
+    .fourf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .fourf-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    /* Questionnaire Container Query Layout */
+    .quiz-wrapper {
+      container-type: inline-size;
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    @container (max-width: 780px) {
+      .quiz-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .q-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .q-item:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .q-item.checked {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .q-checkbox {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .q-text {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .q-meta {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .q-item.checked .q-meta {
+      color: var(--on-primary-container);
+    }
+
+    /* Impact perception radio group */
+    .impact-box {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    .impact-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: var(--background);
+      color: var(--on-surface);
+    }
+
+    .radio-pill.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .radio-pill input {
+      accent-color: var(--primary);
+    }
+
+    /* Quiz Result Sidebar */
+    .result-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .result-panel[data-status="ok"] { border-left-color: var(--tertiary); }
+    .result-panel[data-status="watch"] { border-left-color: var(--data-3); }
+    .result-panel[data-status="alert"] { border-left-color: var(--error); }
+
+    .score-display {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+    }
+
+    .score-big {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 3rem;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .score-denom {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .domain-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .domain-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .domain-track {
+      grid-column: 1 / -1;
+      height: 8px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .domain-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-xs);
+    }
+
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: none;
+    }
+
+    .inline-status.visible {
+      display: inline-block;
+    }
+
+    /* Prevention 3-column grid */
+    .prevention-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Footer sources */
+    .sources-footer {
+      border-top: var(--card-border);
+      padding-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    .sources-list {
+      padding-left: var(--space-lg);
+      margin: var(--space-sm) 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .band-wash {
+        padding: var(--space-xl) var(--space-md);
+        margin-left: calc(-1 * var(--space-md));
+        margin-right: calc(-1 * var(--space-md));
+      }
+      .split-grid,
+      .split-grid-reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cooccur-row {
+        grid-template-columns: minmax(0, 125px) minmax(0, 1fr) 48px;
+      }
+      .tier-6, .tier-5, .tier-4, .tier-3, .tier-2, .tier-1 {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="page-grid">
+
+      <!-- HERO HEADER -->
+      <header id="inicio">
+        <p class="kicker">Salud pública e investigación empírica · Estudio CDC–Kaiser Permanente (1995–1998)</p>
+        <h1 class="title">El Estudio ACE: Cómo las experiencias de la infancia moldean la salud adulta</h1>
+        <p class="lede">
+          A mediados de los años noventa, más de 17,000 adultos en California respondieron una encuesta confidencial sobre abuso, negligencia y disfunción familiar antes de los 18 años. Los hallazgos transformaron la medicina preventiva: las Experiencias Adversas en la Infancia (ACEs) están fuertemente ligadas a 9 de las 10 principales causas de muerte, pero detectarlas a tiempo cambia el pronóstico.
+        </p>
+
+        <div class="chip-row">
+          <span class="chip" data-status="ok">Las ACEs no son un destino</span>
+          <span class="chip" data-status="info">El estrés tóxico es tratable</span>
+          <span class="chip" data-status="info">10 categorías en 3 dominios</span>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="status-card" data-status="info">
+            <p class="kpi-label">Muestra completa del estudio</p>
+            <p class="kpi-value">17,000+</p>
+            <p class="kpi-caption">Adultos evaluados en dos olas en Kaiser Permanente, San Diego (1995–1997).</p>
+          </article>
+          <article class="status-card" data-status="info">
+            <p class="kpi-label">Prevalencia poblacional</p>
+            <p class="kpi-value">~2 de cada 3</p>
+            <p class="kpi-caption">Reportaron al menos 1 ACE; más de 1 de cada 5 reportó 3 o más categorías.</p>
+          </article>
+          <article class="status-card" data-status="alert">
+            <p class="kpi-label">Brecha en esperanza de vida</p>
+            <p class="kpi-value">−19 años</p>
+            <p class="kpi-caption status-alert">En personas con 6 o más ACEs frente a quienes no tuvieron ninguna.</p>
+          </article>
+          <article class="status-card" data-status="watch">
+            <p class="kpi-label">Carga económica anual (EE. UU.)</p>
+            <p class="kpi-value">$14.1 bill.</p>
+            <p class="kpi-caption">Billones de dólares (USD) anuales en gasto médico directo y años de vida saludable perdidos.</p>
+          </article>
+        </div>
+
+        <nav class="section-nav" aria-label="Navegación de secciones">
+          <a href="#resultados" class="active">Resultados y dosis-respuesta</a>
+          <a href="#escenarios">Escenarios de agresión</a>
+          <a href="#datos-reveladores">Otros datos reveladores</a>
+          <a href="#trauma-secuelas">Trauma y secuelas adultas</a>
+          <a href="#cuestionario">Cuestionario ACE</a>
+          <a href="#resiliencia">Resiliencia y prevención</a>
+        </nav>
+      </header>
+
+      <!-- SECTION 1: RESULTS & DOSE-RESPONSE -->
+      <section id="resultados" class="reveal">
+        <p class="kicker">Resultados del estudio · Relación dosis-respuesta</p>
+        <h2 class="section-heading">A mayor número de ACEs acumuladas, mayor riesgo de conducta crítica y enfermedad crónica</h2>
+        <p class="prose">
+          En el artículo fundacional de 1998 (Vincent J. Felitti, Robert F. Anda y colegas), se invitó a 13,494 adultos con examen médico estandarizado y respondieron 9,508 (70.5%). Tras depurar respuestas completas, <strong>8,056 personas</strong> integraron el análisis inicial de 7 categorías (ampliadas luego a 10 al sumar negligencia física y emocional). El hallazgo central no fue un umbral aislado, sino una <strong>relación dosis-respuesta graduada</strong> (<em>p</em> &lt; 0.001): cada categoría adicional eleva de forma escalonada la probabilidad de conductas de riesgo y enfermedades en la adultez.
+        </p>
+
+        <div class="callout">
+          <strong>Comparación 4 o más ACEs vs. 0 ACEs (Felitti et al., 1998):</strong> quienes acumularon cuatro o más categorías mostraron un riesgo de <strong>4 a 12 veces mayor</strong> de alcoholismo, abuso de drogas, depresión e intento de suicidio; de <strong>2 a 4 veces mayor</strong> de tabaquismo, mala salud autoevaluada, 50 o más parejas sexuales e infecciones de transmisión sexual; y de <strong>1.4 a 1.6 veces mayor</strong> de inactividad física y obesidad severa.
+        </div>
+
+        <div class="tab-group" role="group" aria-label="Filtrar resultados del estudio por ámbito">
+          <button type="button" class="tab-btn" id="tab-risks" aria-pressed="true" onclick="setOutcomeDomain('risks')">Conductas de riesgo (Tabla 5)</button>
+          <button type="button" class="tab-btn" id="tab-diseases" aria-pressed="false" onclick="setOutcomeDomain('diseases')">Enfermedades crónicas (Tablas 7 y 8)</button>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="chart-title" id="dose-chart-title">Razón de probabilidades ajustada (ORa) según puntaje ACE</h3>
+                <p class="chart-sub" id="dose-chart-sub">Referente = 1.0× (0 ACEs) · Ajustado por edad, sexo, grupo étnico y escolaridad</p>
+              </div>
+              <span class="chip" data-status="info" id="dose-badge">Datos exactos Tabla 5</span>
+            </div>
+
+            <div class="score-pill-row" id="dose-selector-row" role="group" aria-label="Seleccionar nivel de exposición ACE">
+              <span class="kicker" style="margin: 0;">Nivel ACE:</span>
+              <button type="button" class="score-step-btn" data-score="0" aria-pressed="false" onclick="setDoseLevel(0)">0</button>
+              <button type="button" class="score-step-btn" data-score="1" aria-pressed="false" onclick="setDoseLevel(1)">1</button>
+              <button type="button" class="score-step-btn" data-score="2" aria-pressed="false" onclick="setDoseLevel(2)">2</button>
+              <button type="button" class="score-step-btn" data-score="3" aria-pressed="false" onclick="setDoseLevel(3)">3</button>
+              <button type="button" class="score-step-btn" data-score="4" aria-pressed="true" onclick="setDoseLevel(4)">4 o más</button>
+            </div>
+
+            <svg id="dose-svg" class="svg-frame" viewBox="0 0 640 310" role="img" aria-label="Gráfica interactiva de relación dosis-respuesta de ACEs"></svg>
+          </div>
+
+          <div class="status-card" data-status="info" id="dose-detail-card">
+            <p class="kpi-label" id="dose-detail-kicker">Lectura del nivel seleccionado: 4 o más ACEs</p>
+            <h3 class="subhead" id="dose-detail-title">Multiplicación crítica de vulnerabilidad</h3>
+            <p class="prose-muted" id="dose-detail-body">
+              En el estudio de 1998, el 6.2% de los adultos analizados reportó 4 o más categorías (en encuestas posteriores con 10 categorías y cohortes jóvenes la proporción es aún mayor). A este nivel, el riesgo ajustado de inyección de drogas alcanza 10.3× y el de considerarse alcohólico llega a 7.4× frente a personas sin ACEs.
+            </p>
+            <div class="kpi-grid" style="margin-top: var(--space-md);" id="dose-mini-kpis"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="dose-table-wrap">
+          <table aria-label="Prevalencia y riesgo ajustado según número de categorías ACE">
+            <thead>
+              <tr>
+                <th>Condición o conducta evaluada</th>
+                <th class="num">0 ACEs (Ref.)</th>
+                <th class="num">1 ACE</th>
+                <th class="num">2 ACEs</th>
+                <th class="num">3 ACEs</th>
+                <th class="num">4+ ACEs</th>
+                <th>Incremento (4+ vs 0)</th>
+              </tr>
+            </thead>
+            <tbody id="dose-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2: AGGRESSION SCENARIOS & CO-OCCURRENCE -->
+      <section id="escenarios" class="band-wash reveal">
+        <div class="band-inner">
+          <p class="kicker">Escenarios documentados · Tabla 1 y Tabla 2 (Felitti et al., 1998)</p>
+          <h2 class="section-heading">Los escenarios de agresión y violencia en el hogar rara vez ocurren de forma aislada</h2>
+          <p class="prose">
+            El estudio preguntó específicamente qué formas concretas de maltrato directo y violencia doméstica vivieron los participantes durante sus primeros 18 años de vida. En la primera ola (7 categorías, <em>n</em> = 8,056), el <strong>52.1%</strong> reportó al menos una exposición. Más revelador aún: las agresiones tienden a superponerse dentro del mismo hogar.
+          </p>
+
+          <div class="card-grid">
+            <article class="scenario-card" data-domain="abuse">
+              <div class="scenario-header">
+                <h3 class="scenario-title">Abuso psicológico / emocional</h3>
+                <span class="scenario-pct">11.1%</span>
+              </div>
+              <p class="prose-muted">Agresión verbal y clima de intimidación frecuente por parte de un padre u otro adulto del hogar:</p>
+              <ul class="scenario-list">
+                <li class="scenario-item">
+                  <span>Insultos, humillaciones o maldiciones frecuentes o muy frecuentes</span>
+                  <span class="num">10.0%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 45%;"></div></div>
+                </li>
+                <li class="scenario-item">
+                  <span>Actuar con frecuencia de forma que temiera ser lastimado físicamente</span>
+                  <span class="num">4.8%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 22%;"></div></div>
+                </li>
+              </ul>
+            </article>
+
+            <article class="scenario-card" data-domain="abuse">
+              <div class="scenario-header">
+                <h3 class="scenario-title">Abuso físico directo</h3>
+                <span class="scenario-pct">10.8%</span>
+              </div>
+              <p class="prose-muted">Violencia corporal ejercida por un padre u otro adulto en casa con frecuencia o severidad:</p>
+              <ul class="scenario-list">
+                <li class="scenario-item">
+                  <span>Golpes tan fuertes que dejaron marcas o lesiones físicas</span>
+                  <span class="num">9.6%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 44%;"></div></div>
+                </li>
+                <li class="scenario-item">
+                  <span>Empujones, agarrones, sacudidas o bofetadas frecuentes</span>
+                  <span class="num">4.9%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 22%;"></div></div>
+                </li>
+              </ul>
+            </article>
+
+            <article class="scenario-card" data-domain="abuse">
+              <div class="scenario-header">
+                <h3 class="scenario-title">Abuso sexual</h3>
+                <span class="scenario-pct">22.0%</span>
+              </div>
+              <p class="prose-muted">Conductas cometidas por un adulto o una persona al menos 5 años mayor:</p>
+              <ul class="scenario-list">
+                <li class="scenario-item">
+                  <span>Tocamientos o caricias en su cuerpo de forma sexual</span>
+                  <span class="num">19.3%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 88%;"></div></div>
+                </li>
+                <li class="scenario-item">
+                  <span>Intentar relación sexual oral, anal o vaginal</span>
+                  <span class="num">8.9%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 40%;"></div></div>
+                </li>
+                <li class="scenario-item">
+                  <span>Hacer que el menor tocara el cuerpo del agresor</span>
+                  <span class="num">8.7%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 39%;"></div></div>
+                </li>
+                <li class="scenario-item">
+                  <span>Relación sexual oral, anal o vaginal consumada</span>
+                  <span class="num">6.9%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 31%;"></div></div>
+                </li>
+              </ul>
+            </article>
+
+            <article class="scenario-card" data-domain="violence">
+              <div class="scenario-header">
+                <h3 class="scenario-title">Madre tratada con violencia</h3>
+                <span class="scenario-pct">12.5%</span>
+              </div>
+              <p class="prose-muted">Escenarios de violencia de pareja contra la madre o madrastra presenciados en la niñez:</p>
+              <ul class="scenario-list">
+                <li class="scenario-item">
+                  <span>Empujada, agarrada, abofeteada o atacada con objetos arrojados</span>
+                  <span class="num">11.9%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 54%;"></div></div>
+                </li>
+                <li class="scenario-item">
+                  <span>Golpeada repetidamente durante al menos varios minutos</span>
+                  <span class="num">6.6%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 30%;"></div></div>
+                </li>
+                <li class="scenario-item">
+                  <span>Pateada, mordida o golpeada con el puño o un objeto duro</span>
+                  <span class="num">6.3%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 29%;"></div></div>
+                </li>
+                <li class="scenario-item">
+                  <span>Amenazada o herida con un cuchillo o arma de fuego</span>
+                  <span class="num">3.0%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 14%;"></div></div>
+                </li>
+              </ul>
+            </article>
+
+            <article class="scenario-card" data-domain="household">
+              <div class="scenario-header">
+                <h3 class="scenario-title">Entorno de disfunción familiar</h3>
+                <span class="scenario-pct">Hogar</span>
+              </div>
+              <p class="prose-muted">Otros escenarios del hogar que socavan la seguridad y estabilidad infantil (Tabla 1 y Ola 2):</p>
+              <ul class="scenario-list">
+                <li class="scenario-item">
+                  <span>Abuso de sustancias en el hogar (23.5% alcohol; 4.9% drogas ilícitas)</span>
+                  <span class="num">25.6%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 100%;"></div></div>
+                </li>
+                <li class="scenario-item">
+                  <span>Enfermedad mental o depresión en el hogar (4.0% intento de suicidio)</span>
+                  <span class="num">18.8%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 73%;"></div></div>
+                </li>
+                <li class="scenario-item">
+                  <span>Miembro del hogar que fue a prisión</span>
+                  <span class="num">3.4%</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 13%;"></div></div>
+                </li>
+                <li class="scenario-item">
+                  <span>Separación o divorcio parental y negligencia física/emocional</span>
+                  <span class="num">Ola 2</span>
+                  <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width: 50%;"></div></div>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- CO-OCCURRENCE INTERACTIVE EXPLORER -->
+          <div class="panel" style="margin-top: var(--space-xl);">
+            <div class="panel-header">
+              <div>
+                <h3 class="chart-title">Efecto racimo: probabilidad de sufrir otras agresiones cuando existe una primera categoría (Tabla 2)</h3>
+                <p class="chart-sub">Selecciona una categoría inicial para ver qué porcentaje estuvo expuesto simultáneamente a cada escenario adicional (p &lt; 0.001)</p>
+              </div>
+            </div>
+
+            <div class="tab-group" id="cooccur-tabs" role="group" aria-label="Seleccionar categoría inicial de exposición">
+              <button type="button" class="tab-btn" data-cat="psych" aria-pressed="true" onclick="setCooccurCategory('psych')">Abuso psicológico (n=898)</button>
+              <button type="button" class="tab-btn" data-cat="phys" aria-pressed="false" onclick="setCooccurCategory('phys')">Abuso físico (n=874)</button>
+              <button type="button" class="tab-btn" data-cat="sex" aria-pressed="false" onclick="setCooccurCategory('sex')">Abuso sexual (n=1,770)</button>
+              <button type="button" class="tab-btn" data-cat="mother" aria-pressed="false" onclick="setCooccurCategory('mother')">Madre violentada (n=1,010)</button>
+              <button type="button" class="tab-btn" data-cat="subst" aria-pressed="false" onclick="setCooccurCategory('subst')">Abuso de sustancias (n=2,064)</button>
+              <button type="button" class="tab-btn" data-cat="mental" aria-pressed="false" onclick="setCooccurCategory('mental')">Enfermedad mental (n=1,512)</button>
+              <button type="button" class="tab-btn" data-cat="prison" aria-pressed="false" onclick="setCooccurCategory('prison')">Familiar en prisión (n=271)</button>
+            </div>
+
+            <div class="split-grid-reverse" style="margin-top: var(--space-md);">
+              <div class="status-card" data-status="alert" id="cooccur-summary-card">
+                <p class="kpi-label" id="cooccur-kicker">Exposición inicial: Abuso psicológico</p>
+                <p class="kpi-value" id="cooccur-any-one">93%</p>
+                <p class="kpi-caption status-alert" id="cooccur-any-caption">reportó al menos una categoría adicional; 74% sufrió dos o más exposiciones adicionales.</p>
+                <p class="prose-muted" style="margin-top: var(--space-md);" id="cooccur-note">
+                  En todo el estudio, entre el 65% y el 93% de las personas con una adversidad vivió al menos otra más (mediana 80%), demostrando que evaluar un solo tipo de abuso subestima la carga real de trauma.
+                </p>
+              </div>
+              <div class="cooccur-grid" id="cooccur-bars"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: OTHER REVEALING DATA & HEALTH EQUITY -->
+      <section id="datos-reveladores" class="reveal">
+        <p class="kicker">Otros datos reveladores · Equidad y práctica clínica</p>
+        <h2 class="section-heading">Preguntar sobre el pasado reduce consultas médicas y revela brechas sociales profundas</h2>
+        <p class="prose">
+          Más allá de la relación dosis-respuesta, el estudio ACE y las investigaciones clínicas derivadas sacaron a la luz hallazgos contraintuitivos sobre la atención médica, el impacto en adolescentes y las desigualdades estructurales.
+        </p>
+
+        <div class="card-grid">
+          <article class="status-card" data-status="ok">
+            <p class="kpi-label">Hallazgo clínico posterior (Felitti)</p>
+            <p class="kpi-value">−35% y −11%</p>
+            <p class="kpi-caption">Los pacientes que completaron un cuestionario de ACEs en su historia clínica registraron <strong>35% menos visitas ambulatorias</strong> y <strong>11% menos visitas a urgencias</strong>.</p>
+          </article>
+          <article class="status-card" data-status="info">
+            <p class="kpi-label">Impacto prevenible (CDC)</p>
+            <p class="kpi-value">−89% / −78%</p>
+            <p class="kpi-caption">Prevenir las ACEs podría reducir los intentos de suicidio en jóvenes hasta en <strong>89%</strong>, la depresión en adultos en <strong>78%</strong> y la cardiopatía en <strong>22%</strong>.</p>
+          </article>
+          <article class="status-card" data-status="watch">
+            <p class="kpi-label">Adolescentes actuales (CDC)</p>
+            <p class="kpi-value">3 de cada 4</p>
+            <p class="kpi-caption">Estudiantes de secundaria reportaron al menos 1 ACE y <strong>1 de cada 5</strong> reportó 4 o más. Los niños con discapacidad tienen el doble de riesgo de abuso o negligencia.</p>
+          </article>
+        </div>
+
+        <div class="panel" style="margin-top: var(--space-xl);">
+          <div class="panel-header">
+            <div>
+              <h3 class="chart-title">Prevalencia de ACEs por perfil demográfico en el estudio original (Tabla 3, n = 8,056)</h3>
+              <p class="chart-sub">Porcentaje de participantes según cantidad de categorías reportadas (0, 1, 2, 3 o 4+)</p>
+            </div>
+          </div>
+
+          <div class="tab-group" role="group" aria-label="Seleccionar variable demográfica">
+            <button type="button" class="tab-btn" data-demo="age" aria-pressed="true" onclick="setDemographicView('age')">Por edad</button>
+            <button type="button" class="tab-btn" data-demo="gender" aria-pressed="false" onclick="setDemographicView('gender')">Por sexo</button>
+            <button type="button" class="tab-btn" data-demo="race" aria-pressed="false" onclick="setDemographicView('race')">Por grupo racial/étnico</button>
+            <button type="button" class="tab-btn" data-demo="edu" aria-pressed="false" onclick="setDemographicView('edu')">Por escolaridad</button>
+          </div>
+
+          <div class="table-wrap" style="margin-top: var(--space-sm);">
+            <table aria-label="Prevalencia de categorías ACE por características demográficas">
+              <thead>
+                <tr>
+                  <th>Grupo</th>
+                  <th class="num">Muestra (n)</th>
+                  <th class="num">0 ACEs</th>
+                  <th class="num">1 ACE</th>
+                  <th class="num">2 ACEs</th>
+                  <th class="num">3 ACEs</th>
+                  <th class="num">4+ ACEs</th>
+                </tr>
+              </thead>
+              <tbody id="demo-table-body"></tbody>
+            </table>
+          </div>
+          <p class="prose-muted" style="margin-top: var(--space-md);" id="demo-insight">
+            Las personas mayores de 65 años reportaron significativamente menos categorías (60.0% con 0 ACEs y 2.4% con 4+) que los adultos de 19–34 años (35.4% con 0 ACEs y 10.9% con 4+), lo que también refleja supervivencia diferencial y menor acceso a atención preventiva en quienes acumulan más adversidades. Además, investigaciones actuales del CDC y ACEs Aware muestran mayor carga en mujeres, comunidades racializadas, hogares de bajos ingresos, personas sin seguro médico y jóvenes LGBTQ+.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 4: CHILDHOOD TRAUMA & ADULT SEQUELAE -->
+      <section id="trauma-secuelas" class="band-wash reveal">
+        <div class="band-inner">
+          <p class="kicker">Mecanismos biológicos y psicológicos · Pirámide ACE</p>
+          <h2 class="section-heading">Cómo el trauma infantil se traduce en secuelas físicas y emocionales décadas después</h2>
+          <p class="prose">
+            ¿Por qué una experiencia ocurrida a los 6 años eleva el riesgo de infarto, EPOC o depresión a los 50? El modelo conceptual del estudio —la <strong>Pirámide ACE</strong>— y la neurobiología actual explican que el puente es el <strong>estrés tóxico</strong>: la activación prolongada del eje de respuesta al estrés durante periodos críticos del desarrollo sin la protección de adultos seguros.
+          </p>
+
+          <div class="split-grid" style="margin-top: var(--space-lg);">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="chart-title">Pirámide conceptual del Estudio ACE (de la base a la cima)</h3>
+                  <p class="chart-sub">Haz clic en cualquier nivel para explorar cómo progresa el impacto a lo largo de la vida</p>
+                </div>
+              </div>
+              <div class="pyramid-wrap" role="group" aria-label="Niveles de la pirámide ACE">
+                <button type="button" class="pyramid-tier tier-6" data-tier="6" aria-pressed="false" onclick="setPyramidTier(6)">6. Muerte temprana</button>
+                <span class="pyramid-arrow" aria-hidden="true">↑</span>
+                <button type="button" class="pyramid-tier tier-5" data-tier="5" aria-pressed="false" onclick="setPyramidTier(5)">5. Enfermedad, discapacidad y problemas sociales</button>
+                <span class="pyramid-arrow" aria-hidden="true">↑</span>
+                <button type="button" class="pyramid-tier tier-4" data-tier="4" aria-pressed="false" onclick="setPyramidTier(4)">4. Adopción de conductas de riesgo</button>
+                <span class="pyramid-arrow" aria-hidden="true">↑</span>
+                <button type="button" class="pyramid-tier tier-3" data-tier="3" aria-pressed="false" onclick="setPyramidTier(3)">3. Deterioro social, emocional y cognitivo</button>
+                <span class="pyramid-arrow" aria-hidden="true">↑</span>
+                <button type="button" class="pyramid-tier tier-2" data-tier="2" aria-pressed="true" onclick="setPyramidTier(2)">2. Disrupción del neurodesarrollo y estrés tóxico</button>
+                <span class="pyramid-arrow" aria-hidden="true">↑</span>
+                <button type="button" class="pyramid-tier tier-1" data-tier="1" aria-pressed="false" onclick="setPyramidTier(1)">1. Experiencias Adversas en la Infancia (Base)</button>
+              </div>
+            </div>
+
+            <div class="status-card" data-status="info" id="pyramid-detail">
+              <p class="kpi-label" id="pyramid-kicker">Nivel 2 · Mecanismo biológico central</p>
+              <h3 class="subhead" id="pyramid-title">Estrés tóxico y sobrecarga alostática</h3>
+              <p class="prose" id="pyramid-desc" style="margin-bottom: var(--space-sm);">
+                Cuando la adversidad es intensa o crónica y faltan relaciones seguras que la amortigüen, la respuesta biológica al estrés permanece encendida. Esto eleva la carga alostática y altera la arquitectura cerebral en desarrollo y los sistemas neuro-endocrino-inmuno-metabólico y de regulación genética.
+              </p>
+              <div class="chip-row" id="pyramid-tags">
+                <span class="chip" data-status="info">Sistema nervioso</span>
+                <span class="chip" data-status="info">Sistema inmune</span>
+                <span class="chip" data-status="info">Eje endocrino</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-xl);">
+            <h3 class="subhead">Respuestas de supervivencia en la infancia y secuelas en la vida adulta</h3>
+            <p class="prose">
+              Para sobrevivir a un entorno impredecible o violento, el cerebro infantil desarrolla respuestas adaptativas conocidas como <strong>las "4F"</strong>. Cuando persisten en la adultez, dificultan la regulación emocional, el apego y la salud física; además, las conductas de riesgo (fumar, beber, consumir drogas) suelen operar como soluciones rápidas de alivio frente a ansiedad, culpa, vergüenza o ira crónica.
+            </p>
+
+            <div class="fourf-grid">
+              <article class="fourf-card">
+                <p class="kpi-label">Respuesta 1 · Lucha (Fight)</p>
+                <p class="prose-muted">Hipervigilancia, irritabilidad o reacciones defensivas intensas que protegieron al niño, pero en la adultez generan conflicto interpersonal y tensión cardiovascular sostenida.</p>
+              </article>
+              <article class="fourf-card">
+                <p class="kpi-label">Respuesta 2 · Huida (Flight)</p>
+                <p class="prose-muted">Ansiedad constante, perfeccionismo o evitación de la intimidad; vinculada a trastornos de ansiedad, agotamiento crónico e inestabilidad laboral o de pareja.</p>
+              </article>
+              <article class="fourf-card">
+                <p class="kpi-label">Respuesta 3 · Congelamiento (Freeze)</p>
+                <p class="prose-muted">Disociación, bloqueo emocional o aislamiento social frente a la amenaza inevitable; asociada a depresión, TEPT y mayor vulnerabilidad a síntomas graves (en estudios clínicos, 65.6% de personas en alto riesgo de psicosis reportó trauma infantil frente a 23.1% en controles).</p>
+              </article>
+              <article class="fourf-card">
+                <p class="kpi-label">Respuesta 4 · Complacencia (Fawn)</p>
+                <p class="prose-muted">Anteposición extrema de las necesidades ajenas para evitar agresiones; en la vida adulta dificulta poner límites y mantiene relaciones dañinas.</p>
+              </article>
+            </div>
+
+            <div class="callout" style="margin-top: var(--space-lg);">
+              <strong>Transmisión intergeneracional y epigenética:</strong> La evidencia muestra que la crianza y el ambiente (<em>nurture</em>) moldean la expresión genética (<em>nature</em>) a través de marcas epigenéticas. Padres con una respuesta al estrés hiperactiva —si carecen de factores protectores— pueden tener mayor dificultad para regular sus emociones al criar, perpetuando el ciclo entre generaciones si no reciben apoyo.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: INTERACTIVE ACE QUESTIONNAIRE -->
+      <section id="cuestionario" class="reveal">
+        <p class="kicker">Herramienta de autoevaluación · Cuestionario ACE para Adultos</p>
+        <h2 class="section-heading">Explora las 10 categorías del Cuestionario ACE</h2>
+        <p class="prose">
+          Basado en el Cuestionario de Experiencias Adversas en la Infancia para Adultos (Comité Asesor Clínico del Cirujano General de California). Marca cada categoría que hayas experimentado antes de cumplir los <strong>18 años</strong>. Tus respuestas permanecen privadas en tu dispositivo.
+        </p>
+
+        <div class="quiz-wrapper">
+          <div class="quiz-layout">
+            <div>
+              <div class="question-list" id="quiz-questions" role="group" aria-label="Las 10 preguntas del cuestionario ACE"></div>
+
+              <div class="impact-box">
+                <span class="impact-label">Pregunta complementaria del cuestionario: ¿Crees que estas experiencias han afectado tu salud?</span>
+                <div class="radio-row" id="impact-radios" role="radiogroup" aria-label="Percepción de impacto en la salud">
+                  <label class="radio-pill" id="pill-not-much">
+                    <input type="radio" name="health-impact" value="not_much" onchange="setHealthImpact('not_much')">
+                    No mucho
+                  </label>
+                  <label class="radio-pill" id="pill-some">
+                    <input type="radio" name="health-impact" value="some" onchange="setHealthImpact('some')">
+                    Algo
+                  </label>
+                  <label class="radio-pill" id="pill-a-lot">
+                    <input type="radio" name="health-impact" value="a_lot" onchange="setHealthImpact('a_lot')">
+                    Mucho
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <aside class="result-panel" id="quiz-result-panel" data-status="info" aria-live="polite">
+              <div class="score-display">
+                <div>
+                  <p class="kpi-label">Tu puntaje ACE estimado</p>
+                  <div>
+                    <span class="score-big" id="quiz-score-num">0</span>
+                    <span class="score-denom">/ 10</span>
+                  </div>
+                </div>
+                <span class="chip" id="quiz-risk-chip" data-status="info">Sin selecciones aún</span>
+              </div>
+
+              <div class="domain-bars">
+                <div class="domain-row">
+                  <span>Abuso (emocional, físico, sexual)</span>
+                  <span id="dom-abuse-val">0 / 3</span>
+                  <div class="domain-track"><div class="domain-fill" id="dom-abuse-bar" style="width: 0%;"></div></div>
+                </div>
+                <div class="domain-row">
+                  <span>Negligencia (física, emocional)</span>
+                  <span id="dom-neglect-val">0 / 2</span>
+                  <div class="domain-track"><div class="domain-fill" id="dom-neglect-bar" style="width: 0%;"></div></div>
+                </div>
+                <div class="domain-row">
+                  <span>Desafíos en el hogar</span>
+                  <span id="dom-house-val">0 / 5</span>
+                  <div class="domain-track"><div class="domain-fill" id="dom-house-bar" style="width: 0%;"></div></div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="subhead" id="quiz-guidance-title">Marca las experiencias que correspondan</h3>
+                <p class="prose-muted" id="quiz-guidance-text">
+                  Este cuestionario es un punto de partida informativo para comprender la carga de estrés temprano. Las experiencias de la infancia son solo una parte de la historia de una persona y existen muchas vías de recuperación a lo largo de la vida.
+                </p>
+              </div>
+
+              <div class="callout" style="margin-top: 0; font-size: 0.92rem;" id="quiz-study-context">
+                En el estudio original CDC–Kaiser, cerca de la mitad a dos tercios de la población adulta reportó al menos 1 ACE. Un puntaje más alto indica mayor necesidad de considerar atención médica informada en trauma y redes de apoyo protectoras, nunca una condena inevitable.
+              </div>
+
+              <div class="action-row">
+                <button type="button" class="btn-primary" onclick="exportQuizSummary()">Descargar resumen (.txt)</button>
+                <button type="button" class="btn-secondary" id="reset-quiz-btn" data-armed="false" onclick="handleResetQuiz(this)">Reiniciar respuestas</button>
+              </div>
+              <span class="inline-status" id="quiz-status-msg" role="status"></span>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: RESILIENCE & PREVENTION -->
+      <section id="resiliencia" class="band-wash reveal">
+        <div class="band-inner">
+          <p class="kicker">Prevención, resiliencia y atención informada en trauma</p>
+          <h2 class="section-heading">Las ACEs no son un destino: el estrés tóxico puede prevenirse y tratarse</h2>
+          <p class="prose">
+            Aunque las ACEs predicen riesgos de salud importantes, <strong>la resiliencia es un resultado frecuente</strong>: muchos niños y adultos expuestos a adversidad no desarrollan enfermedades crónicas cuando cuentan con factores protectores que amortiguan la respuesta biológica al estrés. Tanto el estudio de 1998 como los programas actuales de salud pública destacan tres frentes de acción:
+          </p>
+
+          <div class="prevention-grid">
+            <article class="status-card" data-status="ok">
+              <p class="kpi-label">1. Prevención primaria</p>
+              <h3 class="subhead">Evitar que ocurran las ACEs</h3>
+              <p class="prose-muted">
+                Requiere fortalecer el entorno familiar y comunitario. El estudio destaca programas de visitas domiciliarias tempranas desde el nacimiento hasta los 3 años (como <em>Healthy Steps</em> en Kaiser Permanente) y políticas que reducen la pobreza, la inseguridad alimentaria y la violencia doméstica.
+              </p>
+            </article>
+            <article class="status-card" data-status="info">
+              <p class="kpi-label">2. Prevención secundaria</p>
+              <h3 class="subhead">Detección y amortiguación temprana</h3>
+              <p class="prose-muted">
+                Identificar a niños y familias en riesgo, comprender las conductas de afrontamiento sin estigmas y construir <strong>relaciones seguras, estables y enriquecedoras</strong> que regulen el sistema de respuesta al estrés y prevengan la adopción de conductas de riesgo.
+              </p>
+            </article>
+            <article class="status-card" data-status="info">
+              <p class="kpi-label">3. Prevención terciaria y TIC</p>
+              <h3 class="subhead">Atención informada en trauma</h3>
+              <p class="prose-muted">
+                En adultos, tratar únicamente los síntomas orgánicos ignorando la historia psicológica impide abordar la causa raíz. La atención informada en trauma (TIC) y el tamizaje respetuoso ayudan a cambiar hábitos de riesgo, reducir la carga clínica y sanar entre generaciones.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCES FOOTER -->
+      <footer class="sources-footer">
+        <p class="kpi-label">Fuentes documentales utilizadas</p>
+        <ol class="sources-list">
+          <li>Felitti, V. J., Anda, R. F., Nordenberg, D., et al. (1998). <em>Relationship of Childhood Abuse and Household Dysfunction to Many of the Leading Causes of Death in Adults: The Adverse Childhood Experiences (ACE) Study.</em> American Journal of Preventive Medicine, 14(4), 245–258.</li>
+          <li>Centers for Disease Control and Prevention (CDC). <em>About Adverse Childhood Experiences</em> y <em>About the CDC–Kaiser ACE Study</em> (incluye estimaciones de costos de Peterson et al., JAMA Network Open, 2023).</li>
+          <li>Office of the California Surgeon General / ACEs Aware. <em>ACE Fundamentals</em>, <em>Adverse Childhood Experience Questionnaire for Adults</em> y <em>CQC Toolkit: Implement ACE Screening in Primary Care</em>.</li>
+          <li>Kennedy, P. (Oakland University School of Nursing). <em>Understanding Resilience in the Context of Childhood Adversity</em> y documento <em>Two-Generation Approach to ACEs</em>.</li>
+          <li>Síntesis sobre trauma infantil, carga alostática, estrategias de supervivencia (4F) y estudios clínicos asociados (Brown et al., Dube et al., Tognin &amp; Calem).</li>
+        </ol>
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA (Grounded strictly in provided sources; backtick template literals)
+    // =========================================================================
+    const DOSE_RISKS = [
+      {
+        id: `alcoholic`,
+        label: `Se considera alcohólico`,
+        prevalence: [2.9, 5.7, 10.3, 11.3, 16.1],
+        odds: [1.0, 2.0, 4.0, 4.9, 7.4]
+      },
+      {
+        id: `illicit`,
+        label: `Uso de drogas ilícitas`,
+        prevalence: [6.4, 11.4, 19.2, 21.5, 28.4],
+        odds: [1.0, 1.7, 2.9, 3.6, 4.7]
+      },
+      {
+        id: `injected`,
+        label: `Drogas inyectables`,
+        prevalence: [0.3, 0.5, 1.4, 2.3, 3.4],
+        odds: [1.0, 1.3, 3.8, 7.1, 10.3]
+      },
+      {
+        id: `partners`,
+        label: `50+ parejas sexuales`,
+        prevalence: [3.0, 5.1, 6.1, 6.3, 6.8],
+        odds: [1.0, 1.7, 2.3, 3.1, 3.2]
+      },
+      {
+        id: `std`,
+        label: `Infección transmisión sexual`,
+        prevalence: [5.6, 8.6, 10.4, 13.1, 16.7],
+        odds: [1.0, 1.4, 1.5, 1.9, 2.5]
+      }
+    ];
+
+    const DOSE_DISEASES = [
+      {
+        id: `copd`,
+        label: `Bronquitis crónica o enfisema`,
+        odds4: 3.9,
+        sig: `Dosis-respuesta significativa (p < 0.05)`
+      },
+      {
+        id: `hepatitis`,
+        label: `Hepatitis o ictericia`,
+        odds4: 2.3,
+        sig: `Dosis-respuesta significativa (p < 0.05)`
+      },
+      {
+        id: `poor_health`,
+        label: `Mala salud autoevaluada`,
+        odds4: 2.2,
+        sig: `Dosis-respuesta significativa (p < 0.05)`
+      },
+      {
+        id: `fractures`,
+        label: `Fracturas óseas`,
+        odds4: 1.6,
+        sig: `Dosis-respuesta significativa (p < 0.05)`
+      },
+      {
+        id: `diabetes`,
+        label: `Diabetes`,
+        odds4: 1.6,
+        sig: `OR 1.6 (4+ vs 0); tendencia lineal no significativa`
+      }
+    ];
+
+    const COOCCUR_DATA = {
+      psych: {
+        name: `Abuso psicológico`,
+        n: 898,
+        anyOne: 93,
+        anyTwo: 74,
+        note: `Entre quienes sufrieron abuso psicológico frecuente, más de la mitad también sufrió abuso físico (52%) y abuso de sustancias en el hogar (51%).`,
+        targets: [
+          { label: `Abuso físico`, pct: 52 },
+          { label: `Abuso de sustancias en el hogar`, pct: 51 },
+          { label: `Enfermedad mental en el hogar`, pct: 50 },
+          { label: `Abuso sexual`, pct: 47 },
+          { label: `Madre tratada con violencia`, pct: 39 },
+          { label: `Familiar en prisión`, pct: 9 }
+        ]
+      },
+      phys: {
+        name: `Abuso físico`,
+        n: 874,
+        anyOne: 86,
+        anyTwo: 64,
+        note: `Más de la mitad (54%) también reportó abuso psicológico, el 45% convivió con abuso de sustancias y el 44% sufrió abuso sexual.`,
+        targets: [
+          { label: `Abuso psicológico`, pct: 54 },
+          { label: `Abuso de sustancias en el hogar`, pct: 45 },
+          { label: `Abuso sexual`, pct: 44 },
+          { label: `Enfermedad mental en el hogar`, pct: 38 },
+          { label: `Madre tratada con violencia`, pct: 35 },
+          { label: `Familiar en prisión`, pct: 9 }
+        ]
+      },
+      sex: {
+        name: `Abuso sexual`,
+        n: 1770,
+        anyOne: 65,
+        anyTwo: 41,
+        note: `Fue el tipo de abuso directo más prevalente en la muestra (22.0%); 2 de cada 3 personas afectadas reportaron al menos otra adversidad.`,
+        targets: [
+          { label: `Abuso de sustancias en el hogar`, pct: 39 },
+          { label: `Enfermedad mental en el hogar`, pct: 31 },
+          { label: `Abuso psicológico`, pct: 24 },
+          { label: `Madre tratada con violencia`, pct: 23 },
+          { label: `Abuso físico`, pct: 22 },
+          { label: `Familiar en prisión`, pct: 6 }
+        ]
+      },
+      mother: {
+        name: `Madre tratada con violencia`,
+        n: 1010,
+        anyOne: 86,
+        anyTwo: 62,
+        note: `Cuando los niños presenciaban violencia contra su madre, en el 59% de los casos coexistía abuso de sustancias en el hogar.`,
+        targets: [
+          { label: `Abuso de sustancias en el hogar`, pct: 59 },
+          { label: `Abuso sexual`, pct: 41 },
+          { label: `Enfermedad mental en el hogar`, pct: 38 },
+          { label: `Abuso psicológico`, pct: 34 },
+          { label: `Abuso físico`, pct: 31 },
+          { label: `Familiar en prisión`, pct: 10 }
+        ]
+      },
+      subst: {
+        name: `Abuso de sustancias en el hogar`,
+        n: 2064,
+        anyOne: 69,
+        anyTwo: 40,
+        note: `Fue la categoría más frecuente del estudio (25.6% del total); se asoció con frecuencia a abuso sexual (34%) y enfermedad mental (34%).`,
+        targets: [
+          { label: `Abuso sexual`, pct: 34 },
+          { label: `Enfermedad mental en el hogar`, pct: 34 },
+          { label: `Madre tratada con violencia`, pct: 29 },
+          { label: `Abuso psicológico`, pct: 22 },
+          { label: `Abuso físico`, pct: 19 },
+          { label: `Familiar en prisión`, pct: 8 }
+        ]
+      },
+      mental: {
+        name: `Enfermedad mental en el hogar`,
+        n: 1512,
+        anyOne: 74,
+        anyTwo: 47,
+        note: `Casi la mitad (46%) de quienes crecieron con un familiar deprimido, con trastorno mental o intento de suicidio vivió también abuso de sustancias.`,
+        targets: [
+          { label: `Abuso de sustancias en el hogar`, pct: 46 },
+          { label: `Abuso sexual`, pct: 37 },
+          { label: `Abuso psicológico`, pct: 30 },
+          { label: `Madre tratada con violencia`, pct: 26 },
+          { label: `Abuso físico`, pct: 22 },
+          { label: `Familiar en prisión`, pct: 7 }
+        ]
+      },
+      prison: {
+        name: `Familiar en prisión`,
+        n: 271,
+        anyOne: 86,
+        anyTwo: 64,
+        note: `Aunque fue la categoría menos frecuente (3.4%), mostró una altísima concentración de otras adversidades: 62% abuso de sustancias y 42% enfermedad mental.`,
+        targets: [
+          { label: `Abuso de sustancias en el hogar`, pct: 62 },
+          { label: `Enfermedad mental en el hogar`, pct: 42 },
+          { label: `Abuso sexual`, pct: 40 },
+          { label: `Madre tratada con violencia`, pct: 37 },
+          { label: `Abuso psicológico`, pct: 29 },
+          { label: `Abuso físico`, pct: 29 }
+        ]
+      }
+    };
+
+    const DEMO_TABLES = {
+      age: [
+        { group: `19–34 años`, n: `807`, c0: `35.4%`, c1: `25.4%`, c2: `17.2%`, c3: `11.0%`, c4: `10.9%` },
+        { group: `35–49 años`, n: `2,063`, c0: `39.3%`, c1: `25.1%`, c2: `15.6%`, c3: `9.1%`, c4: `10.9%` },
+        { group: `50–64 años`, n: `2,577`, c0: `46.5%`, c1: `25.2%`, c2: `13.9%`, c3: `7.9%`, c4: `6.6%` },
+        { group: `65 años o más`, n: `2,610`, c0: `60.0%`, c1: `24.5%`, c2: `8.9%`, c3: `4.2%`, c4: `2.4%` }
+      ],
+      gender: [
+        { group: `Mujeres`, n: `4,197`, c0: `45.4%`, c1: `24.0%`, c2: `13.4%`, c3: `8.7%`, c4: `8.5%` },
+        { group: `Hombres`, n: `3,859`, c0: `53.7%`, c1: `25.8%`, c2: `11.6%`, c3: `5.0%`, c4: `3.9%` }
+      ],
+      race: [
+        { group: `Blanca`, n: `6,432`, c0: `49.7%`, c1: `25.3%`, c2: `12.4%`, c3: `6.7%`, c4: `6.0%` },
+        { group: `Negra`, n: `385`, c0: `38.8%`, c1: `25.7%`, c2: `16.3%`, c3: `12.3%`, c4: `7.0%` },
+        { group: `Hispana`, n: `431`, c0: `42.9%`, c1: `24.9%`, c2: `13.7%`, c3: `7.4%`, c4: `11.2%` },
+        { group: `Asiática`, n: `508`, c0: `66.0%`, c1: `19.0%`, c2: `9.9%`, c3: `3.4%`, c4: `1.7%` },
+        { group: `Otra`, n: `300`, c0: `41.0%`, c1: `23.5%`, c2: `13.9%`, c3: `9.5%`, c4: `12.1%` }
+      ],
+      edu: [
+        { group: `Sin diploma de secundaria (HS)`, n: `480`, c0: `56.5%`, c1: `21.5%`, c2: `8.4%`, c3: `6.5%`, c4: `7.2%` },
+        { group: `Graduado de secundaria`, n: `1,536`, c0: `51.6%`, c1: `24.5%`, c2: `11.3%`, c3: `7.4%`, c4: `5.2%` },
+        { group: `Estudios universitarios incompletos`, n: `2,541`, c0: `44.1%`, c1: `25.5%`, c2: `14.8%`, c3: `7.8%`, c4: `7.8%` },
+        { group: `Graduado universitario`, n: `3,499`, c0: `51.4%`, c1: `25.1%`, c2: `12.1%`, c3: `6.1%`, c4: `5.3%` },
+        { group: `Total de participantes`, n: `8,056`, c0: `49.5%`, c1: `24.9%`, c2: `12.5%`, c3: `6.9%`, c4: `6.2%` }
+      ]
+    };
+
+    const PYRAMID_TIERS = {
+      1: {
+        kicker: `Nivel 1 · La base de la pirámide`,
+        title: `Experiencias Adversas en la Infancia (0–17 años)`,
+        desc: `Incluye las 10 categorías en tres dominios: abuso (psicológico, físico, sexual), negligencia (emocional, física) y desafíos del hogar (violencia contra la madre, abuso de sustancias, enfermedad mental, separación o divorcio parental, encarcelamiento de un familiar).`,
+        tags: [`Abuso`, `Negligencia`, `Desafíos del hogar`]
+      },
+      2: {
+        kicker: `Nivel 2 · Mecanismo biológico central`,
+        title: `Disrupción del neurodesarrollo y estrés tóxico`,
+        desc: `Cuando la adversidad es intensa o crónica y faltan relaciones seguras que la amortigüen, la respuesta biológica al estrés permanece encendida. Esto eleva la carga alostática y altera la arquitectura cerebral en desarrollo y los sistemas neuro-endocrino-inmuno-metabólico y de regulación genética.`,
+        tags: [`Sistema nervioso`, `Sistema inmune`, `Eje endocrino`]
+      },
+      3: {
+        kicker: `Nivel 3 · Impacto en el desarrollo infantil`,
+        title: `Deterioro social, emocional y cognitivo`,
+        desc: `Las alteraciones cerebrales afectan la atención, el aprendizaje, la toma de decisiones y la regulación emocional. Muchos niños desarrollan respuestas de supervivencia ("4F": lucha, huida, congelamiento, complacencia) o conductas internalizantes y externalizantes.`,
+        tags: [`Regulación emocional`, `Atención y aprendizaje`, `Apego`]
+      },
+      4: {
+        kicker: `Nivel 4 · Afrontamiento inmediato`,
+        title: `Adopción de conductas de riesgo para la salud`,
+        desc: `Fumar, consumir alcohol o drogas, o conductas sexuales de riesgo suelen funcionar en la adolescencia y adultez joven como reguladores emocionales inmediatos frente a la ansiedad, ira o depresión acumuladas — no como decisiones irracionales sin contexto.`,
+        tags: [`Tabaquismo`, `Alcohol y drogas`, `Afrontamiento`]
+      },
+      5: {
+        kicker: `Nivel 5 · Secuelas médicas y sociales en adultos`,
+        title: `Enfermedad crónica, discapacidad y vulnerabilidad social`,
+        desc: `Se vincula con más de 40 condiciones de salud: cardiopatía isquémica, cáncer, bronquitis crónica/enfisema, enfermedad hepática, diabetes, asma, enfermedades autoinmunes, TEPT, depresión, intentos de suicidio e inestabilidad laboral o financiera.`,
+        tags: [`40+ condiciones`, `Salud mental`, `Enfermedad crónica`]
+      },
+      6: {
+        kicker: `Nivel 6 · Vértice de la pirámide`,
+        title: `Muerte temprana`,
+        desc: `Las ACEs se asocian fuertemente con 9 de las 10 principales causas de muerte en Estados Unidos. Quienes acumulan 6 o más ACEs presentan en promedio una esperanza de vida 19 años menor que quienes tienen 0 ACEs — un desenlace prevenible con intervención temprana.`,
+        tags: [`9 de 10 causas de muerte`, `−19 años con 6+ ACEs`]
+      }
+    };
+
+    const QUIZ_ITEMS = [
+      {
+        id: 1,
+        domain: `neglect`,
+        domainLabel: `Negligencia física`,
+        text: `¿Sentiste que no tenías suficiente comida, que tenías que usar ropa sucia o que no había nadie que te protegiera o cuidara?`
+      },
+      {
+        id: 2,
+        domain: `household`,
+        domainLabel: `Desafío del hogar · Separación o pérdida`,
+        text: `¿Perdiste a uno de tus padres por divorcio, abandono, fallecimiento u otra razón?`
+      },
+      {
+        id: 3,
+        domain: `household`,
+        domainLabel: `Desafío del hogar · Salud mental`,
+        text: `¿Viviste con alguien que estuviera deprimido, tuviera una enfermedad mental o hubiera intentado suicidarse?`
+      },
+      {
+        id: 4,
+        domain: `household`,
+        domainLabel: `Desafío del hogar · Sustancias`,
+        text: `¿Viviste con alguien que tuviera problemas con la bebida o el consumo de drogas, incluidos medicamentos recetados?`
+      },
+      {
+        id: 5,
+        domain: `household`,
+        domainLabel: `Desafío del hogar · Violencia doméstica`,
+        text: `¿Tus padres o adultos en tu hogar alguna vez se golpearon, dieron puñetazos, agredieron o amenazaron con hacerse daño entre sí?`
+      },
+      {
+        id: 6,
+        domain: `household`,
+        domainLabel: `Desafío del hogar · Encarcelamiento`,
+        text: `¿Viviste con alguien que fue a la cárcel o prisión?`
+      },
+      {
+        id: 7,
+        domain: `abuse`,
+        domainLabel: `Abuso psicológico / emocional`,
+        text: `¿Algún padre o adulto en tu hogar alguna vez te insultó, maldijo o humilló?`
+      },
+      {
+        id: 8,
+        domain: `abuse`,
+        domainLabel: `Abuso físico`,
+        text: `¿Algún padre o adulto en tu hogar alguna vez te golpeó, pateó o lastimó físicamente de alguna manera?`
+      },
+      {
+        id: 9,
+        domain: `neglect`,
+        domainLabel: `Negligencia emocional`,
+        text: `¿Sentiste que nadie en tu familia te quería o pensaba que eras especial?`
+      },
+      {
+        id: 10,
+        domain: `abuse`,
+        domainLabel: `Abuso sexual`,
+        text: `¿Experimentaste contacto sexual no deseado (como tocamientos o relaciones sexuales orales, anales o vaginales)?`
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let appState = {
+      outcomeDomain: `risks`,
+      doseLevel: 4,
+      cooccurCat: `psych`,
+      demoView: `age`,
+      pyramidTier: 2,
+      checkedItems: [],
+      healthImpact: ``
+    };
+
+    // =========================================================================
+    // PERSISTENCE HELPER
+    // =========================================================================
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore storage error gracefully
+        }
+      }
+    }
+
+    // =========================================================================
+    // SECTION 1: DOSE-RESPONSE RENDERING
+    // =========================================================================
+    function setOutcomeDomain(domain) {
+      appState.outcomeDomain = domain;
+      const tabRisks = document.getElementById(`tab-risks`);
+      const tabDiseases = document.getElementById(`tab-diseases`);
+      if (tabRisks) tabRisks.setAttribute(`aria-pressed`, domain === `risks` ? `true` : `false`);
+      if (tabDiseases) tabDiseases.setAttribute(`aria-pressed`, domain === `diseases` ? `true` : `false`);
+      renderDoseSection();
+      saveState();
+    }
+
+    function setDoseLevel(level) {
+      appState.doseLevel = Number(level);
+      const btns = document.querySelectorAll(`#dose-selector-row .score-step-btn`);
+      btns.forEach(function(btn) {
+        const val = Number(btn.getAttribute(`data-score`));
+        btn.setAttribute(`aria-pressed`, val === appState.doseLevel ? `true` : `false`);
+      });
+      renderDoseSection();
+      saveState();
+    }
+
+    function renderDoseSection() {
+      const svg = document.getElementById(`dose-svg`);
+      const selectorRow = document.getElementById(`dose-selector-row`);
+      const chartTitle = document.getElementById(`dose-chart-title`);
+      const chartSub = document.getElementById(`dose-chart-sub`);
+      const badge = document.getElementById(`dose-badge`);
+      const detailCard = document.getElementById(`dose-detail-card`);
+      const detailKicker = document.getElementById(`dose-detail-kicker`);
+      const detailTitle = document.getElementById(`dose-detail-title`);
+      const detailBody = document.getElementById(`dose-detail-body`);
+      const miniKpis = document.getElementById(`dose-mini-kpis`);
+      const tbody = document.getElementById(`dose-table-body`);
+      const tableWrap = document.getElementById(`dose-table-wrap`);
+
+      if (!svg || !tbody) return;
+
+      if (appState.outcomeDomain === `risks`) {
+        if (selectorRow) selectorRow.style.display = `flex`;
+        if (chartTitle) chartTitle.textContent = `Razón de probabilidades ajustada (ORa) según puntaje ACE`;
+        if (chartSub) chartSub.textContent = `Referente = 1.0× (0 ACEs) · Banda sombreada = rango basal sin exposición (0.8–1.2×)`;
+        if (badge) badge.textContent = `Datos exactos Tabla 5`;
+
+        const idx = appState.doseLevel;
+        const maxOdds = 11;
+        const leftMargin = 200;
+        const rightMargin = 580;
+        const plotW = rightMargin - leftMargin;
+        const topMargin = 24;
+        const rowH = 48;
+
+        let svgHtml = ``;
+        // Reference band around 1.0x
+        const x1 = leftMargin + (1.0 / maxOdds) * plotW;
+        const bandW = (0.4 / maxOdds) * plotW;
+        svgHtml += `<rect x="${x1 - bandW / 2}" y="${topMargin - 6}" width="${bandW}" height="${DOSE_RISKS.length * rowH}" class="svg-range-band" />`;
+
+        // Vertical gridlines
+        [0, 1, 2, 4, 6, 8, 10].forEach(function(tick) {
+          const x = leftMargin + (tick / maxOdds) * plotW;
+          const cls = tick === 1 ? `svg-ref-line` : `svg-gridline`;
+          svgHtml += `<line x1="${x}" y1="${topMargin - 6}" x2="${x}" y2="${topMargin + DOSE_RISKS.length * rowH}" class="${cls}" />`;
+          svgHtml += `<text x="${x}" y="${topMargin + DOSE_RISKS.length * rowH + 20}" text-anchor="middle" class="svg-tick">${tick}×</text>`;
+        });
+
+        svgHtml += `<text x="${x1}" y="13" text-anchor="middle" class="svg-tick">Ref. 1.0×</text>`;
+
+        DOSE_RISKS.forEach(function(item, i) {
+          const y = topMargin + i * rowH + 10;
+          const val = item.odds[idx];
+          const prevW = (item.odds[0] / maxOdds) * plotW;
+          const barW = Math.max(4, (val / maxOdds) * plotW);
+          const barColor = val >= 4 ? `var(--error)` : (val >= 2 ? `var(--data-3)` : `var(--data-1)`);
+          svgHtml += `<text x="${leftMargin - 12}" y="${y + 18}" text-anchor="end" class="svg-tick">${item.label}</text>`;
+          svgHtml += `<rect x="${leftMargin}" y="${y + 5}" width="${barW}" height="18" rx="3" fill="${barColor}" />`;
+          svgHtml += `<circle cx="${leftMargin + prevW}" cy="${y + 14}" r="3" fill="var(--on-surface-variant)" />`;
+          svgHtml += `<text x="${leftMargin + barW + 8}" y="${y + 18}" class="svg-bar-label">${val.toFixed(1)}× (${item.prevalence[idx].toFixed(1)}%)</text>`;
+        });
+
+        svg.innerHTML = svgHtml;
+
+        const levelNames = [`0 ACEs (Referente)`, `1 ACE`, `2 ACEs`, `3 ACEs`, `4 o más ACEs`];
+        const statusType = idx === 0 ? `ok` : (idx >= 3 ? `alert` : `watch`);
+        if (detailCard) detailCard.setAttribute(`data-status`, statusType);
+        if (detailKicker) detailKicker.textContent = `Lectura para ${levelNames[idx]}`;
+        if (detailTitle) {
+          detailTitle.textContent = idx === 0
+            ? `Línea basal sin exposición reportada`
+            : `Incremento gradual con ${levelNames[idx]}`;
+        }
+        if (detailBody) {
+          detailBody.textContent = idx === 0
+            ? `Las personas sin experiencias adversas reportadas constituyen el grupo referente (OR = 1.0×). Su prevalencia basal de alcoholismo fue 2.9% y la de uso de drogas inyectables 0.3%.`
+            : `Con ${levelNames[idx]}, la prevalencia de considerarse alcohólico sube a ${DOSE_RISKS[0].prevalence[idx]}% (${DOSE_RISKS[0].odds[idx].toFixed(1)}×) y el uso de drogas ilícitas alcanza ${DOSE_RISKS[1].prevalence[idx]}% (${DOSE_RISKS[1].odds[idx].toFixed(1)}×).`;
+        }
+        if (miniKpis) {
+          miniKpis.innerHTML = `
+            <div class="status-card" data-status="${statusType}">
+              <p class="kpi-label">Inyección drogas</p>
+              <p class="kpi-value">${DOSE_RISKS[2].odds[idx].toFixed(1)}×</p>
+              <p class="kpi-caption">Prevalencia: ${DOSE_RISKS[2].prevalence[idx].toFixed(1)}%</p>
+            </div>
+            <div class="status-card" data-status="${statusType}">
+              <p class="kpi-label">Alcoholismo</p>
+              <p class="kpi-value">${DOSE_RISKS[0].odds[idx].toFixed(1)}×</p>
+              <p class="kpi-caption">Prevalencia: ${DOSE_RISKS[0].prevalence[idx].toFixed(1)}%</p>
+            </div>
+          `;
+        }
+
+        if (tableWrap) {
+          const thead = tableWrap.querySelector(`thead`);
+          if (thead) {
+            thead.innerHTML = `
+              <tr>
+                <th>Conducta de riesgo (Tabla 5)</th>
+                <th class="num">0 ACEs (Ref.)</th>
+                <th class="num">1 ACE</th>
+                <th class="num">2 ACEs</th>
+                <th class="num">3 ACEs</th>
+                <th class="num">4+ ACEs</th>
+                <th>Riesgo (4+ vs 0)</th>
+              </tr>
+            `;
+          }
+        }
+
+        tbody.innerHTML = DOSE_RISKS.map(function(r) {
+          return `
+            <tr>
+              <td><strong>${r.label}</strong></td>
+              <td class="num">${r.prevalence[0].toFixed(1)}% (1.0×)</td>
+              <td class="num">${r.prevalence[1].toFixed(1)}% (${r.odds[1].toFixed(1)}×)</td>
+              <td class="num">${r.prevalence[2].toFixed(1)}% (${r.odds[2].toFixed(1)}×)</td>
+              <td class="num">${r.prevalence[3].toFixed(1)}% (${r.odds[3].toFixed(1)}×)</td>
+              <td class="num">${r.prevalence[4].toFixed(1)}% (${r.odds[4].toFixed(1)}×)</td>
+              <td><span class="chip" data-status="${r.odds[4] >= 4 ? `alert` : `watch`}">${r.odds[4].toFixed(1)} veces mayor</span></td>
+            </tr>
+          `;
+        }).join(``);
+
+      } else {
+        // Chronic diseases view
+        if (selectorRow) selectorRow.style.display = `none`;
+        if (chartTitle) chartTitle.textContent = `Riesgo de enfermedades crónicas en adultos con 4 o más ACEs vs. 0 ACEs`;
+        if (chartSub) chartSub.textContent = `Razón de probabilidades ajustada (ORa) reportada en las Tablas 7 y 8 de Felitti et al. (1998)`;
+        if (badge) badge.textContent = `Datos exactos Tablas 7 y 8`;
+
+        const maxOdds = 4.6;
+        const leftMargin = 225;
+        const rightMargin = 580;
+        const plotW = rightMargin - leftMargin;
+        const topMargin = 24;
+        const rowH = 48;
+
+        let svgHtml = ``;
+        const x1 = leftMargin + (1.0 / maxOdds) * plotW;
+        const bandW = (0.3 / maxOdds) * plotW;
+        svgHtml += `<rect x="${x1 - bandW / 2}" y="${topMargin - 6}" width="${bandW}" height="${DOSE_DISEASES.length * rowH}" class="svg-range-band" />`;
+
+        [0, 1, 2, 3, 4].forEach(function(tick) {
+          const x = leftMargin + (tick / maxOdds) * plotW;
+          const cls = tick === 1 ? `svg-ref-line` : `svg-gridline`;
+          svgHtml += `<line x1="${x}" y1="${topMargin - 6}" x2="${x}" y2="${topMargin + DOSE_DISEASES.length * rowH}" class="${cls}" />`;
+          svgHtml += `<text x="${x}" y="${topMargin + DOSE_DISEASES.length * rowH + 20}" text-anchor="middle" class="svg-tick">${tick}×</text>`;
+        });
+
+        svgHtml += `<text x="${x1}" y="13" text-anchor="middle" class="svg-tick">Ref. 1.0×</text>`;
+
+        DOSE_DISEASES.forEach(function(item, i) {
+          const y = topMargin + i * rowH + 10;
+          const barW = Math.max(4, (item.odds4 / maxOdds) * plotW);
+          const barColor = item.odds4 >= 2.2 ? `var(--error)` : `var(--data-1)`;
+          svgHtml += `<text x="${leftMargin - 12}" y="${y + 18}" text-anchor="end" class="svg-tick">${item.label}</text>`;
+          svgHtml += `<rect x="${leftMargin}" y="${y + 5}" width="${barW}" height="18" rx="3" fill="${barColor}" />`;
+          svgHtml += `<text x="${leftMargin + barW + 8}" y="${y + 18}" class="svg-bar-label">${item.odds4.toFixed(1)}×</text>`;
+        });
+
+        svg.innerHTML = svgHtml;
+
+        if (detailCard) detailCard.setAttribute(`data-status`, `alert`);
+        if (detailKicker) detailKicker.textContent = `Impacto en enfermedades físicas crónicas`;
+        if (detailTitle) detailTitle.textContent = `De la infancia a la consulta de medicina interna`;
+        if (detailBody) {
+          detailBody.textContent = `En los modelos de regresión logística (ajustados por edad, sexo, grupo racial y escolaridad), se confirmó una relación dosis-respuesta significativa (p < 0.05) para cardiopatía isquémica, cáncer, bronquitis crónica o enfisema, hepatitis o ictericia, fracturas óseas y mala salud autoevaluada. En total, la evidencia posterior vincula las ACEs con más de 40 condiciones de salud.`;
+        }
+        if (miniKpis) {
+          miniKpis.innerHTML = `
+            <div class="status-card" data-status="alert">
+              <p class="kpi-label">EPOC / Bronquitis</p>
+              <p class="kpi-value">3.9×</p>
+              <p class="kpi-caption">Con 4 o más ACEs vs. 0.</p>
+            </div>
+            <div class="status-card" data-status="watch">
+              <p class="kpi-label">Hepatitis / Ictericia</p>
+              <p class="kpi-value">2.3×</p>
+              <p class="kpi-caption">Con 4 o más ACEs vs. 0.</p>
+            </div>
+          `;
+        }
+
+        if (tableWrap) {
+          const thead = tableWrap.querySelector(`thead`);
+          if (thead) {
+            thead.innerHTML = `
+              <tr>
+                <th>Enfermedad o condición en adultos</th>
+                <th class="num">ORa (4+ ACEs vs 0)</th>
+                <th>Significancia dosis-respuesta</th>
+              </tr>
+            `;
+          }
+        }
+
+        tbody.innerHTML = DOSE_DISEASES.map(function(d) {
+          return `
+            <tr>
+              <td><strong>${d.label}</strong></td>
+              <td class="num">${d.odds4.toFixed(1)}×</td>
+              <td>${d.sig}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+    }
+
+    // =========================================================================
+    // SECTION 2: CO-OCCURRENCE EXPLORER
+    // =========================================================================
+    function setCooccurCategory(cat) {
+      if (!COOCCUR_DATA[cat]) return;
+      appState.cooccurCat = cat;
+      const btns = document.querySelectorAll(`#cooccur-tabs .tab-btn`);
+      btns.forEach(function(b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-cat`) === cat ? `true` : `false`);
+      });
+      renderCooccur();
+      saveState();
+    }
+
+    function renderCooccur() {
+      const data = COOCCUR_DATA[appState.cooccurCat];
+      const kicker = document.getElementById(`cooccur-kicker`);
+      const anyOne = document.getElementById(`cooccur-any-one`);
+      const caption = document.getElementById(`cooccur-any-caption`);
+      const note = document.getElementById(`cooccur-note`);
+      const bars = document.getElementById(`cooccur-bars`);
+      if (!data || !bars) return;
+
+      if (kicker) kicker.textContent = `Exposición inicial: ${data.name} (n = ${data.n.toLocaleString(`es-MX`)})`;
+      if (anyOne) anyOne.textContent = `${data.anyOne}%`;
+      if (caption) caption.textContent = `reportó al menos una categoría adicional; ${data.anyTwo}% sufrió dos o más categorías adicionales.`;
+      if (note) note.textContent = data.note;
+
+      bars.innerHTML = data.targets.map(function(t) {
+        const fillColor = t.pct >= 45 ? `var(--error)` : `var(--data-1)`;
+        return `
+          <div class="cooccur-row">
+            <span>${t.label}</span>
+            <div class="cooccur-track">
+              <div class="cooccur-fill" style="width: ${t.pct}%; background-color: ${fillColor};"></div>
+            </div>
+            <span class="num">${t.pct}%</span>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // SECTION 3: DEMOGRAPHIC TABLE 3
+    // =========================================================================
+    function setDemographicView(view) {
+      if (!DEMO_TABLES[view]) return;
+      appState.demoView = view;
+      const btns = document.querySelectorAll(`[data-demo]`);
+      btns.forEach(function(b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-demo`) === view ? `true` : `false`);
+      });
+      renderDemoTable();
+      saveState();
+    }
+
+    function renderDemoTable() {
+      const tbody = document.getElementById(`demo-table-body`);
+      const rows = DEMO_TABLES[appState.demoView];
+      if (!tbody || !rows) return;
+      tbody.innerHTML = rows.map(function(r) {
+        return `
+          <tr>
+            <td><strong>${r.group}</strong></td>
+            <td class="num">${r.n}</td>
+            <td class="num">${r.c0}</td>
+            <td class="num">${r.c1}</td>
+            <td class="num">${r.c2}</td>
+            <td class="num">${r.c3}</td>
+            <td class="num"><strong>${r.c4}</strong></td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // SECTION 4: INTERACTIVE ACE PYRAMID
+    // =========================================================================
+    function setPyramidTier(tier) {
+      const num = Number(tier);
+      if (!PYRAMID_TIERS[num]) return;
+      appState.pyramidTier = num;
+      const btns = document.querySelectorAll(`.pyramid-tier`);
+      btns.forEach(function(b) {
+        b.setAttribute(`aria-pressed`, Number(b.getAttribute(`data-tier`)) === num ? `true` : `false`);
+      });
+      renderPyramidDetail();
+      saveState();
+    }
+
+    function renderPyramidDetail() {
+      const tier = PYRAMID_TIERS[appState.pyramidTier];
+      const card = document.getElementById(`pyramid-detail`);
+      const kicker = document.getElementById(`pyramid-kicker`);
+      const title = document.getElementById(`pyramid-title`);
+      const desc = document.getElementById(`pyramid-desc`);
+      const tags = document.getElementById(`pyramid-tags`);
+      if (!tier) return;
+
+      const status = appState.pyramidTier >= 5 ? `alert` : (appState.pyramidTier >= 3 ? `watch` : `info`);
+      if (card) card.setAttribute(`data-status`, status);
+      if (kicker) kicker.textContent = tier.kicker;
+      if (title) title.textContent = tier.title;
+      if (desc) desc.textContent = tier.desc;
+      if (tags) {
+        tags.innerHTML = tier.tags.map(function(t) {
+          return `<span class="chip" data-status="${status === `alert` ? `alert` : `info`}">${t}</span>`;
+        }).join(``);
+      }
+    }
+
+    // =========================================================================
+    // SECTION 5: INTERACTIVE ACE QUESTIONNAIRE
+    // =========================================================================
+    function renderQuizQuestions() {
+      const container = document.getElementById(`quiz-questions`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_ITEMS.map(function(item) {
+        const isChecked = appState.checkedItems.indexOf(item.id) !== -1;
+        return `
+          <label class="q-item ${isChecked ? `checked` : ``}" for="ace-q-${item.id}">
+            <input type="checkbox" class="q-checkbox" id="ace-q-${item.id}" ${isChecked ? `checked` : ``} onchange="toggleQuizItem(${item.id}, this.checked)">
+            <span class="q-text">
+              <strong>${item.id}.</strong> ${item.text}
+              <span class="q-meta">${item.domainLabel}</span>
+            </span>
+          </label>
+        `;
+      }).join(``);
+    }
+
+    function toggleQuizItem(id, checked) {
+      const idx = appState.checkedItems.indexOf(id);
+      if (checked && idx === -1) {
+        appState.checkedItems.push(id);
+      } else if (!checked && idx !== -1) {
+        appState.checkedItems.splice(idx, 1);
+      }
+      renderQuizQuestions();
+      renderQuizSummary();
+      saveState();
+    }
+
+    function setHealthImpact(val) {
+      appState.healthImpact = val;
+      renderImpactRadios();
+      renderQuizSummary();
+      saveState();
+    }
+
+    function renderImpactRadios() {
+      const pills = {
+        not_much: document.getElementById(`pill-not-much`),
+        some: document.getElementById(`pill-some`),
+        a_lot: document.getElementById(`pill-a-lot`)
+      };
+      Object.keys(pills).forEach(function(key) {
+        const pill = pills[key];
+        if (!pill) return;
+        const input = pill.querySelector(`input`);
+        const active = appState.healthImpact === key;
+        pill.classList.toggle(`selected`, active);
+        if (input) input.checked = active;
+      });
+    }
+
+    function renderQuizSummary() {
+      const total = appState.checkedItems.length;
+      const abuseCount = QUIZ_ITEMS.filter(function(q) {
+        return q.domain === `abuse` && appState.checkedItems.indexOf(q.id) !== -1;
+      }).length;
+      const neglectCount = QUIZ_ITEMS.filter(function(q) {
+        return q.domain === `neglect` && appState.checkedItems.indexOf(q.id) !== -1;
+      }).length;
+      const houseCount = QUIZ_ITEMS.filter(function(q) {
+        return q.domain === `household` && appState.checkedItems.indexOf(q.id) !== -1;
+      }).length;
+
+      const scoreEl = document.getElementById(`quiz-score-num`);
+      const panelEl = document.getElementById(`quiz-result-panel`);
+      const chipEl = document.getElementById(`quiz-risk-chip`);
+      const gTitle = document.getElementById(`quiz-guidance-title`);
+      const gText = document.getElementById(`quiz-guidance-text`);
+      const ctxEl = document.getElementById(`quiz-study-context`);
+
+      const abuseVal = document.getElementById(`dom-abuse-val`);
+      const abuseBar = document.getElementById(`dom-abuse-bar`);
+      const neglectVal = document.getElementById(`dom-neglect-val`);
+      const neglectBar = document.getElementById(`dom-neglect-bar`);
+      const houseVal = document.getElementById(`dom-house-val`);
+      const houseBar = document.getElementById(`dom-house-bar`);
+
+      if (scoreEl) scoreEl.textContent = String(total);
+      if (abuseVal) abuseVal.textContent = `${abuseCount} / 3`;
+      if (abuseBar) abuseBar.style.width = `${(abuseCount / 3) * 100}%`;
+      if (neglectVal) neglectVal.textContent = `${neglectCount} / 2`;
+      if (neglectBar) neglectBar.style.width = `${(neglectCount / 2) * 100}%`;
+      if (houseVal) houseVal.textContent = `${houseCount} / 5`;
+      if (houseBar) houseBar.style.width = `${(houseCount / 5) * 100}%`;
+
+      let status = `info`;
+      let chipLabel = `Sin selecciones aún`;
+      let title = `Marca las experiencias que correspondan`;
+      let text = `Este cuestionario evalúa 10 categorías antes de los 18 años. Las experiencias de la infancia son solo una parte de la historia de vida y existen múltiples formas de sanar.`;
+      let context = `En la muestra completa del estudio CDC–Kaiser, casi dos tercios de los adultos reportaron al menos 1 ACE.`;
+
+      if (total === 0 && appState.healthImpact) {
+        status = `ok`;
+        chipLabel = `0 categorías marcadas`;
+        title = `Puntaje ACE: 0 (Sin categorías del cuestionario marcadas)`;
+        text = `No marcaste ninguna de las 10 categorías del cuestionario clásico. Aun así, recuerda que existen otras adversidades comunitarias o económicas (como pobreza o inestabilidad habitacional) que también pueden generar estrés y merecen apoyo si sientes que tu salud se ve afectada.`;
+      } else if (total >= 1 && total <= 3) {
+        status = `watch`;
+        chipLabel = `Riesgo intermedio (1–3 ACEs)`;
+        title = `Puntaje ACE: ${total} ${total === 1 ? `categoría` : `categorías`}`;
+        text = `En protocolos clínicos como ACEs Aware, un puntaje de 1 a 3 sugiere riesgo intermedio de estrés tóxico — especialmente relevante si existen condiciones de salud asociadas o si percibes que estas experiencias afectan tu bienestar. Hablarlo con un profesional de salud capacitado en trauma ayuda a activar factores protectores.`;
+        context = `En el estudio original de 1998, el 44.3% de los adultos se ubicó en el rango de 1 a 3 categorías (24.9% con 1, 12.5% con 2 y 6.9% con 3).`;
+      } else if (total >= 4) {
+        status = `alert`;
+        chipLabel = `Riesgo elevado (4+ ACEs)`;
+        title = `Puntaje ACE: ${total} categorías — Atención prioritaria al estrés tóxico`;
+        text = `Un puntaje de 4 o más se asocia en la literatura epidemiológica con un riesgo significativamente mayor de sobrecarga alostática y condiciones crónicas. Esto no significa un destino inevitable: la atención informada en trauma, la terapia basada en evidencia, el sueño reparador, la actividad física y las redes de apoyo seguras reducen la activación del estrés.`;
+        context = `Si tú o alguien cercano siente que estas experiencias impactan su salud actual, compartir este contexto en consulta médica permite un acompañamiento integral sin estigmas.`;
+      }
+
+      if (appState.healthImpact === `a_lot` && total > 0) {
+        text += ` Indicaste que estas experiencias han afectado mucho tu salud: es un dato valioso para priorizar apoyo clínico o psicológico.`;
+      }
+
+      if (panelEl) panelEl.setAttribute(`data-status`, status);
+      if (chipEl) {
+        chipEl.setAttribute(`data-status`, status === `watch` ? `watch` : (status === `alert` ? `alert` : (status === `ok` ? `ok` : `info`)));
+        chipEl.textContent = chipLabel;
+      }
+      if (gTitle) gTitle.textContent = title;
+      if (gText) gText.textContent = text;
+      if (ctxEl) ctxEl.textContent = context;
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.getAttribute(`data-armed`) !== `true`) {
+        btn.setAttribute(`data-armed`, `true`);
+        btn.textContent = `Confirmar reinicio`;
+        showQuizStatus(`Haz clic otra vez en "Confirmar reinicio" para borrar tus selecciones.`);
+        return;
+      }
+      btn.setAttribute(`data-armed`, `false`);
+      btn.textContent = `Reiniciar respuestas`;
+      appState.checkedItems = [];
+      appState.healthImpact = ``;
+      renderQuizQuestions();
+      renderImpactRadios();
+      renderQuizSummary();
+      saveState();
+      showQuizStatus(`Respuestas reiniciadas.`);
+    }
+
+    function showQuizStatus(msg) {
+      const el = document.getElementById(`quiz-status-msg`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add(`visible`);
+    }
+
+    function exportQuizSummary() {
+      const total = appState.checkedItems.length;
+      const impactMap = {
+        not_much: `No mucho`,
+        some: `Algo`,
+        a_lot: `Mucho`,
+        '': `No respondido`
+      };
+      const selectedTexts = QUIZ_ITEMS
+        .filter(function(q) { return appState.checkedItems.indexOf(q.id) !== -1; })
+        .map(function(q) { return `- [${q.domainLabel}] ${q.text}`; });
+
+      const content = [
+        `RESUMEN PERSONAL — CUESTIONARIO ACE (10 CATEGORÍAS)`,
+        `==================================================`,
+        `Puntaje ACE total: ${total} / 10`,
+        `Percepción de impacto en la salud: ${impactMap[appState.healthImpact] || `No respondido`}`,
+        ``,
+        `Categorías seleccionadas:`,
+        selectedTexts.length ? selectedTexts.join(`\n`) : `- Ninguna categoría seleccionada`,
+        ``,
+        `Nota orientativa:`,
+        `El puntaje ACE evalúa exposición temprana a adversidad (antes de los 18 años) para estimar el riesgo de estrés tóxico.`,
+        `No constituye un diagnóstico médico. Las ACEs no son un destino y el estrés tóxico es tratable con atención informada en trauma y factores protectores.`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `resumen_cuestionario_ace.txt`
+        });
+        showQuizStatus(`Resumen descargado como resumen_cuestionario_ace.txt.`);
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `resumen_cuestionario_ace.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showQuizStatus(`Resumen generado para descarga.`);
+      }
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & SECTION NAV HIGHLIGHTING
+    // =========================================================================
+    function setupObservers() {
+      const reveals = document.querySelectorAll(`.reveal`);
+      if (`IntersectionObserver` in window) {
+        const revealObs = new IntersectionObserver(function(entries, observer) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`visible`);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function(el) { revealObs.observe(el); });
+
+        const navLinks = document.querySelectorAll(`.section-nav a`);
+        const sections = document.querySelectorAll(`section[id]`);
+        const navObs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute(`id`);
+              navLinks.forEach(function(a) {
+                a.classList.toggle(`active`, a.getAttribute(`href`) === `#` + id);
+              });
+            }
+          });
+        }, { rootMargin: `-20% 0px -65% 0px` });
+        sections.forEach(function(sec) { navObs.observe(sec); });
+      } else {
+        reveals.forEach(function(el) { el.classList.add(`visible`); });
+      }
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.outcomeDomain === `risks` || saved.outcomeDomain === `diseases`) appState.outcomeDomain = saved.outcomeDomain;
+            if (typeof saved.doseLevel === `number` && saved.doseLevel >= 0 && saved.doseLevel <= 4) appState.doseLevel = saved.doseLevel;
+            if (saved.cooccurCat && COOCCUR_DATA[saved.cooccurCat]) appState.cooccurCat = saved.cooccurCat;
+            if (saved.demoView && DEMO_TABLES[saved.demoView]) appState.demoView = saved.demoView;
+            if (typeof saved.pyramidTier === `number` && PYRAMID_TIERS[saved.pyramidTier]) appState.pyramidTier = saved.pyramidTier;
+            if (Array.isArray(saved.checkedItems)) appState.checkedItems = saved.checkedItems.filter(function(n) { return typeof n === `number`; });
+            if (typeof saved.healthImpact === `string`) appState.healthImpact = saved.healthImpact;
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      // Sync UI controls to restored or initial state
+      const tabRisks = document.getElementById(`tab-risks`);
+      const tabDiseases = document.getElementById(`tab-diseases`);
+      if (tabRisks) tabRisks.setAttribute(`aria-pressed`, appState.outcomeDomain === `risks` ? `true` : `false`);
+      if (tabDiseases) tabDiseases.setAttribute(`aria-pressed`, appState.outcomeDomain === `diseases` ? `true` : `false`);
+
+      document.querySelectorAll(`#dose-selector-row .score-step-btn`).forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, Number(btn.getAttribute(`data-score`)) === appState.doseLevel ? `true` : `false`);
+      });
+
+      document.querySelectorAll(`#cooccur-tabs .tab-btn`).forEach(function(b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-cat`) === appState.cooccurCat ? `true` : `false`);
+      });
+
+      document.querySelectorAll(`[data-demo]`).forEach(function(b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-demo`) === appState.demoView ? `true` : `false`);
+      });
+
+      document.querySelectorAll(`.pyramid-tier`).forEach(function(b) {
+        b.setAttribute(`aria-pressed`, Number(b.getAttribute(`data-tier`)) === appState.pyramidTier ? `true` : `false`);
+      });
+
+      renderDoseSection();
+      renderCooccur();
+      renderDemoTable();
+      renderPyramidDetail();
+      renderQuizQuestions();
+      renderImpactRadios();
+      renderQuizSummary();
+      setupObservers();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script src="glosario.js"></script>
+</body>
+</html>
