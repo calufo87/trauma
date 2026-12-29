@@ -718,6 +718,17 @@
   </style>
 </head>
 <body>
+<!-- Barra para volver a la portada -->
+<style>
+  html { scroll-padding-top: 64px; }
+  .barra-inicio { position: -webkit-sticky; position: sticky; top: 0; z-index: 40; background: #17181a; }
+  .barra-inicio a { display: inline-block; padding: 0 20px; font: 700 16px/48px 'Plus Jakarta Sans', system-ui, sans-serif; color: #faf9f5; text-decoration: none; }
+  .barra-inicio a:hover { text-decoration: underline; }
+  .barra-inicio a:focus-visible { outline: 3px solid #f2b705; outline-offset: -4px; }
+  @media print { .barra-inicio { display: none; } }
+</style>
+<nav class="barra-inicio" aria-label="Volver a la portada"><a href="index.html">← Volver al inicio</a></nav>
+
   <main class="page-grid">
 
     <!-- PORTADA / MASTHEAD -->
@@ -2319,6 +2330,5 @@
     document.addEventListener(`DOMContentLoaded`, initApp);
   </script>
 <script src="glosario.js"></script>
-<script src="volver.js"></script>
 </body>
 </html>
