@@ -39,7 +39,32 @@
     ["ventana de tolerancia", "Rango en el que una persona puede sentir emociones sin desbordarse ni apagarse."],
     ["pendulación", "Técnica de Peter Levine: acercarse poco a poco a una sensación difícil y volver a una segura."],
     ["epigenética", "Estudio de cómo la experiencia y el ambiente influyen en la actividad de los genes sin cambiar el ADN."],
-    ["Estudio ACE", "Investigación sobre experiencias adversas en la infancia y su relación con la salud en la adultez."]
+    ["Estudio ACE", "Investigación sobre experiencias adversas en la infancia y su relación con la salud en la adultez."],
+    ["etología|etológico|etológicos", "Estudio del comportamiento de los animales en su ambiente natural, desde la teoría de la evolución."],
+    ["cibernética|cibernético", "Estudio de los sistemas que se regulan solos con retroalimentación, como un termostato que corrige la temperatura."],
+    ["teoría del impulso secundario|impulso secundario", "Idea de que el bebé se apega a la madre solo porque ella lo alimenta. Bowlby la rechazó."],
+    ["meta fijada|set-goal", "El estado que un sistema de conducta busca mantener. En el apego: estar cerca o al alcance de la figura protectora."],
+    ["ambiente de adaptación evolutiva|EEA", "Entorno de nuestros antepasados en el que se formaron las conductas de la especie humana."],
+    ["Situación Extraña", "Prueba de laboratorio de Mary Ainsworth: 8 episodios de 3 minutos con separaciones y reuniones para observar el apego de un bebé de 12 meses."],
+    ["Modelos Operativos Internos|Modelo Operativo Interno|IWM", "Mapas mentales que el niño construye sobre sí mismo, sobre sus cuidadores y sobre cómo funcionan las relaciones."],
+    ["refugio seguro", "El cuidador como lugar al que el niño vuelve para calmarse cuando tiene miedo o dolor."],
+    ["exclusión defensiva", "Mecanismo que deja fuera de la conciencia recuerdos o sentimientos demasiado dolorosos sobre los cuidadores."],
+    ["impronta", "Aprendizaje rápido en las primeras horas de vida por el que una cría sigue al primer objeto en movimiento que ve."],
+    ["período sensible|períodos sensibles", "Etapa del desarrollo en la que un aprendizaje se logra con más facilidad que en cualquier otro momento."],
+    ["Entrevista de Apego Adulto|AAI", "Entrevista de Mary Main que evalúa el apego adulto por la coherencia con que la persona habla de su infancia."],
+    ["eje HPA", "Sistema hipotálamo, hipófisis y glándulas suprarrenales: la vía hormonal que responde al estrés y libera cortisol."],
+    ["relaciones objetales", "Escuela psicoanalítica que estudia cómo las primeras relaciones se vuelven representaciones dentro de la mente."],
+    ["asociación corregida por metas", "Etapa, hacia los 4 o 5 años, en que el niño entiende que su cuidador tiene planes propios y puede negociar con él."],
+    ["seguridad adquirida", "Apego seguro que una persona logra en la adultez aunque haya tenido una infancia insegura."],
+    ["corregulación", "Calmarse con la ayuda de otra persona, por ejemplo cuando el abrazo del cuidador baja la angustia del niño."],
+    ["sensibilidad materna|sensibilidad del cuidador", "Capacidad del cuidador para notar las señales del bebé, entenderlas y responder a tiempo y de forma adecuada."],
+    ["nidífugas", "Aves cuyas crías caminan y siguen a la madre poco después de nacer, como los gansos y los patos."],
+    ["ontogenia", "Desarrollo de una persona desde su concepción hasta la adultez."],
+    ["díada", "Pareja de dos personas vinculadas, como madre e hijo."],
+    ["prosódicas|prosodia", "Lo que transmite la voz además de las palabras: el tono, el ritmo y la entonación."],
+    ["orbitofrontal", "Zona de la corteza prefrontal, sobre los ojos, que participa en la regulación de las emociones."],
+    ["kibutz", "Comunidad agrícola colectiva de Israel donde la crianza de los niños era compartida."],
+    ["holding therapy|terapia de contención forzada", "Práctica que inmoviliza al niño a la fuerza con la idea de crear apego. Es pseudocientífica y peligrosa."]
   ];
 
   const estilo = document.createElement("style");
