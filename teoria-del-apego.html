@@ -1443,6 +1443,35 @@
         </aside>
       </div>
 
+      <!-- INFOGRAFÍA: MODELO OPERATIVO INTERNO -->
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="tag-chip">Infografía</span>
+            <h3 class="title" style="margin-top:var(--space-xs);">El Modelo Operativo Interno en una mirada</h3>
+          </div>
+          <span class="dossier-meta">Toca una imagen para agrandarla</span>
+        </div>
+        <div class="info-gallery">
+          <button type="button" class="info-thumb info-thumb-wide" data-full="img/moi-completa.jpg" data-alt="El Modelo Operativo Interno en la teoría del apego de John Bowlby" onclick="openInfografia(this)">
+            <img src="img/moi-completa-mini.jpg" alt="El Modelo Operativo Interno en la teoría del apego de John Bowlby" loading="lazy">
+            <span class="info-thumb-label">Infografía completa <span aria-hidden="true">⤢</span></span>
+          </button>
+          <button type="button" class="info-thumb" data-full="img/moi-arquitectura.jpg" data-alt="Arquitectura, origen cognitivo y formación temprana del Modelo Operativo Interno" onclick="openInfografia(this)">
+            <img src="img/moi-arquitectura-mini.jpg" alt="Arquitectura, origen cognitivo y formación temprana del Modelo Operativo Interno" loading="lazy">
+            <span class="info-thumb-label">Origen y formación <span aria-hidden="true">⤢</span></span>
+          </button>
+          <button type="button" class="info-thumb" data-full="img/moi-mapa.jpg" data-alt="El mapa mental relacional: el Yo y los Otros" onclick="openInfografia(this)">
+            <img src="img/moi-mapa-mini.jpg" alt="El mapa mental relacional: el Yo y los Otros" loading="lazy">
+            <span class="info-thumb-label">El mapa mental relacional <span aria-hidden="true">⤢</span></span>
+          </button>
+          <button type="button" class="info-thumb" data-full="img/moi-procesos.jpg" data-alt="Patrones de apego, procesos defensivos y cambio del Modelo Operativo Interno" onclick="openInfografia(this)">
+            <img src="img/moi-procesos-mini.jpg" alt="Patrones de apego, procesos defensivos y cambio del Modelo Operativo Interno" loading="lazy">
+            <span class="info-thumb-label">Patrones, defensas y cambio <span aria-hidden="true">⤢</span></span>
+          </button>
+        </div>
+      </div>
+
       <!-- SIMULADOR DE CONSTRUCCIÓN DE MODELO OPERATIVO INTERNO -->
       <div class="figure-card">
         <span class="tag-chip">Simulador 03 · Cognición del Apego</span>
@@ -3074,8 +3103,8 @@
       btn.replaceWith(frame);
     }
 
-    let infoIndex = 0;
-    function infoThumbs() { return Array.from(document.querySelectorAll(`.info-thumb`)); }
+    let infoIndex = 0, infoGallery = null;
+    function infoThumbs() { return Array.from((infoGallery || document).querySelectorAll(`.info-thumb`)); }
     function showInfografia(i) {
       const list = infoThumbs();
       infoIndex = (i + list.length) % list.length;
@@ -3087,6 +3116,7 @@
     }
     function openInfografia(btn) {
       const dlg = document.getElementById(`info-viewer`);
+      infoGallery = btn.closest(`.info-gallery`);
       showInfografia(infoThumbs().indexOf(btn));
       if (typeof dlg.showModal === `function`) dlg.showModal(); else dlg.setAttribute(`open`, ``);
     }
