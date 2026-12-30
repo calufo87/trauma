@@ -444,6 +444,56 @@
       height: 320px;
     }
 
+    /* Infographic gallery + viewer */
+    .info-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .info-thumb {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: zoom-in;
+      text-align: left;
+      color: var(--on-surface);
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .info-thumb:hover { border-color: var(--secondary); box-shadow: 0 4px 14px rgba(23, 24, 26, 0.12); }
+    .info-thumb img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: var(--rounded);
+      display: block;
+    }
+    .info-thumb-wide { grid-column: span 2; }
+    .info-thumb-wide img { object-fit: contain; background: #faf9f5; }
+    .info-thumb-label { font-weight: 600; font-size: 0.88rem; padding: 0 0.2rem 0.2rem; }
+    @media (max-width: 420px) { .info-thumb-wide { grid-column: auto; } }
+    dialog.info-viewer {
+      width: min(96vw, 1400px);
+      max-width: none;
+      max-height: 94vh;
+      padding: 0;
+      border: 0;
+      border-radius: var(--rounded-lg);
+      background: #17181a;
+      overflow: hidden;
+    }
+    dialog.info-viewer::backdrop { background: rgba(10, 10, 12, 0.82); }
+    .info-viewer-body { display: flex; flex-direction: column; max-height: 94vh; }
+    .info-viewer-img { flex: 1; min-height: 0; overflow: auto; display: flex; align-items: center; justify-content: center; background: #faf9f5; }
+    .info-viewer-img img { max-width: 100%; max-height: calc(94vh - 64px); object-fit: contain; display: block; cursor: zoom-out; }
+    .info-viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: 0.6rem 0.8rem; color: #faf9f5; }
+    .info-viewer-bar span { font-weight: 600; font-size: 0.95rem; }
+    .info-viewer-bar .btn { background: #faf9f5; color: #17181a; border: 0; }
+
     /* Videos */
     .video-grid {
       display: grid;
@@ -926,6 +976,35 @@
             <li><strong>Valor adaptativo:</strong> «dependiente» suele connotar inmadurez o regresión, mientras que el apego cumple una función saludable y protectora durante todo el ciclo vital, incluso en la adultez.</li>
           </ul>
         </aside>
+      </div>
+
+      <!-- INFOGRAFÍA EN IMÁGENES -->
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="tag-chip">Infografía</span>
+            <h3 class="title" style="margin-top:var(--space-xs);">La teoría del apego en una mirada</h3>
+          </div>
+          <span class="dossier-meta">Toca una imagen para agrandarla</span>
+        </div>
+        <div class="info-gallery">
+          <button type="button" class="info-thumb info-thumb-wide" data-full="img/apego-completa.jpg" data-alt="Teoría del apego de John Bowlby: fundamentos, desarrollo y patrones" onclick="openInfografia(this)">
+            <img src="img/apego-completa-mini.jpg" alt="Teoría del apego de John Bowlby: fundamentos, desarrollo y patrones" loading="lazy">
+            <span class="info-thumb-label">Infografía completa <span aria-hidden="true">⤢</span></span>
+          </button>
+          <button type="button" class="info-thumb" data-full="img/apego-fundamentos.jpg" data-alt="Fundamentos evolutivos y mecanismos nucleares del apego" onclick="openInfografia(this)">
+            <img src="img/apego-fundamentos-mini.jpg" alt="Fundamentos evolutivos y mecanismos nucleares del apego" loading="lazy">
+            <span class="info-thumb-label">Fundamentos evolutivos <span aria-hidden="true">⤢</span></span>
+          </button>
+          <button type="button" class="info-thumb" data-full="img/apego-fases.jpg" data-alt="Las cuatro fases del desarrollo del apego" onclick="openInfografia(this)">
+            <img src="img/apego-fases-mini.jpg" alt="Las cuatro fases del desarrollo del apego" loading="lazy">
+            <span class="info-thumb-label">Fases del desarrollo <span aria-hidden="true">⤢</span></span>
+          </button>
+          <button type="button" class="info-thumb" data-full="img/apego-patrones.jpg" data-alt="Patrones de apego y la Situación Extraña de Mary Ainsworth" onclick="openInfografia(this)">
+            <img src="img/apego-patrones-mini.jpg" alt="Patrones de apego y la Situación Extraña de Mary Ainsworth" loading="lazy">
+            <span class="info-thumb-label">Patrones y Situación Extraña <span aria-hidden="true">⤢</span></span>
+          </button>
+        </div>
       </div>
 
       <!-- INFOGRAFÍA COMPARATIVA INTERACTIVA -->
@@ -1602,6 +1681,20 @@
       </p>
     </footer>
   </main>
+
+  <dialog class="info-viewer" id="info-viewer" aria-label="Imagen ampliada de la infografía">
+    <div class="info-viewer-body">
+      <div class="info-viewer-img"><img id="info-viewer-img" alt="" onclick="closeInfografia()"></div>
+      <div class="info-viewer-bar">
+        <button type="button" class="btn" onclick="stepInfografia(-1)" aria-label="Imagen anterior">←</button>
+        <span id="info-viewer-cap"></span>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="stepInfografia(1)" aria-label="Imagen siguiente">→</button>
+          <button type="button" class="btn" onclick="closeInfografia()">Cerrar ✕</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <api-shim></api-shim>
 
@@ -2980,6 +3073,38 @@
       frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${btn.getAttribute(`aria-label`)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
       btn.replaceWith(frame);
     }
+
+    let infoIndex = 0;
+    function infoThumbs() { return Array.from(document.querySelectorAll(`.info-thumb`)); }
+    function showInfografia(i) {
+      const list = infoThumbs();
+      infoIndex = (i + list.length) % list.length;
+      const t = list[infoIndex];
+      const img = document.getElementById(`info-viewer-img`);
+      img.src = t.dataset.full;
+      img.alt = t.dataset.alt;
+      document.getElementById(`info-viewer-cap`).textContent = t.dataset.alt;
+    }
+    function openInfografia(btn) {
+      const dlg = document.getElementById(`info-viewer`);
+      showInfografia(infoThumbs().indexOf(btn));
+      if (typeof dlg.showModal === `function`) dlg.showModal(); else dlg.setAttribute(`open`, ``);
+    }
+    function closeInfografia() {
+      const dlg = document.getElementById(`info-viewer`);
+      if (typeof dlg.close === `function`) dlg.close(); else dlg.removeAttribute(`open`);
+    }
+    function stepInfografia(d) { showInfografia(infoIndex + d); }
+    document.addEventListener(`keydown`, function (e) {
+      const dlg = document.getElementById(`info-viewer`);
+      if (!dlg || !dlg.open) return;
+      if (e.key === `ArrowRight`) stepInfografia(1);
+      if (e.key === `ArrowLeft`) stepInfografia(-1);
+    });
+    document.addEventListener(`click`, function (e) {
+      const dlg = document.getElementById(`info-viewer`);
+      if (dlg && dlg.open && e.target === dlg) closeInfografia();
+    });
 
     document.addEventListener(`DOMContentLoaded`, initApp);
   </script>
